@@ -1,0 +1,46 @@
+# Machine-readable project metadata (powers PROJECTS.md, AI consumption, and future website)
+slug: "yyyy-short-descriptive-slug" # yyyy = year of the historical subject, not of publication
+title: "Concise Scholarly Title"
+subtitle: "One-line contrast between the mainstream narrative and primary documentary findings"
+
+# Classification (see METHODOLOGY.md)
+finding_type: "Type A" # Type A | Type B | Type C
+narrative_target: "popular_reference" # popular_reference | official_or_textbook | academic_consensus
+verification_status: "author-claimed" # equals the weakest core claim in claims.yaml: author-claimed | ai-independently-verified | contested | retracted
+confidence_tier: "PROVISIONAL-HYPOTHESIS" # raise only when the evidence supports it: DIRECT-PRIMARY | CORROBORATED-SYNTHESIS | PROVISIONAL-HYPOTHESIS
+
+# Scope
+regions:
+  - "Region Name"
+countries_modern:
+  - "Modern Country Name"
+time_period:
+  start_year: 1800 # use negative integers for BCE
+  end_year: 1900
+  label: "19th Century"
+
+# Languages (ISO 639-1 or ISO 639-3 codes)
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+  secondary_sources:
+    - "en"
+
+tags:
+  - "topic-tag-1"
+  - "topic-tag-2"
+
+# Audit & Provenance
+version: "0.1.0"
+published_date: null # YYYY-MM-DD upon promotion to projects/
+last_verified: null # YYYY-MM-DD of latest independent adversarial audit
+verification_summary: "Pending independent AI adversarial review."
+ai_provenance:
+  drafting_models: [] # exact model names and versions
+  verifier_models: [] # must come from a different company than every drafting model
+
+summary: >
+  2-3 sentence objective summary suitable for PROJECTS.md and future website cards,
+  clearly stating the mainstream baseline and what the verified primary record shows.

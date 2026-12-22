@@ -1,0 +1,38 @@
+# Machine-readable source registry (must cover 100% of citations in manuscripts/*.md and claims.yaml)
+sources:
+  - id: "P01"
+    tier: "Tier 1" # Tier 1 (Primary) | Tier 2 (Near-Contemporary) | Tier 3 (Scholarly) | Tier 4 (Mainstream Baseline)
+    type: "treaty" # treaty | newspaper | court_record | correspondence | chronicle | monograph | journal_article | reference
+    title: "Exact Title of Document"
+    author_or_issuer: "Author or Issuing Authority"
+    date: "YYYY-MM-DD or YYYY"
+    language: "ISO code"
+    repository: "Archive / Library Name"
+    call_number_or_locator: "Collection / Box / Folio / Page"
+    canonical_url: "https://..."
+    persistent_id: null # DOI, ARK, IIIF manifest, or handle
+    snapshot_url: null # Wayback Machine or Perma.cc (online sources need this or persistent_id)
+    accessed_date: null # YYYY-MM-DD when directly inspected
+    license_status: "Public Domain" # Public Domain | CC BY | Copyrighted (citation/fair-use only)
+    inspection_level: null # full_text | excerpt | abstract_only
+    ocr_or_scan_checked: false # set to true only after actually checking
+    verified_excerpt_original: "Verbatim original-language excerpt (optional short anchor)"
+    notes: "Provenance and reliability notes."
+
+  - id: "M01"
+    tier: "Tier 4"
+    type: "reference"
+    title: "Mainstream Reference Baseline Title"
+    author_or_issuer: "Publisher / Encyclopedia"
+    date: "YYYY"
+    language: "en"
+    repository: "Online Reference"
+    call_number_or_locator: "Section / Page"
+    canonical_url: "https://..."
+    persistent_id: null # DOI, ARK, IIIF manifest, or handle
+    snapshot_url: null # Wayback Machine or Perma.cc (online sources need this or persistent_id)
+    accessed_date: null # YYYY-MM-DD when directly inspected
+    license_status: "Copyrighted (citation/fair-use only)"
+    inspection_level: null # full_text | excerpt | abstract_only
+    ocr_or_scan_checked: false # set to true only after actually checking
+    notes: "Documents prevailing English baseline narrative."

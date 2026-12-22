@@ -1,0 +1,17 @@
+# Machine-readable claim-to-evidence graph (for AI agents, automated validators, and future website)
+claims:
+  - id: "C01"
+    core: true # true if the project's main conclusion depends on this claim
+    statement: "Precise, falsifiable factual claim supported by the primary corpus."
+    mainstream_contrast: "What mainstream baseline sources (e.g., M01) state or omit on this point."
+    verification_status: "author-claimed" # author-claimed | ai-independently-verified | contested | retracted
+    confidence_tier: "PROVISIONAL-HYPOTHESIS" # raise only when the evidence supports it: DIRECT-PRIMARY | CORROBORATED-SYNTHESIS | PROVISIONAL-HYPOTHESIS
+    supporting_sources:
+      - source_id: "P01"
+        locator: "Article / Page / Folio"
+        note: "Exact alignment with original-language text."
+    counter_or_nuance_sources:
+      - source_id: "S01"
+        locator: "pp. XX-YY"
+        note: "Alternative scholarly interpretation or qualification."
+    verifier_notes: "Populated during Stage 5 independent adversarial audit."
