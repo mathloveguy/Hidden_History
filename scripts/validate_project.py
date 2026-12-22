@@ -23,7 +23,7 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -63,8 +63,10 @@ CLAIM_ID_RE = re.compile(r"^C\d{2,}$")
 # Matches [P01] and grouped or located forms such as [P01, S02] and [P01, Art. 3; P02]
 SOURCE_CITE_GROUP_RE = re.compile(r"\[((?:P|S|M)\d{2,}\b[^\[\]\n]*)\]")
 SOURCE_ID_TOKEN_RE = re.compile(r"\b(?:P|S|M)\d{2,}\b")
-STANDALONE_SOURCE_CITE_RE = re.compile(r"^\[((?:P|S|M)\d{2,})\]$")
-INLINE_CLAIM_CITE_RE = re.compile(r"(?:`|\()(C\d{2,})(?:`|\))")
+STANDALONE_SOURCE_CITE_RE = re.compile(r"^\[(?:P|S|M)\d{2,}\b[^\[\]\n]*\]$")
+# Matches `C01`, (C01) and lists or ranges such as (C01, C02) and `C01–C03`
+CLAIM_CITE_GROUP_RE = re.compile(r"(?:`|\()(C\d{2,}(?:\s*[,;&–-]\s*C\d{2,})*)(?:`|\))")
+CLAIM_ID_TOKEN_RE = re.compile(r"\bC\d{2,}\b")
 SOURCES_MD_HEADING_RE = re.compile(r"^###\s+`\[((?:P|S|M)\d{2,})\]`", re.MULTILINE)
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 FENCE_OPEN_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})(.*)$")
@@ -100,6 +102,15 @@ PUBLISHED_ROOT_FILES = {
 PUBLISHED_MARKDOWN_DIRS = {"manuscripts", "translations"}
 
 VERDICT_LINE_RE = re.compile(r"\*\*Final Verdict:\*\*[ \t]*(.*)")
+VERIFIER_MODEL_LINE_RE = re.compile(r"\*\*Verifier Model(?:\(s\))?:\*\*[ \t]*(.*)")
+FAIL_CELL_RE = re.compile(r"\|[ \t]*[*`]*FAIL[*`]*[ \t]*(?=\|)")
+
+# Draft wording that would be false in a published project
+UNAUDITED_WORDING_RE = re.compile(
+    r"author-claimed|not\W{1,6}(?:yet\W{1,6})?been\W{1,6}audited|not\W{1,6}yet\W{1,6}(?:been\W{1,6})?verified",
+    re.IGNORECASE,
+)
+PENDING_TEXT_RE = re.compile(r"^\s*(?:pending|populated during stage 5)\b", re.IGNORECASE)
 
 LOCAL_PATH_PATTERNS = [
     re.compile(r"/Users/[^\s\"'`)]+"),
@@ -218,7 +229,7 @@ def extract_source_citations(text: str) -> list[str]:
     ref_labels = {m.group(1).strip().lower() for m in REF_LINK_DEF_RE.finditer(cleaned)}
     cleaned = REF_LINK_DEF_RE.sub("", cleaned)
 
-    # Strip inline code spans except standalone single-backtick citations like `[P01]`
+    # Strip inline code spans except single-backtick citations like `[P01]`, `[P01, p. 3]` or `[P01; S02]`
     def _replace_inline_code(match: re.Match[str]) -> str:
         ticks, body = match.group(1), match.group(2)
         if len(ticks) == 1 and STANDALONE_SOURCE_CITE_RE.fullmatch(body.strip()):
@@ -248,6 +259,14 @@ def extract_source_citations(text: str) -> list[str]:
         if sid.lower() not in ref_labels
     )
     return list(seen_order)
+
+
+def extract_claim_citations(text: str) -> list[str]:
+    """Extract C## claim IDs cited as `C01`, (C01) or in lists and ranges, ignoring fenced code blocks."""
+    cleaned = strip_fenced_code_blocks(text)
+    return list(
+        dict.fromkeys(cid for group in CLAIM_CITE_GROUP_RE.findall(cleaned) for cid in CLAIM_ID_TOKEN_RE.findall(group))
+    )
 
 
 def _mentions_filename(text: str, candidate: str) -> bool:
@@ -419,6 +438,15 @@ def validate_meta(
             result.error("Published meta.yaml must have a valid YYYY-MM-DD 'published_date'")
         if not is_valid_iso_date(meta.get("last_verified")):
             result.error("Published meta.yaml must have a valid YYYY-MM-DD 'last_verified'")
+        for date_field in ("published_date", "last_verified"):
+            val = meta.get(date_field)
+            # One day of slack covers time zones
+            if is_valid_iso_date(val) and date.fromisoformat(str(val).strip()) > date.today() + timedelta(days=1):
+                result.error(f"Published meta.yaml '{date_field}' is in the future: {val}")
+        if str(meta.get("version", "")).startswith("0."):
+            result.error(f"Published meta.yaml 'version' must be 1.0.0 or later; got {meta.get('version')!r}")
+        if PENDING_TEXT_RE.search(str(meta.get("verification_summary", ""))):
+            result.error("Published meta.yaml 'verification_summary' still says that the review is pending")
 
 
 def validate_sources(
@@ -558,8 +586,10 @@ def validate_claims(
     mode: str,
     result: ValidationResult,
     tier4_sources: set[str] | None = None,
+    abstract_only_sources: set[str] | None = None,
 ) -> tuple[set[str], set[str]]:
     tier4_ids = tier4_sources or set()
+    abstract_ids = abstract_only_sources or set()
     claims = claims_data.get("claims")
     if not isinstance(claims, list) or not claims:
         result.error("claims.yaml must contain a non-empty 'claims' list")
@@ -612,6 +642,8 @@ def validate_claims(
             result.error(f"claims.yaml [{cid}] invalid verification_status {c_status!r}")
         elif mode == "published" and c_status == "author-claimed":
             result.error(f"Published claims.yaml [{cid}] cannot remain 'author-claimed'")
+        if mode == "published" and PENDING_TEXT_RE.search(str(claim.get("verifier_notes", ""))):
+            result.error(f"Published claims.yaml [{cid}] 'verifier_notes' still holds draft placeholder text")
 
         c_tier = claim.get("confidence_tier")
         if c_tier not in VALID_CONFIDENCE_TIERS:
@@ -644,6 +676,13 @@ def validate_claims(
                         )
                 if not isinstance(ref.get("locator"), str) or not ref["locator"].strip():
                     result.error(f"claims.yaml [{cid}] supporting source '{sid}' requires non-empty 'locator'")
+
+            supp_ids = {ref.get("source_id") for ref in supp if isinstance(ref, dict)}
+            if supp_ids and supp_ids <= abstract_ids:
+                result.warn(
+                    f"claims.yaml [{cid}] rests only on sources read as abstracts {sorted(supp_ids)} "
+                    "(METHODOLOGY.md: these may be cited only for what the abstract states)"
+                )
 
         counter = claim.get("counter_or_nuance_sources")
         if not isinstance(counter, list):
@@ -716,7 +755,7 @@ def validate_markdown_files(
                 result.error(f"README.md cites unknown source '[{sid}]'")
             else:
                 md_cited_sources.add(sid)
-        for cid in dict.fromkeys(INLINE_CLAIM_CITE_RE.findall(strip_fenced_code_blocks(readme_text))):
+        for cid in extract_claim_citations(readme_text):
             if cid not in claim_ids:
                 result.error(f"README.md references unknown claim '{cid}'")
         if meta:
@@ -738,7 +777,7 @@ def validate_markdown_files(
                 result.error(f"{rel} cites unknown source '[{sid}]'")
             else:
                 md_cited_sources.add(sid)
-        for cid in dict.fromkeys(INLINE_CLAIM_CITE_RE.findall(strip_fenced_code_blocks(ms_text))):
+        for cid in extract_claim_citations(ms_text):
             if cid not in claim_ids:
                 result.error(f"{rel} references unknown claim '{cid}'")
         if meta:
@@ -749,6 +788,14 @@ def validate_markdown_files(
         if ms_path.name == "en.md":
             if not re.search(r"^##\s+.*(steelman|counter-arguments|limits)", ms_text, re.IGNORECASE | re.MULTILINE):
                 result.error("manuscripts/en.md must include a mandatory Steelman, Counter-Arguments & Limits section")
+
+    # A published text must not still call itself unaudited
+    if mode == "published":
+        for md_path in [readme_path, *manuscript_files]:
+            if md_path.exists():
+                stale = UNAUDITED_WORDING_RE.search(md_path.read_text(encoding="utf-8"))
+                if stale:
+                    result.error(f"{md_path.relative_to(project_dir)} still contains draft wording: {stale.group(0)!r}")
 
     # Validate translations/**/*.md citations and leaks
     translations_dir = project_dir / "translations"
@@ -791,6 +838,16 @@ def validate_markdown_files(
                     result.error(f"evidence/ATTRIBUTION.md cites unknown source '[{sid}]'")
                 else:
                     md_cited_sources.add(sid)
+        for asset in asset_files:
+            if asset.suffix != ".md":
+                continue
+            asset_text = asset.read_text(encoding="utf-8")
+            check_local_leaks(asset, asset_text, result)
+            for sid in extract_source_citations(asset_text):
+                if sid not in source_ids:
+                    result.error(f"{asset.relative_to(project_dir)} cites unknown source '[{sid}]'")
+                else:
+                    md_cited_sources.add(sid)
         if asset_files:
             if not attr_path.exists():
                 result.error("evidence/ contains asset files but is missing evidence/ATTRIBUTION.md")
@@ -831,6 +888,9 @@ def validate_markdown_files(
                 result.error(
                     f"Published project requires unambiguous 'PASS' in VERIFICATION_REPORT.md; found {verdicts[0]!r}"
                 )
+            if FAIL_CELL_RE.search(vr_text):
+                result.error("VERIFICATION_REPORT.md contains a table cell marked FAIL")
+            check_report_matches_project(vr_text, meta, result)
 
         cl_path = project_dir / "CHANGELOG.md"
         if not cl_path.exists():
@@ -846,6 +906,23 @@ def validate_markdown_files(
             )
             if not allowed:
                 result.error(f"Unexpected file in published project: {rel.as_posix()}")
+
+
+def check_report_matches_project(vr_text: str, meta: dict[str, Any] | None, result: ValidationResult) -> None:
+    """Require the report to name this project and a verifier from the company recorded in meta.yaml."""
+    if not meta:
+        return
+    slug = meta.get("slug")
+    if isinstance(slug, str) and not re.search(rf"(?<![\w-]){re.escape(slug)}(?![\w-])", vr_text):
+        result.error(f"VERIFICATION_REPORT.md does not mention this project's slug '{slug}'")
+    prov = meta.get("ai_provenance")
+    verifiers = prov.get("verifier_models") if isinstance(prov, dict) else None
+    recorded = {infer_company(m) for m in verifiers if isinstance(m, str)} - {None} if isinstance(verifiers, list) else set()
+    line = VERIFIER_MODEL_LINE_RE.search(vr_text)
+    if line is None:
+        result.error("VERIFICATION_REPORT.md does not contain a '**Verifier Model:**' line")
+    elif recorded and not any(p.search(line.group(1)) for company, p in COMPANY_PATTERNS if company in recorded):
+        result.error("VERIFICATION_REPORT.md names a different verifier company than meta.yaml ai_provenance.verifier_models")
 
 
 def check_local_leaks(path: Path, text: str, result: ValidationResult) -> None:
@@ -1013,6 +1090,11 @@ def validate_project(
             mode,
             result,
             tier4_sources=tier4_sources,
+            abstract_only_sources={
+                src["id"]
+                for src in (sources_data or {}).get("sources") or []
+                if isinstance(src, dict) and isinstance(src.get("id"), str) and src.get("inspection_level") == "abstract_only"
+            },
         )
 
     validate_markdown_files(

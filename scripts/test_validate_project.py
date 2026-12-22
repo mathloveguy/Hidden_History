@@ -157,7 +157,7 @@ Strongest mainstream argument and archival limits.
 
     if published:
         (pkg / "VERIFICATION_REPORT.md").write_text(
-            "# Report\n\n- **Final Verdict:** `PASS`\n",
+            f"# Report — `{slug}`\n\n- **Verifier Model:** Anthropic Claude Sonnet 4\n- **Final Verdict:** `PASS`\n",
             encoding="utf-8",
         )
         (pkg / "CHANGELOG.md").write_text(
@@ -166,6 +166,16 @@ Strongest mainstream argument and archival limits.
         )
 
     return pkg
+
+
+def replace_in(path: Path, old: str, new: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    assert text.count(old) == 1, f"{old!r} occurs {text.count(old)} times in {path.name}"
+    path.write_text(text.replace(old, new), encoding="utf-8")
+
+
+def append_to(path: Path, text: str) -> None:
+    path.write_text(path.read_text(encoding="utf-8") + text, encoding="utf-8")
 
 
 class ValidateProjectTests(unittest.TestCase):
@@ -505,33 +515,110 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
 
     def test_verdict_line_must_be_exactly_pass(self) -> None:
         reports = {
-            "unfilled template": "- **Final Verdict:** `PASS` | `PASS WITH MINOR REVISIONS` | `FAIL / REWORK`\n",
-            "text after verdict": "- **Final Verdict:** `PASS` WITH MINOR REVISIONS\n",
-            "two verdicts": "- **Final Verdict:** `PASS`\n- **Final Verdict:** `FAIL / REWORK`\n",
+            "unfilled template": "- **Final Verdict:** `PASS` | `PASS WITH MINOR REVISIONS` | `FAIL / REWORK`",
+            "text after verdict": "- **Final Verdict:** `PASS` WITH MINOR REVISIONS",
+            "two verdicts": "- **Final Verdict:** `PASS`\n- **Final Verdict:** `FAIL / REWORK`",
         }
         for name, text in reports.items():
             with self.subTest(name):
                 pkg = make_valid_package(self.tmpdir / name.replace(" ", "-"), published=True)
-                (pkg / "VERIFICATION_REPORT.md").write_text(text, encoding="utf-8")
+                replace_in(pkg / "VERIFICATION_REPORT.md", "- **Final Verdict:** `PASS`", text)
                 res = validate_project(pkg, mode="published")
-                self.assertTrue(any("VERIFICATION_REPORT.md" in e for e in res.errors), res.errors)
+                self.assertEqual(len(res.errors), 1, res.errors)
+                self.assertIn("VERIFICATION_REPORT.md", res.errors[0])
 
     def test_verdict_formatting_variants_pass(self) -> None:
         for idx, verdict in enumerate(("PASS", "`PASS`", "**PASS**", "**`PASS`**")):
             with self.subTest(verdict):
                 pkg = make_valid_package(self.tmpdir / str(idx), published=True)
-                (pkg / "VERIFICATION_REPORT.md").write_text(f"- **Final Verdict:** {verdict}\n", encoding="utf-8")
+                replace_in(pkg / "VERIFICATION_REPORT.md", "`PASS`", verdict)
                 res = validate_project(pkg, mode="published")
                 self.assertTrue(res.ok, res.errors)
 
     def test_grouped_unknown_citation_fails(self) -> None:
-        for idx, cite in enumerate(("[P01, P98]", "[P01; S97]", "[P01, Art. 3; P96]")):
+        for idx, cite in enumerate(("[P01, P98]", "[P01; S97]", "[P01, Art. 3; P96]", "`[P98, p. 3]`", "`[P01, P98]`", "`[P01, p. 2; S97, p. 4]`")):
             with self.subTest(cite):
                 pkg = make_valid_package(self.tmpdir / str(idx), published=False)
                 ms = pkg / "manuscripts" / "en.md"
                 ms.write_text(ms.read_text(encoding="utf-8") + f"\nClaim {cite}.\n", encoding="utf-8")
                 res = validate_project(pkg, mode="draft")
                 self.assertTrue(any("cites unknown source" in e for e in res.errors), res.errors)
+
+    def test_grouped_unknown_claim_fails(self) -> None:
+        for idx, cite in enumerate(("(C01, C99)", "`C01, C99`", "`C01–C99`")):
+            with self.subTest(cite):
+                pkg = make_valid_package(self.tmpdir / str(idx), published=False)
+                append_to(pkg / "README.md", f"\nSee {cite}.\n")
+                res = validate_project(pkg, mode="draft")
+                self.assertEqual(res.errors, ["README.md references unknown claim 'C99'"])
+
+    def test_unknown_citation_in_evidence_markdown_fails(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        (pkg / "evidence" / "ATTRIBUTION.md").write_text("| `passages.md` | CC0 |\n", encoding="utf-8")
+        (pkg / "evidence" / "passages.md").write_text("Quote `[P98, p. 2]`\n", encoding="utf-8")
+        res = validate_project(pkg, mode="draft")
+        self.assertEqual(res.errors, ["evidence/passages.md cites unknown source '[P98]'"])
+
+    def test_draft_wording_in_published_text_fails(self) -> None:
+        for idx, text in enumerate(
+            (
+                "Verification status: `author-claimed`.",
+                "It has **not** yet been audited by an independent AI verifier.",
+                "| **Last Verified** | Not yet verified |",
+            )
+        ):
+            for rel in ("README.md", "manuscripts/en.md"):
+                with self.subTest(text=text, file=rel):
+                    pkg = make_valid_package(self.tmpdir / f"{idx}-{rel[:3]}", published=True)
+                    append_to(pkg / rel, f"\n{text}\n")
+                    res = validate_project(pkg, mode="published")
+                    self.assertEqual(len(res.errors), 1, res.errors)
+                    self.assertIn("still contains draft wording", res.errors[0])
+
+    def test_placeholder_metadata_in_published_package_fails(self) -> None:
+        cases = {
+            "verification_summary": "Pending independent AI adversarial review.",
+            "version": "0.1.0",
+            "last_verified": "2099-01-01",
+        }
+        for key, value in cases.items():
+            with self.subTest(key):
+                pkg = make_valid_package(self.tmpdir / key, published=True)
+                meta = yaml.safe_load((pkg / "meta.yaml").read_text(encoding="utf-8"))
+                meta[key] = value
+                (pkg / "meta.yaml").write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")
+                res = validate_project(pkg, mode="published")
+                self.assertEqual(len(res.errors), 1, res.errors)
+                self.assertIn(key, res.errors[0])
+        pkg = make_valid_package(self.tmpdir / "notes", published=True)
+        replace_in(pkg / "claims.yaml", "Confirmed.", "Populated during Stage 5 independent adversarial audit.")
+        res = validate_project(pkg, mode="published")
+        self.assertTrue(any("placeholder" in e for e in res.errors), res.errors)
+
+    def test_report_must_belong_to_project_and_verifier(self) -> None:
+        cases = {
+            "other project": ("1800-sample-study", "1700-other-study", "slug"),
+            "longer slug": ("1800-sample-study", "1800-sample-study-two", "slug"),
+            "other company": ("Anthropic Claude Sonnet 4", "Google Gemini 3 Pro", "different verifier company"),
+            "no model line": ("**Verifier Model:** Anthropic Claude Sonnet 4", "Verified", "Verifier Model"),
+            "failed row": ("`PASS`", "`PASS`\n\n| C01 | `FAIL` | not found |", "FAIL"),
+        }
+        for name, (old, new, expected) in cases.items():
+            with self.subTest(name):
+                pkg = make_valid_package(self.tmpdir / name.replace(" ", "-"), published=True)
+                replace_in(pkg / "VERIFICATION_REPORT.md", old, new)
+                res = validate_project(pkg, mode="published")
+                self.assertEqual(len(res.errors), 1, res.errors)
+                self.assertIn(expected, res.errors[0])
+
+    def test_claim_resting_on_abstracts_warns(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        sources = yaml.safe_load((pkg / "sources.yaml").read_text(encoding="utf-8"))
+        sources["sources"][0]["inspection_level"] = "abstract_only"
+        (pkg / "sources.yaml").write_text(yaml.safe_dump(sources, sort_keys=False), encoding="utf-8")
+        res = validate_project(pkg, mode="draft")
+        self.assertTrue(res.ok, res.errors)
+        self.assertTrue(any("abstracts" in w for w in res.warnings), res.warnings)
 
     def test_compare_draft_rejects_new_claim_mentioning_verified(self) -> None:
         draft_pkg = make_valid_package(self.tmpdir / "workspace", published=False)
