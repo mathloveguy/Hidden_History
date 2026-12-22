@@ -6,6 +6,7 @@ from __future__ import annotations
 from contextlib import redirect_stderr, redirect_stdout
 import io
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -501,6 +502,78 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
         res = validate_project(pkg, mode="draft")
         self.assertTrue(res.ok, res.errors)
         self.assertEqual(res.warnings, [])
+
+    def test_verdict_line_must_be_exactly_pass(self) -> None:
+        reports = {
+            "unfilled template": "- **Final Verdict:** `PASS` | `PASS WITH MINOR REVISIONS` | `FAIL / REWORK`\n",
+            "text after verdict": "- **Final Verdict:** `PASS` WITH MINOR REVISIONS\n",
+            "two verdicts": "- **Final Verdict:** `PASS`\n- **Final Verdict:** `FAIL / REWORK`\n",
+        }
+        for name, text in reports.items():
+            with self.subTest(name):
+                pkg = make_valid_package(self.tmpdir / name.replace(" ", "-"), published=True)
+                (pkg / "VERIFICATION_REPORT.md").write_text(text, encoding="utf-8")
+                res = validate_project(pkg, mode="published")
+                self.assertTrue(any("VERIFICATION_REPORT.md" in e for e in res.errors), res.errors)
+
+    def test_verdict_formatting_variants_pass(self) -> None:
+        for idx, verdict in enumerate(("PASS", "`PASS`", "**PASS**", "**`PASS`**")):
+            with self.subTest(verdict):
+                pkg = make_valid_package(self.tmpdir / str(idx), published=True)
+                (pkg / "VERIFICATION_REPORT.md").write_text(f"- **Final Verdict:** {verdict}\n", encoding="utf-8")
+                res = validate_project(pkg, mode="published")
+                self.assertTrue(res.ok, res.errors)
+
+    def test_grouped_unknown_citation_fails(self) -> None:
+        for idx, cite in enumerate(("[P01, P98]", "[P01; S97]", "[P01, Art. 3; P96]")):
+            with self.subTest(cite):
+                pkg = make_valid_package(self.tmpdir / str(idx), published=False)
+                ms = pkg / "manuscripts" / "en.md"
+                ms.write_text(ms.read_text(encoding="utf-8") + f"\nClaim {cite}.\n", encoding="utf-8")
+                res = validate_project(pkg, mode="draft")
+                self.assertTrue(any("cites unknown source" in e for e in res.errors), res.errors)
+
+    def test_compare_draft_rejects_new_claim_mentioning_verified(self) -> None:
+        draft_pkg = make_valid_package(self.tmpdir / "workspace", published=False)
+        pub_pkg = make_valid_package(self.tmpdir / "projects", published=True)
+        ms = pub_pkg / "manuscripts" / "en.md"
+        ms.write_text(ms.read_text(encoding="utf-8") + "\nThe court verified 300 deaths.\n", encoding="utf-8")
+        res = validate_project(pub_pkg, mode="published", compare_draft=draft_pkg)
+        self.assertTrue(any("Post-PASS disallowed edit" in e for e in res.errors), res.errors)
+
+    def test_unexpected_file_in_published_package_fails(self) -> None:
+        for idx, rel in enumerate(("raw/paper.pdf", "notes.txt", "translations/paper.pdf")):
+            with self.subTest(rel):
+                pkg = make_valid_package(self.tmpdir / str(idx), published=True)
+                (pkg / rel).parent.mkdir(parents=True, exist_ok=True)
+                (pkg / rel).write_bytes(b"x")
+                res = validate_project(pkg, mode="published")
+                self.assertTrue(any("Unexpected file" in e for e in res.errors), res.errors)
+
+    def test_unknown_model_company_fails_published(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=True)
+        m_path = pkg / "meta.yaml"
+        meta = yaml.safe_load(m_path.read_text(encoding="utf-8"))
+        meta["ai_provenance"] = {"drafting_models": ["Agent X"], "verifier_models": ["Agent X"]}
+        m_path.write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")
+        res = validate_project(pkg, mode="published")
+        self.assertTrue(any("different companies" in e for e in res.errors), res.errors)
+
+    def test_git_check_catches_non_ascii_private_path(self) -> None:
+        repo = self.tmpdir / "repo"
+        pkg = make_valid_package(repo / "projects", published=True)
+        private = repo / "workspace" / "guaraní.txt"
+        private.parent.mkdir(parents=True)
+        private.write_text("x", encoding="utf-8")
+        git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.org"]
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        subprocess.run([*git, "add", "-f", "workspace"], check=True)
+        for state in ("staged", "committed"):
+            with self.subTest(state):
+                if state == "committed":
+                    subprocess.run([*git, "commit", "-qm", "x"], check=True)
+                res = validate_project(pkg, mode="published", check_git=True)
+                self.assertTrue(any("Git isolation violation" in e for e in res.errors), res.errors)
 
     def test_cli_multi_path_support(self) -> None:
         pkg1 = make_valid_package(self.tmpdir / "a", slug="1800-study-one", published=False)

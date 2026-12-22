@@ -60,7 +60,9 @@ VALID_INSPECTION_LEVELS = {"full_text", "excerpt", "abstract_only"}
 
 SOURCE_ID_RE = re.compile(r"^(P|S|M)\d{2,}$")
 CLAIM_ID_RE = re.compile(r"^C\d{2,}$")
-INLINE_SOURCE_CITE_RE = re.compile(r"\[((?:P|S|M)\d{2,})\]")
+# Matches [P01] and grouped or located forms such as [P01, S02] and [P01, Art. 3; P02]
+SOURCE_CITE_GROUP_RE = re.compile(r"\[((?:P|S|M)\d{2,}\b[^\[\]\n]*)\]")
+SOURCE_ID_TOKEN_RE = re.compile(r"\b(?:P|S|M)\d{2,}\b")
 STANDALONE_SOURCE_CITE_RE = re.compile(r"^\[((?:P|S|M)\d{2,})\]$")
 INLINE_CLAIM_CITE_RE = re.compile(r"(?:`|\()(C\d{2,})(?:`|\))")
 SOURCES_MD_HEADING_RE = re.compile(r"^###\s+`\[((?:P|S|M)\d{2,})\]`", re.MULTILINE)
@@ -84,6 +86,20 @@ COMPANY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("alibaba", re.compile(r"\b(alibaba|qwen)\b", re.IGNORECASE)),
     ("cohere", re.compile(r"\b(cohere|command\s*r)\b", re.IGNORECASE)),
 ]
+
+# Everything a published package may contain; working material must stay in workspace/
+PUBLISHED_ROOT_FILES = {
+    "README.md",
+    "meta.yaml",
+    "sources.yaml",
+    "sources.md",
+    "claims.yaml",
+    "VERIFICATION_REPORT.md",
+    "CHANGELOG.md",
+}
+PUBLISHED_MARKDOWN_DIRS = {"manuscripts", "translations"}
+
+VERDICT_LINE_RE = re.compile(r"\*\*Final Verdict:\*\*[ \t]*(.*)")
 
 LOCAL_PATH_PATTERNS = [
     re.compile(r"/Users/[^\s\"'`)]+"),
@@ -226,7 +242,10 @@ def extract_source_citations(text: str) -> list[str]:
     cleaned = MD_REF_LINK_RE.sub(_replace_ref_link, cleaned)
 
     seen_order = dict.fromkeys(
-        sid for sid in INLINE_SOURCE_CITE_RE.findall(cleaned) if sid.lower() not in ref_labels
+        sid
+        for group in SOURCE_CITE_GROUP_RE.findall(cleaned)
+        for sid in SOURCE_ID_TOKEN_RE.findall(group)
+        if sid.lower() not in ref_labels
     )
     return list(seen_order)
 
@@ -385,8 +404,9 @@ def validate_meta(
                 draft_companies = {infer_company(m) for m in drafting}
                 verify_companies = {infer_company(m) for m in verifiers}
                 if None in draft_companies or None in verify_companies:
-                    result.warn(
-                        "Could not automatically infer company for all models in ai_provenance; include explicit company names (e.g., 'Google Gemini ...', 'Anthropic Claude ...')."
+                    result.error(
+                        "Cannot confirm that drafting and verifier models come from different companies; include "
+                        "explicit company names (e.g., 'Google Gemini ...', 'Anthropic Claude ...') or extend COMPANY_PATTERNS"
                     )
                 known_overlap = (draft_companies & verify_companies) - {None}
                 if known_overlap:
@@ -799,19 +819,33 @@ def validate_markdown_files(
             result.error("Published project is missing VERIFICATION_REPORT.md")
         else:
             vr_text = vr_path.read_text(encoding="utf-8")
-            verdict_match = re.search(r"\*\*Final Verdict:\*\*\s*`?([^`\n]+)`?", vr_text)
-            if not verdict_match:
+            # Compare the whole line: an unfilled template also starts with `PASS`
+            verdicts = [m.group(1).strip() for m in VERDICT_LINE_RE.finditer(vr_text)]
+            if not verdicts:
                 result.error("VERIFICATION_REPORT.md does not contain a '**Final Verdict:**' line")
-            else:
-                verdict = verdict_match.group(1).strip()
-                if verdict != "PASS":
-                    result.error(
-                        f"Published project requires unambiguous 'PASS' in VERIFICATION_REPORT.md; found {verdict!r}"
-                    )
+            elif len(verdicts) > 1:
+                result.error(
+                    f"VERIFICATION_REPORT.md must contain exactly one '**Final Verdict:**' line; found {len(verdicts)}"
+                )
+            elif not re.fullmatch(r"[*`]*PASS[*`]*", verdicts[0]):
+                result.error(
+                    f"Published project requires unambiguous 'PASS' in VERIFICATION_REPORT.md; found {verdicts[0]!r}"
+                )
 
         cl_path = project_dir / "CHANGELOG.md"
         if not cl_path.exists():
             result.error("Published project is missing CHANGELOG.md")
+
+        for path in sorted(p for p in project_dir.rglob("*") if p.is_file() and p.name not in {".gitkeep", ".DS_Store"}):
+            rel = path.relative_to(project_dir)
+            top = rel.parts[0]
+            allowed = (
+                rel.as_posix() in PUBLISHED_ROOT_FILES
+                or (len(rel.parts) > 1 and top == "evidence")
+                or (len(rel.parts) > 1 and top in PUBLISHED_MARKDOWN_DIRS and path.suffix == ".md")
+            )
+            if not allowed:
+                result.error(f"Unexpected file in published project: {rel.as_posix()}")
 
 
 def check_local_leaks(path: Path, text: str, result: ValidationResult) -> None:
@@ -887,7 +921,8 @@ def compare_published_against_draft(
 
     # 4. README.md and manuscripts/*.md may only differ on status/date/audit-note lines
     allowed_line_re = re.compile(
-        r"(Verification Status|Last Verified|author-claimed|ai-independently-verified|VERIFICATION_REPORT\.md|audit|verified)",
+        r"(Verification Status|Last Verified|AI-Based Research Notice|author-claimed"
+        r"|ai-independently-verified|VERIFICATION_REPORT\.md|CHANGELOG\.md)",
         re.IGNORECASE,
     )
     md_rel_paths = [Path("README.md")]
@@ -913,20 +948,14 @@ def compare_published_against_draft(
 
 def check_git_isolation(repo_root: Path, result: ValidationResult) -> None:
     try:
+        # The index covers both tracked and staged files; -z avoids quoting of non-ASCII paths
         tracked = subprocess.run(
-            ["git", "ls-files"],
+            ["git", "ls-files", "-z"],
             cwd=repo_root,
             capture_output=True,
             text=True,
             check=True,
-        ).stdout.splitlines()
-        status = subprocess.run(
-            ["git", "status", "--porcelain"],
-            cwd=repo_root,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.splitlines()
+        ).stdout.split("\0")
     except (subprocess.SubprocessError, FileNotFoundError) as exc:
         result.warn(f"Could not run git isolation check: {exc}")
         return
@@ -936,17 +965,7 @@ def check_git_isolation(repo_root: Path, result: ValidationResult) -> None:
 
     for path_str in tracked:
         if path_str in forbidden_exact or path_str.startswith(forbidden_prefixes):
-            result.error(f"Git isolation violation: private file is tracked in Git: {path_str}")
-
-    for line in status:
-        if len(line) < 4:
-            continue
-        index_code = line[0]
-        path_str = line[3:].strip().strip('"')
-        if index_code not in {" ", "?"} and (
-            path_str in forbidden_exact or path_str.startswith(forbidden_prefixes)
-        ):
-            result.error(f"Git isolation violation: private file is staged in Git: {path_str}")
+            result.error(f"Git isolation violation: private file is tracked or staged in Git: {path_str}")
 
 
 def validate_project(
