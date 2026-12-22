@@ -1,0 +1,551 @@
+#!/usr/bin/env python3
+"""Unit tests for scripts/validate_project.py."""
+
+from __future__ import annotations
+
+from contextlib import redirect_stderr, redirect_stdout
+import io
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+from validate_project import main as cli_main
+from validate_project import validate_project
+
+
+def make_valid_package(root: Path, slug: str = "1800-sample-study", published: bool = False) -> Path:
+    pkg = root / slug
+    if not published:
+        pkg = root / slug / "drafts"
+    (pkg / "manuscripts").mkdir(parents=True, exist_ok=True)
+    (pkg / "translations").mkdir(parents=True, exist_ok=True)
+    (pkg / "evidence").mkdir(parents=True, exist_ok=True)
+
+    status = "ai-independently-verified" if published else "author-claimed"
+    meta = {
+        "slug": slug,
+        "title": "Sample Treaty Study",
+        "subtitle": "Popular summary vs. bilingual treaty record",
+        "finding_type": "Type C",
+        "narrative_target": "popular_reference",
+        "verification_status": status,
+        "confidence_tier": "DIRECT-PRIMARY",
+        "regions": ["South America"],
+        "countries_modern": ["Suriname"],
+        "time_period": {"start_year": 1800, "end_year": 1805, "label": "Early 19th Century"},
+        "languages": {"manuscripts": ["en"], "primary_sources": ["nl"], "secondary_sources": ["en"]},
+        "tags": ["treaty", "maroons"],
+        "version": "1.0.0" if published else "0.1.0",
+        "published_date": "2026-12-22" if published else None,
+        "last_verified": "2026-12-22" if published else None,
+        "verification_summary": "Verified all sources cleanly." if published else "Pending independent review.",
+        "ai_provenance": {
+            "drafting_models": ["Google Gemini 3 Pro"],
+            "verifier_models": ["Anthropic Claude Sonnet 4"] if published else [],
+        },
+        "summary": "A concise summary of the sample study.",
+    }
+    (pkg / "meta.yaml").write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")
+
+    sources = {
+        "sources": [
+            {
+                "id": "P01",
+                "tier": "Tier 1",
+                "type": "treaty",
+                "title": "Treaty Text",
+                "author_or_issuer": "Council",
+                "date": "1800-01-01",
+                "language": "nl",
+                "repository": "National Archives",
+                "call_number_or_locator": "Box 1, fol. 2",
+                "canonical_url": "https://example.org/treaty",
+                "persistent_id": "ark:/12345/abc",
+                "snapshot_url": None,
+                "accessed_date": "2026-12-22",
+                "license_status": "Public Domain",
+                "inspection_level": "full_text",
+                "ocr_or_scan_checked": True,
+                "notes": "Official treaty manuscript.",
+            },
+            {
+                "id": "M01",
+                "tier": "Tier 4",
+                "type": "reference",
+                "title": "Sample Encyclopedia Entry",
+                "author_or_issuer": "Wikipedia",
+                "date": "2026-12-22",
+                "language": "en",
+                "repository": "Wikipedia",
+                "call_number_or_locator": "rev. 12345",
+                "canonical_url": "https://en.wikipedia.org/wiki/Sample",
+                "persistent_id": "oldid=12345",
+                "snapshot_url": None,
+                "accessed_date": "2026-12-22",
+                "license_status": "CC BY-SA 4.0",
+                "inspection_level": "full_text",
+                "ocr_or_scan_checked": True,
+                "notes": "Mainstream baseline.",
+            },
+        ]
+    }
+    (pkg / "sources.yaml").write_text(yaml.safe_dump(sources, sort_keys=False), encoding="utf-8")
+
+    claims = {
+        "claims": [
+            {
+                "id": "C01",
+                "core": True,
+                "statement": "Article 1 of the 1800 text establishes specific terms.",
+                "mainstream_contrast": "M01 omits Article 1.",
+                "verification_status": status,
+                "confidence_tier": "DIRECT-PRIMARY",
+                "supporting_sources": [{"source_id": "P01", "locator": "Art. 1", "note": "Verified."}],
+                "counter_or_nuance_sources": [],
+                "verifier_notes": "Confirmed." if published else "Pending.",
+            }
+        ]
+    }
+    (pkg / "claims.yaml").write_text(yaml.safe_dump(claims, sort_keys=False), encoding="utf-8")
+
+    (pkg / "README.md").write_text(
+        f"""# Sample Treaty Study
+
+| Field | Value |
+| :--- | :--- |
+| **Verification Status** | `{status}` |
+| **Confidence Tier** | `DIRECT-PRIMARY` |
+| **Finding Type** | `Type C` |
+| **Narrative Being Corrected** | `popular_reference` |
+| **Last Verified** | `2026-12-22` |
+
+> **AI-Based Research Notice:** Researched by AI agents. It has **not** been verified by the repository author.
+
+See `C01` citing [P01] and [M01].
+""",
+        encoding="utf-8",
+    )
+
+    (pkg / "manuscripts" / "en.md").write_text(
+        f"""# Sample Treaty Study
+
+- **Finding Type:** `Type C`
+- **Verification Status:** `{status}`
+- **Confidence Tier:** `DIRECT-PRIMARY`
+
+## 1. Executive Summary
+Compare [M01] against [P01] (`C01`).
+
+## 6. Steelman, Counter-Arguments, Limits & Open Questions
+Strongest mainstream argument and archival limits.
+""",
+        encoding="utf-8",
+    )
+
+    (pkg / "sources.md").write_text(
+        """# Sources
+
+### `[P01]` Treaty Text
+### `[M01]` Sample Encyclopedia Entry
+""",
+        encoding="utf-8",
+    )
+
+    if published:
+        (pkg / "VERIFICATION_REPORT.md").write_text(
+            "# Report\n\n- **Final Verdict:** `PASS`\n",
+            encoding="utf-8",
+        )
+        (pkg / "CHANGELOG.md").write_text(
+            "# Changelog\n\n## [1.0.0] - 2026-12-22\n- Promoted from `workspace/1800-sample-study/`.\n",
+            encoding="utf-8",
+        )
+
+    return pkg
+
+
+class ValidateProjectTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmpdir = Path(tempfile.mkdtemp())
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.tmpdir)
+
+    def test_valid_draft_passes(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        res = validate_project(pkg, mode="draft")
+        self.assertTrue(res.ok, res.errors)
+
+    def test_valid_published_passes(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=True)
+        res = validate_project(pkg, mode="published")
+        self.assertTrue(res.ok, res.errors)
+
+    def test_missing_persistent_id_and_snapshot_fails(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        s_path = pkg / "sources.yaml"
+        data = yaml.safe_load(s_path.read_text(encoding="utf-8"))
+        data["sources"][0]["persistent_id"] = None
+        data["sources"][0]["snapshot_url"] = None
+        s_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        res = validate_project(pkg, mode="draft")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("persistent_id" in e for e in res.errors))
+
+    def test_weakest_core_claim_mismatch_fails(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        c_path = pkg / "claims.yaml"
+        data = yaml.safe_load(c_path.read_text(encoding="utf-8"))
+        data["claims"][0]["confidence_tier"] = "PROVISIONAL-HYPOTHESIS"
+        c_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        res = validate_project(pkg, mode="draft")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("Weakest-core-claim" in e for e in res.errors))
+
+    def test_dangling_citation_fails(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        ms = pkg / "manuscripts" / "en.md"
+        ms.write_text(ms.read_text(encoding="utf-8") + "\nSee [P99].\n", encoding="utf-8")
+        res = validate_project(pkg, mode="draft")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("[P99]" in e for e in res.errors))
+
+    def test_same_company_verifier_fails_published(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=True)
+        m_path = pkg / "meta.yaml"
+        meta = yaml.safe_load(m_path.read_text(encoding="utf-8"))
+        meta["ai_provenance"]["verifier_models"] = ["Google Gemini 2.5 Pro"]
+        m_path.write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")
+        res = validate_project(pkg, mode="published")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("share company" in e for e in res.errors))
+
+    def test_compare_draft_allows_only_status_changes(self) -> None:
+        draft_root = self.tmpdir / "workspace"
+        pub_root = self.tmpdir / "projects"
+        draft_pkg = make_valid_package(draft_root, published=False)
+        pub_pkg = make_valid_package(pub_root, published=True)
+        res = validate_project(pub_pkg, mode="published", compare_draft=draft_pkg)
+        self.assertTrue(res.ok, res.errors)
+
+        # Introduce unauthorized substantive edit in published manuscript
+        ms = pub_pkg / "manuscripts" / "en.md"
+        ms.write_text(ms.read_text(encoding="utf-8") + "\nUnauthorized new thesis paragraph.\n", encoding="utf-8")
+        res2 = validate_project(pub_pkg, mode="published", compare_draft=draft_pkg)
+        self.assertFalse(res2.ok)
+        self.assertTrue(any("Post-PASS disallowed edit" in e for e in res2.errors))
+
+    def test_local_path_leak_fails(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        ms = pkg / "manuscripts" / "en.md"
+        ms.write_text(ms.read_text(encoding="utf-8") + "\nFile at /Users/alice/secret.pdf\n", encoding="utf-8")
+        res = validate_project(pkg, mode="draft")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("leak" in e for e in res.errors))
+
+    def test_pass_with_minor_revisions_rejected_for_published(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=True)
+        (pkg / "VERIFICATION_REPORT.md").write_text(
+            "# Report\n\n- **Final Verdict:** `PASS WITH MINOR REVISIONS`\n",
+            encoding="utf-8",
+        )
+        res = validate_project(pkg, mode="published")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("unambiguous 'PASS'" in e for e in res.errors))
+
+    def test_evidence_attribution_enforced(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        (pkg / "evidence" / "comparison.csv").write_text("col1,col2\na,b\n", encoding="utf-8")
+        res = validate_project(pkg, mode="draft")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("ATTRIBUTION.md" in e for e in res.errors))
+
+        (pkg / "evidence" / "ATTRIBUTION.md").write_text(
+            "# Attribution\n\n| comparison.csv | Table | P01 | CC0 |\n",
+            encoding="utf-8",
+        )
+        res2 = validate_project(pkg, mode="draft")
+        self.assertTrue(res2.ok, res2.errors)
+
+    def test_tier4_mainstream_source_in_supporting_sources_fails(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        c_path = pkg / "claims.yaml"
+        data = yaml.safe_load(c_path.read_text(encoding="utf-8"))
+        data["claims"][0]["supporting_sources"].append(
+            {"source_id": "M01", "locator": "Section 1", "note": "Invalid Tier 4 support."}
+        )
+        c_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+
+        res = validate_project(pkg, mode="draft")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("Tier 4" in e and "M01" in e for e in res.errors), res.errors)
+
+        # Moving M01 to counter_or_nuance_sources (baseline contrast) must pass cleanly
+        data["claims"][0]["supporting_sources"].pop()
+        data["claims"][0]["counter_or_nuance_sources"].append(
+            {"source_id": "M01", "locator": "Section 1", "note": "Mainstream baseline contrast."}
+        )
+        c_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        res2 = validate_project(pkg, mode="draft")
+        self.assertTrue(res2.ok, res2.errors)
+
+    def test_category_mainstream_baseline_in_supporting_sources_fails(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        s_path = pkg / "sources.yaml"
+        s_data = yaml.safe_load(s_path.read_text(encoding="utf-8"))
+        s_data["sources"][0]["category"] = "mainstream_baseline"
+        s_path.write_text(yaml.safe_dump(s_data, sort_keys=False), encoding="utf-8")
+
+        res = validate_project(pkg, mode="draft")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("Tier 4" in e and "P01" in e for e in res.errors), res.errors)
+
+    def test_readme_unresolved_citation_fails(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        readme = pkg / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8") + "\nDangling refs: [P99] and `[S99]`.\n",
+            encoding="utf-8",
+        )
+        res = validate_project(pkg, mode="draft")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("README.md" in e and "[P99]" in e for e in res.errors), res.errors)
+        self.assertTrue(any("README.md" in e and "[S99]" in e for e in res.errors), res.errors)
+
+    def test_translations_unresolved_citation_fails(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        t_file = pkg / "translations" / "P01.md"
+        t_file.write_text(
+            "# Parallel Text — `[P01]`\n\nCompared against [M01] (baseline).\n",
+            encoding="utf-8",
+        )
+        res_ok = validate_project(pkg, mode="draft")
+        self.assertTrue(res_ok.ok, res_ok.errors)
+
+        t_file.write_text(
+            t_file.read_text(encoding="utf-8") + "\nSee also [P99] and `[M99]`.\n",
+            encoding="utf-8",
+        )
+        res_bad = validate_project(pkg, mode="draft")
+        self.assertFalse(res_bad.ok)
+        self.assertTrue(any("translations/P01.md" in e and "[P99]" in e for e in res_bad.errors), res_bad.errors)
+        self.assertTrue(any("translations/P01.md" in e and "[M99]" in e for e in res_bad.errors), res_bad.errors)
+
+    def test_markdown_links_and_code_blocks_no_false_positives(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        tricky_md = """
+```yaml
+# Fenced backtick code block
+example: "[P99] [S99] [M99]"
+```
+
+~~~text
+Tilde fenced code block: [P98]
+~~~
+
+Inline link text: [P97](https://example.org/p97) and [see [S97]](https://example.org/wiki_(1800))
+Inline link URL: [doc](https://example.org/items/[M97]) and ![P96](https://example.org/img.png)
+Reference links: [label][P95], [S95][ext-ref], [M95][], and shortcut [P95]
+Inline code snippet: `extract("[P94]")` and ``[S94]``
+Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
+
+[P95]: https://example.org/ref-p95
+[ext-ref]: https://example.org/ext
+"""
+        for rel in (Path("README.md"), Path("manuscripts/en.md")):
+            path = pkg / rel
+            path.write_text(path.read_text(encoding="utf-8") + tricky_md, encoding="utf-8")
+        (pkg / "translations" / "P01.md").write_text("# Parallel Text `[P01]`\n" + tricky_md, encoding="utf-8")
+
+        res = validate_project(pkg, mode="draft")
+        self.assertTrue(res.ok, res.errors)
+        self.assertEqual(res.warnings, [])
+
+        # Confirm backtick-wrapped standalone unknown citation IS still caught
+        t_path = pkg / "translations" / "P01.md"
+        t_path.write_text(t_path.read_text(encoding="utf-8") + "\nBroken standalone `[P88]`.\n", encoding="utf-8")
+        res2 = validate_project(pkg, mode="draft")
+        self.assertFalse(res2.ok)
+        self.assertTrue(any("translations/P01.md" in e and "[P88]" in e for e in res2.errors), res2.errors)
+
+    def test_evidence_attribution_mentions_every_file_strictly(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        (pkg / "evidence" / "data.csv").write_text("a,b\n1,2\n", encoding="utf-8")
+        (pkg / "evidence" / "metadata.csv").write_text("k,v\nx,y\n", encoding="utf-8")
+        (pkg / "evidence" / "ATTRIBUTION.md").write_text(
+            "# Attribution\n\n| `metadata.csv` | Meta | P01 | CC0 |\n",
+            encoding="utf-8",
+        )
+        # 'data.csv' must NOT be falsely satisfied by substring match inside 'metadata.csv'
+        res = validate_project(pkg, mode="draft")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("evidence/data.csv" in e for e in res.errors), res.errors)
+
+        (pkg / "evidence" / "ATTRIBUTION.md").write_text(
+            "# Attribution\n\n| `metadata.csv` | Meta | `[P01]` | CC0 |\n| `data.csv` | Data | `[P01]` | CC0 |\n",
+            encoding="utf-8",
+        )
+        res2 = validate_project(pkg, mode="draft")
+        self.assertTrue(res2.ok, res2.errors)
+
+        # Duplicate basenames in distinct subdirectories require explicit relative path documentation
+        (pkg / "evidence" / "a").mkdir(parents=True, exist_ok=True)
+        (pkg / "evidence" / "b").mkdir(parents=True, exist_ok=True)
+        (pkg / "evidence" / "a" / "chart.csv").write_text("x\n1\n", encoding="utf-8")
+        (pkg / "evidence" / "b" / "chart.csv").write_text("x\n2\n", encoding="utf-8")
+        (pkg / "evidence" / "ATTRIBUTION.md").write_text(
+            (pkg / "evidence" / "ATTRIBUTION.md").read_text(encoding="utf-8")
+            + "| `a/chart.csv` | Chart A | `[P01]` | CC0 |\n",
+            encoding="utf-8",
+        )
+        res3 = validate_project(pkg, mode="draft")
+        self.assertFalse(res3.ok)
+        self.assertTrue(any("evidence/b/chart.csv" in e for e in res3.errors), res3.errors)
+
+        # Unresolved citation inside evidence/ATTRIBUTION.md is also rejected
+        (pkg / "evidence" / "ATTRIBUTION.md").write_text(
+            (pkg / "evidence" / "ATTRIBUTION.md").read_text(encoding="utf-8")
+            + "| `b/chart.csv` | Chart B | `[P99]` | CC0 |\n",
+            encoding="utf-8",
+        )
+        res4 = validate_project(pkg, mode="draft")
+        self.assertFalse(res4.ok)
+        self.assertTrue(any("evidence/ATTRIBUTION.md" in e and "[P99]" in e for e in res4.errors), res4.errors)
+
+    def test_bare_root_url_warns_for_primary_and_secondary(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        s_path = pkg / "sources.yaml"
+        s_data = yaml.safe_load(s_path.read_text(encoding="utf-8"))
+        # Primary with trailing-slash root URL
+        s_data["sources"][0]["canonical_url"] = "https://example.org/"
+        # Add secondary with empty-path root URL
+        s_data["sources"].append(
+            {
+                "id": "S01",
+                "tier": "Tier 3",
+                "type": "journal_article",
+                "title": "Scholarly Study",
+                "author_or_issuer": "Historian",
+                "date": "2020",
+                "language": "en",
+                "repository": "Author Site",
+                "call_number_or_locator": "pp. 1-10",
+                "canonical_url": "https://scholar.example.org",
+                "persistent_id": "doi:10.1234/example",
+                "snapshot_url": None,
+                "accessed_date": "2026-12-22",
+                "license_status": "Copyrighted (citation/fair-use only)",
+                "inspection_level": "excerpt",
+                "ocr_or_scan_checked": True,
+                "notes": "Secondary analysis.",
+            }
+        )
+        s_path.write_text(yaml.safe_dump(s_data, sort_keys=False), encoding="utf-8")
+        (pkg / "sources.md").write_text(
+            (pkg / "sources.md").read_text(encoding="utf-8") + "### `[S01]` Scholarly Study\n",
+            encoding="utf-8",
+        )
+        (pkg / "README.md").write_text(
+            (pkg / "README.md").read_text(encoding="utf-8") + "Also see [S01].\n",
+            encoding="utf-8",
+        )
+
+        res = validate_project(pkg, mode="draft")
+        self.assertTrue(res.ok, res.errors)
+        self.assertTrue(any("[P01]" in w and "bare root" in w for w in res.warnings), res.warnings)
+        self.assertTrue(any("[S01]" in w and "bare root" in w for w in res.warnings), res.warnings)
+
+    def test_root_url_with_query_fragment_or_tier4_does_not_warn(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        s_path = pkg / "sources.yaml"
+        s_data = yaml.safe_load(s_path.read_text(encoding="utf-8"))
+        # Primary with query parameter on root path -> specific item, no warning
+        s_data["sources"][0]["canonical_url"] = "https://example.org/?doc=1762"
+        # Tier 4 mainstream source with bare root URL -> exempt from warning
+        s_data["sources"][1]["canonical_url"] = "https://en.wikipedia.org/"
+        # Secondary with fragment on root path -> no warning
+        s_data["sources"].append(
+            {
+                "id": "S01",
+                "tier": "Tier 3",
+                "type": "journal_article",
+                "title": "Scholarly Note",
+                "author_or_issuer": "Historian",
+                "date": "2020",
+                "language": "en",
+                "repository": "Journal",
+                "call_number_or_locator": "sec. 2",
+                "canonical_url": "https://journal.example.org/#article-2",
+                "persistent_id": "doi:10.1234/example2",
+                "snapshot_url": None,
+                "accessed_date": "2026-12-22",
+                "license_status": "Copyrighted (citation/fair-use only)",
+                "inspection_level": "excerpt",
+                "ocr_or_scan_checked": True,
+                "notes": "Secondary note.",
+            }
+        )
+        s_path.write_text(yaml.safe_dump(s_data, sort_keys=False), encoding="utf-8")
+        (pkg / "sources.md").write_text(
+            (pkg / "sources.md").read_text(encoding="utf-8") + "### `[S01]` Scholarly Note\n",
+            encoding="utf-8",
+        )
+        (pkg / "README.md").write_text(
+            (pkg / "README.md").read_text(encoding="utf-8") + "Also see [S01].\n",
+            encoding="utf-8",
+        )
+
+        res = validate_project(pkg, mode="draft")
+        self.assertTrue(res.ok, res.errors)
+        self.assertEqual(res.warnings, [])
+
+    def test_cli_multi_path_support(self) -> None:
+        pkg1 = make_valid_package(self.tmpdir / "a", slug="1800-study-one", published=False)
+        pkg2 = make_valid_package(self.tmpdir / "b", slug="1810-study-two", published=False)
+
+        # Single directory with --slug still works (backward compatible)
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            rc_single = cli_main([str(pkg1), "--mode", "draft", "--slug", "1800-study-one"])
+        self.assertEqual(rc_single, 0, err.getvalue())
+        self.assertIn("OK:", out.getvalue())
+
+        # Multiple valid directories -> exit 0
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            rc_multi_ok = cli_main([str(pkg1), str(pkg2), "--mode", "draft"])
+        self.assertEqual(rc_multi_ok, 0, err.getvalue())
+        self.assertEqual(out.getvalue().count("OK:"), 2)
+
+        # One valid, one failing -> validates both and returns non-zero (1)
+        ms2 = pkg2 / "manuscripts" / "en.md"
+        ms2.write_text(ms2.read_text(encoding="utf-8") + "\nSee [P99].\n", encoding="utf-8")
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            rc_multi_fail = cli_main([str(pkg1), str(pkg2), "--mode", "draft"])
+        self.assertEqual(rc_multi_fail, 1)
+        self.assertIn("OK:", out.getvalue())
+        self.assertIn("FAILED:", err.getvalue())
+        self.assertIn("[P99]", err.getvalue())
+
+    def test_cli_multi_path_rejects_single_dir_only_flags(self) -> None:
+        pkg1 = make_valid_package(self.tmpdir / "a", slug="1800-study-one", published=False)
+        pkg2 = make_valid_package(self.tmpdir / "b", slug="1810-study-two", published=False)
+
+        for flag_args, expected_flag in (
+            (["--slug", "1800-study-one"], "--slug"),
+            (["--compare-draft", str(pkg1)], "--compare-draft"),
+        ):
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                rc = cli_main([str(pkg1), str(pkg2), "--mode", "draft", *flag_args])
+            self.assertNotEqual(rc, 0)
+            self.assertIn(expected_flag, err.getvalue())
+            self.assertIn("single project_dir", err.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

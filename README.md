@@ -41,7 +41,10 @@ Every published project is also classified by **Finding Type** (`Type A: Archiva
 | [AGENTS.md](AGENTS.md) | Operating manual for AI agents working in this repository. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Guide for historians, archivists, and readers to challenge claims, report errors, or suggest sources. |
 | `projects/` | **Published outputs**: polished manuscripts, annotated bibliographies, parallel translations, verification reports, and machine-readable `meta.yaml`, `sources.yaml`, and `claims.yaml`. |
+| `scripts/` | Automated validation suite: [`validate_project.py`](scripts/validate_project.py) (draft/published package validator with multi-path support, `--compare-draft` post-`PASS` parity check, and `--check-git` private-file isolation check) and [`test_validate_project.py`](scripts/test_validate_project.py) (unit tests). |
 | `templates/` | Standard directory and file templates for new projects and local workspaces. |
+
+**Validation commands:** Run `python3 scripts/validate_project.py <project_dir> [...] [--mode draft|published] [--compare-draft <draft_dir>] [--check-git]` to validate one or more project packages, and `python3 -m unittest discover -s scripts -v` to run the validator unit tests.
 
 *(Note: `workspace/`, `plans/`, and `human_action_requests.md` are intentionally local-only and excluded via `.gitignore` so drafts, raw scrapes, copyrighted reference copies, handoffs, dead-end logs, and the maintainer's private action queue stay out of the public repository. Other documents mention these paths because the AI agents use them locally.)*
 
