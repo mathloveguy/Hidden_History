@@ -54,7 +54,7 @@
 - **Finding Type (`Type A`/`B`/`C`) Accurate?** YES / NO — `<comment>`
 - **Confidence Tier Conservative & Accurate?** YES / NO — `<comment>`
 - **Affected Side's Own Sources Used, or Their Absence Explained?** YES / NO — `<comment>`
-- **`abstract_only` Sources Cited Only as Allowed?** YES / NO — `<comment>`
+- **`abstract_only` / `metadata_only` Sources Cited Only as Allowed?** YES / NO — `<comment>`
 - **Project Status and Tier Equal the Weakest Core Claim?** YES / NO — `<comment>`
 - **Source Criticism Applied; Claims Not Stronger Than Their Sources?** YES / NO — `<comment>`
 - **Zero Copyrighted Full Texts / Unlicensed Media in `drafts/`?** YES / NO — `<comment>`

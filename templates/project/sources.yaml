@@ -14,7 +14,7 @@ sources:
     snapshot_url: null # Wayback Machine or Perma.cc (online sources need this or persistent_id)
     accessed_date: null # YYYY-MM-DD when directly inspected
     license_status: "Public Domain" # Public Domain | CC BY | Copyrighted (citation/fair-use only)
-    inspection_level: null # full_text | excerpt | abstract_only
+    inspection_level: null # full_text | excerpt | abstract_only | metadata_only
     ocr_or_scan_checked: false # set to true only after actually checking
     verified_excerpt_original: "Verbatim original-language excerpt (optional short anchor)"
     notes: "Provenance and reliability notes."
@@ -33,6 +33,6 @@ sources:
     snapshot_url: null # Wayback Machine or Perma.cc (online sources need this or persistent_id)
     accessed_date: null # YYYY-MM-DD when directly inspected
     license_status: "Copyrighted (citation/fair-use only)"
-    inspection_level: null # full_text | excerpt | abstract_only
+    inspection_level: null # full_text | excerpt | abstract_only | metadata_only
     ocr_or_scan_checked: false # set to true only after actually checking
     notes: "Documents prevailing English baseline narrative."

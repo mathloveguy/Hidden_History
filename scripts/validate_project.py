@@ -56,7 +56,7 @@ STATUS_RANK = {
     "ai-independently-verified": 3,
 }
 VALID_TIERS = {"Tier 1", "Tier 2", "Tier 3", "Tier 4"}
-VALID_INSPECTION_LEVELS = {"full_text", "excerpt", "abstract_only"}
+VALID_INSPECTION_LEVELS = {"full_text", "excerpt", "abstract_only", "metadata_only"}
 
 SOURCE_ID_RE = re.compile(r"^(P|S|M)\d{2,}$")
 CLAIM_ID_RE = re.compile(r"^C\d{2,}$")
@@ -587,9 +587,12 @@ def validate_claims(
     result: ValidationResult,
     tier4_sources: set[str] | None = None,
     abstract_only_sources: set[str] | None = None,
+    metadata_only_sources: set[str] | None = None,
 ) -> tuple[set[str], set[str]]:
     tier4_ids = tier4_sources or set()
     abstract_ids = abstract_only_sources or set()
+    metadata_ids = metadata_only_sources or set()
+    limited_ids = abstract_ids | metadata_ids
     claims = claims_data.get("claims")
     if not isinstance(claims, list) or not claims:
         result.error("claims.yaml must contain a non-empty 'claims' list")
@@ -682,6 +685,16 @@ def validate_claims(
                 result.warn(
                     f"claims.yaml [{cid}] rests only on sources read as abstracts {sorted(supp_ids)} "
                     "(METHODOLOGY.md: these may be cited only for what the abstract states)"
+                )
+            elif supp_ids and supp_ids <= metadata_ids:
+                result.warn(
+                    f"claims.yaml [{cid}] rests only on metadata_only sources {sorted(supp_ids)} "
+                    "(no abstract or full text inspected)"
+                )
+            elif supp_ids and supp_ids <= limited_ids:
+                result.warn(
+                    f"claims.yaml [{cid}] rests only on abstract_only/metadata_only sources {sorted(supp_ids)} "
+                    "(no full text or excerpt inspected)"
                 )
 
         counter = claim.get("counter_or_nuance_sources")
@@ -1083,6 +1096,7 @@ def validate_project(
     claim_ids: set[str] = set()
     claims_cited_sources: set[str] = set()
     if claims_data is not None:
+        sources_list = (sources_data or {}).get("sources") or []
         claim_ids, claims_cited_sources = validate_claims(
             claims_data,
             meta,
@@ -1092,8 +1106,13 @@ def validate_project(
             tier4_sources=tier4_sources,
             abstract_only_sources={
                 src["id"]
-                for src in (sources_data or {}).get("sources") or []
+                for src in sources_list
                 if isinstance(src, dict) and isinstance(src.get("id"), str) and src.get("inspection_level") == "abstract_only"
+            },
+            metadata_only_sources={
+                src["id"]
+                for src in sources_list
+                if isinstance(src, dict) and isinstance(src.get("id"), str) and src.get("inspection_level") == "metadata_only"
             },
         )
 

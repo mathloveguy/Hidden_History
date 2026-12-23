@@ -620,6 +620,60 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
         self.assertTrue(res.ok, res.errors)
         self.assertTrue(any("abstracts" in w for w in res.warnings), res.warnings)
 
+    def test_metadata_only_inspection_level_and_warnings(self) -> None:
+        # Pure metadata_only source is accepted (no error) and warns in both draft and published modes
+        for mode, published in (("draft", False), ("published", True)):
+            with self.subTest(mode=mode):
+                pkg = make_valid_package(self.tmpdir / f"meta-{mode}", published=published)
+                sources = yaml.safe_load((pkg / "sources.yaml").read_text(encoding="utf-8"))
+                sources["sources"][0]["inspection_level"] = "metadata_only"
+                (pkg / "sources.yaml").write_text(yaml.safe_dump(sources, sort_keys=False), encoding="utf-8")
+                res = validate_project(pkg, mode=mode)
+                self.assertTrue(res.ok, res.errors)
+                self.assertTrue(any("metadata_only" in w for w in res.warnings), res.warnings)
+
+        # Mixed abstract_only + metadata_only supporting sources still warn
+        pkg_mix = make_valid_package(self.tmpdir / "meta-abs-mix", published=False)
+        s_path = pkg_mix / "sources.yaml"
+        sources = yaml.safe_load(s_path.read_text(encoding="utf-8"))
+        sources["sources"][0]["inspection_level"] = "metadata_only"
+        s2 = dict(sources["sources"][0])
+        s2["id"] = "S01"
+        s2["tier"] = "Tier 3"
+        s2["inspection_level"] = "abstract_only"
+        sources["sources"].append(s2)
+        s_path.write_text(yaml.safe_dump(sources, sort_keys=False), encoding="utf-8")
+        c_path = pkg_mix / "claims.yaml"
+        claims = yaml.safe_load(c_path.read_text(encoding="utf-8"))
+        claims["claims"][0]["supporting_sources"].append(
+            {"source_id": "S01", "locator": "Abstract", "note": "Abstract check."}
+        )
+        c_path.write_text(yaml.safe_dump(claims, sort_keys=False), encoding="utf-8")
+        append_to(pkg_mix / "sources.md", "### `[S01]` Secondary Source\n")
+        append_to(pkg_mix / "README.md", "\nSee [S01].\n")
+        res_mix = validate_project(pkg_mix, mode="draft")
+        self.assertTrue(res_mix.ok, res_mix.errors)
+        self.assertTrue(
+            any("abstract_only/metadata_only" in w for w in res_mix.warnings), res_mix.warnings
+        )
+
+        # Adding a full_text supporting source clears the metadata_only warning
+        s3 = dict(sources["sources"][0])
+        s3["id"] = "P02"
+        s3["tier"] = "Tier 1"
+        s3["inspection_level"] = "full_text"
+        sources["sources"].append(s3)
+        s_path.write_text(yaml.safe_dump(sources, sort_keys=False), encoding="utf-8")
+        claims["claims"][0]["supporting_sources"].append(
+            {"source_id": "P02", "locator": "p. 1", "note": "Full text check."}
+        )
+        c_path.write_text(yaml.safe_dump(claims, sort_keys=False), encoding="utf-8")
+        append_to(pkg_mix / "sources.md", "### `[P02]` Full Primary\n")
+        append_to(pkg_mix / "README.md", "\nSee [P02].\n")
+        res_full = validate_project(pkg_mix, mode="draft")
+        self.assertTrue(res_full.ok, res_full.errors)
+        self.assertEqual(res_full.warnings, [], res_full.warnings)
+
     def test_compare_draft_rejects_new_claim_mentioning_verified(self) -> None:
         draft_pkg = make_valid_package(self.tmpdir / "workspace", published=False)
         pub_pkg = make_valid_package(self.tmpdir / "projects", published=True)

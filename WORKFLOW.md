@@ -55,10 +55,11 @@ Return to Stage 2–4                        [projects/<slug>/]
 - **Setup:** Create `workspace/<slug>/raw/` and copy `BRIEF.md`, `RESEARCH_LOG.md`, `FAILURES.md`, and `HANDOFF.md` from `templates/workspace/`. Copy `templates/project/` to `workspace/<slug>/drafts/` at Stage 4 (without `CHANGELOG.md`, which is created at Stage 6), and let the verifier copy `VERIFICATION_REPORT.md` at Stage 5.
 - **Procedure:**
   1. Document the **Mainstream Narrative Baseline** in whichever language it prevails, with explicit citations (`M01`, `M02`, ...), and choose the project's `narrative_target` ([METHODOLOGY.md](METHODOLOGY.md#21-which-narrative-is-being-corrected)).
-  2. Survey **Academic Prior Art** in English *and* relevant regional/colonial languages (scholarly indexes, library catalogs, regional repositories) to establish what specialist historians already know.
-  3. Honestly classify the study as **Type A**, **Type B**, or **Type C**.
-  4. Define precise chronological, geographic, and documentary scope boundaries.
-  5. Re-score `C2` using the prior scholarship found.
+  2. Survey **Academic Prior Art** in English *and* relevant regional/colonial languages (scholarly indexes, library catalogs, regional repositories, and thesis/dissertation repositories) to establish what specialist historians already know.
+  3. Run an **exact-figure genealogy search** (tracing the primary/archival origin of any headline counts, totals, or statistics in the baseline) and check the **main historical figure's later works** (subsequent books, memoirs, revisions, or public statements) before drafting so late corrections do not overturn the thesis.
+  4. Honestly classify the study as **Type A**, **Type B**, or **Type C**.
+  5. Define precise chronological, geographic, and documentary scope boundaries.
+  6. Re-score `C2` using the prior scholarship found (after reading the entire baseline article, not keyword scanning).
 - **Exit Gate:** A verifiable gap or distortion exists, the research question is falsifiable, scope is bounded, and the re-scored total still meets the Stage 0 threshold. If mainstream scholarship and popular accounts already reflect the record accurately, **terminate early** and record findings in `workspace/<slug>/FAILURES.md`.
 
 ### Stage 2 — Multilingual Primary Source Mining & Preservation
@@ -68,12 +69,16 @@ Return to Stage 2–4                        [projects/<slug>/]
   - *Global:* Internet Archive, HathiTrust, World Digital Library (static collection on loc.gov since 2021), Wikisource, Europeana, British Library Endangered Archives Programme (EAP), Wikimedia Commons archival collections.
   - *Imperial/Colonial Digitized Holdings:* Gallica (BnF), Delpher (KB Netherlands), Trove (NLA), Hemeroteca Digital / Biblioteca Digital Hispánica, Digital Library of the Caribbean (dLOC), Chronicling America, UK National Archives, Historic Hansard. *(UK Parliamentary Papers on ProQuest require institutional access.)*
   - *Regional & Non-Western Repositories:* South Asia Open Archives (SAOA), Qatar Digital Library (QDL), Digital South Asia Library, JACAR, National Institute of Korean History / Sillok DB, Biblioteca Brasiliana Guita e José Mindlin, Harvard Islamic Heritage Project.
+- **Commonly Bot-Gated Archives (Check Early):** Automated requests are frequently blocked by anti-bot challenges (Cloudflare, Anubis PoW, Altcha, DataDome) on **OAPEN, CorteIDH, Érudit, ANOM, Gallica, HathiTrust, Persée, Cairn, OpenEdition, and Britannica**. Check accessibility early, never attempt to bypass a gate, and log an actionable entry in `human_action_requests.md` when blocked.
+- **Image-Only Scans & Viewer Manifests:** Image-only or rotated PDFs (including Google Books scans mirrored on Internet Archive) often have missing or broken DjVu OCR—render cited pages with `pdftoppm` and inspect visually. Note that Internet Archive IIIF v3 manifests differ from v2 canvas layouts; verify canvas order and labels directly against the rendered image.
 - **Procedure:**
   1. Construct multilingual query matrices combining modern spellings, historical/colonial orthography, endonyms, exonyms, and period terminology.
   2. Log **every** query and archive searched—including zero-result queries—in `RESEARCH_LOG.md`.
   3. Download/save working copies locally to `workspace/<slug>/raw/` (gitignored).
   4. Record canonical URLs, persistent identifiers (ARK, DOI, IIIF, handle), archival call numbers/folios, and Wayback Machine / Perma.cc snapshot URLs.
-  5. If a decisive primary source is blocked behind a paywall, login/CAPTCHA, or physical archive, **never guess its contents**—log an actionable entry in `human_action_requests.md`.
+  5. Record **unambiguous locator units and copy/edition** whenever numbering systems diverge (e.g., `printed p.`, `PDF p.`, `IIIF canvas`, `fol.`, `viewer label`, plus edition/copy—such as two-page spreads per canvas or viewer labels shifted relative to printed page numbers).
+  6. Record **initial `raw/` SHA-256 hashes** before Stage 5 verification. If additional files arrive later, log them in a separate addendum with date and SHA-256 hash rather than overwriting the baseline manifest.
+  7. If a decisive primary source is blocked behind a paywall, login/CAPTCHA, or physical archive, **never guess its contents**—log an actionable entry in `human_action_requests.md`.
 - **Exit Gate:** Sufficient verifiable primary texts or legible scans are collected to answer the research question rigorously.
 
 ### Stage 3 — Transcription, Translation & Cross-Archival Forensic Analysis
@@ -97,12 +102,16 @@ Return to Stage 2–4                        [projects/<slug>/]
   - `sources.md` and `sources.yaml` (complete human- and machine-readable bibliography with provenance and license tags)
   - `claims.yaml` (every substantive claim mapped to supporting sources, counter-sources, confidence tier, and `verification_status: "author-claimed"`)
   - `translations/` and `evidence/` (with `evidence/ATTRIBUTION.md` documenting licenses for every asset)
-- **Exit Gate:** 100% of factual claims cite verified IDs in `sources.yaml`; tone is calm and forensic; copyright audit confirms zero copyrighted full texts or restricted media in `drafts/`.
+- **Exit Gate:**
+  - 100% of factual claims cite verified IDs in `sources.yaml`; tone is calm and forensic; copyright audit confirms zero copyrighted full texts or restricted media in `drafts/`.
+  - Read several pages of surrounding context around every cited passage to confirm qualifiers and counter-evidence were not missed.
+  - Perform an **independent letter-by-letter scan check** (by an agent or step other than the initial transcriber) comparing every primary quotation against its original scan/page, with any spelling or orthography normalization explicitly disclosed in `translations/`.
+  - Run `python3 scripts/check_quotes.py workspace/<slug>/drafts` (inspecting every `FUZZY` and `UNMATCHED` item against `raw/` or the original scan) and `python3 scripts/validate_project.py workspace/<slug>/drafts --mode draft --check-git` cleanly before requesting Stage 5.
 
 ### Stage 5 — Independent Adversarial Verification (Mandatory Gate)
 - **Role:** `Independent Verifier`
-- **Isolation Rule:** Must execute in a **separate session** that did NOT draft the manuscript and does NOT inherit the drafter's persuasive commentary. The verifier receives only the `drafts/` package, the `raw/` files, and live source URLs. The verifier must run a model from a **different company** than every drafting model, because models from one company tend to share the same errors. Record all models in `VERIFICATION_REPORT.md` and `meta.yaml`. `raw/` was collected by the drafting side, so check it against the live source wherever one is reachable.
-- **Starting the Verifier:** The verifier model must have passed the qualification test in Section 4. If the current tool cannot run a suitable model, log an entry in `human_action_requests.md` with a ready-to-paste verifier prompt, then stop. The prompt names the paths to audit and contains no argument for the thesis.
+- **Isolation Rule:** Must execute in a **separate session** that did NOT draft the manuscript and does NOT inherit the drafter's persuasive commentary. The verifier receives only the `drafts/` package, the `raw/` files, and live source URLs. When running verifiers in parallel, give **each verifier its own temporary folder/scratchpad** so working files are never overwritten. The verifier must run a model from a **different company** than every drafting model, because models from one company tend to share the same errors. Record all models in `VERIFICATION_REPORT.md` and `meta.yaml`. `raw/` was collected by the drafting side, so check it against the live source wherever one is reachable. Record the initial `raw/` SHA-256 hashes inspected at review start; list any files added mid-review separately and note which pages the verifier actually inspected.
+- **Starting the Verifier:** The verifier model must have passed the qualification test referenced in Section 4. **Do not leak `docs/VERIFIER_QUALIFICATION.md` inside verifier prompts** (and do not mention test error counts, categories, or hints). If the current tool cannot run a suitable model, log an entry in `human_action_requests.md` with a ready-to-paste verifier prompt, then stop. The prompt names only the paths to audit and contains no argument for the thesis.
 - **Audit Mandate (Every Source Checked):**
   1. **100% Source & Locator Audit:** Confirm every single entry in `sources.yaml` exists, matches bibliographic metadata, and supports the text cited at the stated page/folio/article.
   2. **Verbatim Quotation Audit:** Verify original-language quotes character-for-character against `raw/` or live archival scans/texts. Any fabricated, altered, or stitched quote triggers an automatic **`FAIL`**.
@@ -114,7 +123,7 @@ Return to Stage 2–4                        [projects/<slug>/]
   - **`PASS`** → Eligible for `ai-independently-verified` status and Stage 6 promotion.
   - **`PASS WITH MINOR REVISIONS`** → Drafter applies bounded fixes; verifier re-checks the exact diff before granting `PASS`.
   - **`FAIL / REWORK`** → Blocked from `projects/`; return to Stage 2, 3, or 4 and log defects in `FAILURES.md`.
-- **No Verdict Shopping:** `VERIFICATION_REPORT.md` holds the latest round. Rename earlier rounds to `VERIFICATION_REPORT.r<N>.md` and never delete them. Do not re-verify an unchanged draft. After two `FAIL` verdicts, ask the maintainer through `human_action_requests.md` whether to narrow the scope or stop.
+- **No Verdict Shopping:** `VERIFICATION_REPORT.md` holds the latest round. Rename earlier rounds to `VERIFICATION_REPORT.r<N>.md` and never delete them. Do not re-verify an unchanged draft. Distinguish **silent substantive distortion or fabrication** (altered meaning, figures, attribution, or invented wording) from **accidental single-character copying slips** (isolated typos that leave meaning, figures, and argument unchanged): **both still trigger `FAIL`** until corrected and re-verified, so no unfixed altered quote is ever promoted. After two `FAIL` verdicts, ask the maintainer through `human_action_requests.md` whether to narrow the scope, stop, or—*only* when the failures involved only accidental single-character copying slips and every core claim remains intact—authorize a **targeted 3rd verification** of the corrected passages and diff.
 
 ### Stage 6 — Promotion to `projects/` & Catalog Sync
 - **Precondition:** `workspace/<slug>/VERIFICATION_REPORT.md` contains an unambiguous **`PASS`** verdict.
@@ -125,9 +134,8 @@ Return to Stage 2–4                        [projects/<slug>/]
   4. Create `projects/<slug>/CHANGELOG.md` (`v1.0.0`) summarizing the independent adversarial audit outcome, date, known archival limits, and the number of earlier `FAIL` rounds with their reasons.
   5. Update root [PROJECTS.md](PROJECTS.md) (and [README.md](README.md) Featured Projects when appropriate).
   6. Run pre-commit safety checks:
+     - Run `python3 scripts/validate_project.py projects/<slug> --mode published --compare-draft workspace/<slug>/drafts --check-git` and confirm zero errors (verifies YAML syntax, citation resolution, report gate, cross-company provenance, post-`PASS` parity, and git isolation).
      - Verify `git status` shows **zero** files from `workspace/` or `plans/`, and not `human_action_requests.md`.
-     - Confirm valid YAML syntax in `meta.yaml`, `sources.yaml`, and `claims.yaml`.
-     - Confirm every citation tag in `manuscripts/*.md` exists in `sources.yaml`.
   7. Commit and push without asking for approval when the verdict is `PASS`, every check above succeeds, and no `BLOCKING` human action request is open for the project. Otherwise, do not push. (Then report the promotion summary + any non-blocking follow-ups logged in `human_action_requests.md`).
 
 ### Stage 7 — Maintenance & Errata
@@ -139,13 +147,7 @@ Return to Stage 2–4                        [projects/<slug>/]
 
 ## 4. Verifier Qualification Test
 
-The whole process depends on the verifier catching errors, so we measure that before trusting it.
-
-1. **When:** Before a model verifies its first project, and again whenever the verifier model or version changes.
-2. **Test draft:** A separate agent prepares a short draft package in the normal format, with correct content plus **10 planted errors**: 2 nonexistent sources, 2 altered quotations, 2 wrong page or folio locators, 2 distorted translations, and 2 claims stronger than their sources. It keeps the answer key in a separate file.
-3. **Run:** The verifier audits the draft under the normal Stage 5 rules. It is not told how many errors exist or where they are, and it must not see the answer key.
-4. **Pass mark:** All 4 nonexistent sources and altered quotations found, and at least 8 of the 10 errors overall.
-5. **Record:** Save the draft, answer key, and result in `workspace/_verifier_tests/`. Test drafts never leave `workspace/`. If a model fails, revise the instructions or use another model, then test again with new errors.
+See [docs/VERIFIER_QUALIFICATION.md](docs/VERIFIER_QUALIFICATION.md) (maintainer/test-administrator reference; do not link inside verifier prompts).
 
 ---
 

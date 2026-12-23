@@ -90,6 +90,8 @@ Before copying `workspace/<slug>/drafts/` into `projects/<slug>/`:
 - [ ] `projects/<slug>/README.md` displays the verification badge, finding type, confidence tier, and the AI-research/non-author-verified notice.
 - [ ] Every `[P##]` / `[S##]` / `[M##]` citation in `manuscripts/*.md` resolves to an entry in `sources.yaml`; every online source has a real URL + snapshot/persistent ID, and every offline source has a full bibliographic locator.
 - [ ] `evidence/ATTRIBUTION.md` documents open/PD licenses for all included assets (if `evidence/` exists).
+- [ ] `python3 scripts/check_quotes.py workspace/<slug>/drafts` has been run, and every `FUZZY` / `UNMATCHED` item has been resolved or visually verified against the original scan.
+- [ ] `python3 scripts/validate_project.py projects/<slug> --mode published --compare-draft workspace/<slug>/drafts --check-git` passes with zero errors.
 - [ ] `projects/<slug>/CHANGELOG.md` logs `v1.0.0` with verification audit summary and date.
 - [ ] Root `PROJECTS.md` is updated with the new project entry and summary.
 - [ ] `git status` confirms `human_action_requests.md` and all files in `workspace/` and `plans/` are neither staged nor tracked.
