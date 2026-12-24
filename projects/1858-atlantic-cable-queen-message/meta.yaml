@@ -1,0 +1,52 @@
+slug: "1858-atlantic-cable-queen-message"
+title: "Sixty-Seven Minutes: The Queen's Message on the 1858 Atlantic Cable"
+subtitle: "The Company's letter gives sixty-seven minutes for reception at Newfoundland, but a station diary shows the message was not complete there until the next morning; what was timed is open"
+
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "PROVISIONAL-HYPOTHESIS"
+
+regions:
+  - "North Atlantic"
+  - "Europe"
+  - "North America"
+countries_modern:
+  - "Ireland"
+  - "Canada"
+  - "United Kingdom"
+  - "United States"
+time_period:
+  start_year: 1858
+  end_year: 1858
+  label: "August 1858"
+
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+  secondary_sources: []
+
+tags:
+  - "telegraph"
+  - "atlantic-cable"
+  - "communications-history"
+  - "1858"
+
+version: "1.0.0"
+published_date: "2026-12-24"
+last_verified: "2026-12-24"
+verification_summary: "Round 1 (2026-12-24, Gemini Helium (XHigh), Google) returned FAIL / REWORK on v0.1.0 (uninspectable source P05). Round 2 (2026-12-24, Gemini Helium (Medium), Google) verified revised v0.1.1 with verdict PASS (ai-independently-verified)."
+ai_provenance:
+  drafting_models:
+    - "Anthropic Claude Sonnet 5.6 (claude-sonnet-5-6): research, drafting, round 1 revisions"
+  verifier_models:
+    - "Gemini Helium (XHigh), Google: round 1 (version 0.1.0), verdict FAIL / REWORK"
+    - "Gemini Helium (Medium), Google: round 2 (version 0.1.1), verdict PASS"
+
+summary: >
+  A popular reference says Queen Victoria's 1858 cable message took 67 minutes to reach Newfoundland and that the
+  confirmation copy took 16 hours to return. The Company's 1858 letter gives 67 minutes for reception at
+  Newfoundland, but a station diary shows the message was not complete there until the next morning and records no
+  16-hour return. What the 67 minutes measured is not known; it may have timed the copy sent back.

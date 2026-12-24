@@ -1,0 +1,43 @@
+slug: "1740-south-carolina-literacy-clause"
+title: "South Carolina's 1740 literacy clause: a ban on teaching writing"
+subtitle: "The read-or-write ban with a prison term is in an 1834 act, not in the 1740 text"
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "CORROBORATED-SYNTHESIS"
+regions:
+  - "North America"
+countries_modern:
+  - "United States"
+time_period:
+  start_year: 1740
+  end_year: 1834
+  label: "1740-1834"
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+  secondary_sources:
+    - "en"
+tags:
+  - "slavery"
+  - "literacy"
+  - "statute-law"
+  - "south-carolina"
+version: "1.0.0"
+published_date: "2026-12-24"
+last_verified: "2026-12-24"
+verification_summary: "Round 1 (2026-12-24, Gemini Helium (XHigh), Google) gave PASS WITH MINOR REVISIONS on v0.1.0. Round 2 (2026-12-24, Gemini Helium (Medium), Google) verified v0.1.1 with verdict PASS (ai-independently-verified)."
+ai_provenance:
+  drafting_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic (original draft and round-1 revisions)"
+  verifier_models:
+    - "Gemini Helium (XHigh), Google" # round 1 (v0.1.0, PASS WITH MINOR REVISIONS)
+    - "Gemini Helium (Medium), Google" # round 2 (v0.1.1, PASS)
+summary: >
+  Some popular accounts say South Carolina's 1740 slave act banned teaching enslaved people to read and write, with a
+  100 pound fine and six months in prison. The 1740 clause covers writing only and names no prison term; a
+  read-or-write ban with up to six months in prison appears in an 1834 act. Earlier writers and historians have noted
+  that the 1740 clause concerned writing; one of them, E. Jennifer Monaghan, observed in 2000 that most modern
+  scholars who discuss the law had nonetheless read it as covering reading too.

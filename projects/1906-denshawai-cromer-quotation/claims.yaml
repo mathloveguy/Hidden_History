@@ -1,0 +1,135 @@
+# Machine-readable claim-to-evidence graph (for AI agents, automated validators, and future website)
+# C02 of version 0.1.0 (how the wording entered the article) was withdrawn as a separate claim in 0.2.0:
+# the page history shows when the wording appeared, not where it came from. IDs are not reused.
+claims:
+  - id: "C01"
+    core: true
+    statement: "The words about teaching a lesson that English Wikipedia footnotes to Cromer's Modern Egypt, vol. 1, and the village of Denshawai, were not found in the printings of Modern Egypt that were searched. The same words occur, without quotation marks or citation, in the abstract of Marc J. Carcanague's capstone paper of 2012."
+    mainstream_contrast: "M03 and M01 set the words in quotation marks with a footnote to Modern Egypt, vol. 1, without a page number. M02, two days before M03, had a different statement with the same footnote."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "p. 1, note 1; full-text search of the volume (London, 1908)"
+        note: "Statement of scope read on the page image."
+      - source_id: "P02"
+        locator: "index, p. 590; full-text search of the volume (New York, 1909)"
+        note: "No index entry for Denshawai."
+      - source_id: "P08"
+        locator: "full-text search of the volume (London, 1908)"
+        note: "Second printing of volume 2."
+      - source_id: "P10"
+        locator: "full-text search of the 1916 two-volumes-in-one printing"
+        note: "Later printing of both volumes."
+      - source_id: "S01"
+        locator: "p. ii"
+        note: "Read on the page image."
+    counter_or_nuance_sources:
+      - source_id: "P07"
+        locator: "p. v"
+        note: "Modern Egypt carries the history of reforms to May 1907, so the date limit alone does not exclude a remark."
+    verifier_notes: "v0.2.0 reviewed in round 2 (PASS WITH MINOR REVISIONS); v0.2.1 changes not yet checked. Negative finding from machine-read text; the 2000 reprint cited by the article was not seen. No conclusion about who copied whom."
+
+  - id: "C03"
+    core: true
+    statement: "On 14 June 1906 Cromer agreed to General Bullock's request and asked the Egyptian foreign minister to summon the special tribunal; on 17 June he reported that the attack was apparently premeditated; he had left Egypt before the tribunal finished its work. Whether he settled the sentences before leaving is alleged by Blunt and cannot be settled from the sources seen."
+    mainstream_contrast: "M01 says that once Cromer heard of the incident he decided to use it to teach a lesson; it reports Bullock's request but not Cromer's absence at judgment."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P03"
+        locator: "pp. 6, 8, 24"
+        note: "Letter and despatch of 14 June, despatch of 17 June, memorandum on the choice to refer."
+      - source_id: "P04"
+        locator: "cc. 227-228"
+        note: "Grey on Cromer's departure and on responsibility for arrangements."
+      - source_id: "P05"
+        locator: "c. 1055"
+        note: "Grey on the request for the tribunal."
+    counter_or_nuance_sources:
+      - source_id: "P09"
+        locator: "pp. 10, 41-42"
+        note: "Blunt alleges that Cromer approved death sentences in advance and reprints a Daily Chronicle telegram of 21 June."
+      - source_id: "P03"
+        locator: "pp. 12, 20"
+        note: "Findlay had no power to interfere; Cromer says he would have acted in the same way."
+      - source_id: "P04"
+        locator: "cc. 227-228"
+        note: "The question whether Cromer had directed the arrangements was not fully answered."
+    verifier_notes: "v0.2.0 reviewed in round 2 (PASS WITH MINOR REVISIONS); v0.2.1 changes not yet checked. No private letters or Foreign Office files were seen."
+
+  - id: "C04"
+    core: true
+    statement: "In a memorandum of 12 July 1906 Cromer called the sentences, though severe, just and necessary, and gave prompt and severe punishment in a period of transition as the main justification, apart from the officers' involvement and unrest. He proposed confirmation by a superior authority and a limit to punishments sanctioned by the Penal Code. In 1915 he called the sentences not unjust but unduly severe."
+    mainstream_contrast: "M01 does not mention the memorandum or the 1915 preface."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P03"
+        locator: "pp. 20, 23-25"
+        note: "Memorandum read on the page images."
+      - source_id: "P07"
+        locator: "pp. ix-x, xvii"
+        note: "Later judgment and the protectorate context, read on the page images."
+      - source_id: "P04"
+        locator: "c. 226"
+        note: "Flogging not allowed under the ordinary criminal law."
+    counter_or_nuance_sources:
+      - source_id: "P03"
+        locator: "pp. 17, 24"
+        note: "Public executions not ruled out; judges held flogging lawful; death penalty is in the Penal Code."
+      - source_id: "P07"
+        locator: "pp. ix-x"
+        note: "Still calls the sentences not unjust; does not expressly withdraw the word necessary."
+    verifier_notes: "v0.2.0 reviewed in round 2 (PASS WITH MINOR REVISIONS); v0.2.1 changes not yet checked."
+
+  - id: "C05"
+    core: false
+    statement: "In its issue of 23 July 1906 the Cairo journal al-Manar wrote that England was harsh in punishing the villagers so that others would not dare to do as they did."
+    mainstream_contrast: "M01 presents the motive as a quotation footnoted to Cromer and cites no Egyptian comment of 1906 for it."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P06"
+        locator: "pp. 437, 479"
+        note: "Read on the printed pages."
+    counter_or_nuance_sources:
+      - source_id: "P06"
+        locator: "pp. 478-479"
+        note: "The issue also gives its own account of the encounter and blames the peasants' aggression too. Neither passage says Cromer chose the punishment."
+    verifier_notes: "v0.2.0 reviewed in round 2 (PASS WITH MINOR REVISIONS); v0.2.1 changes not yet checked. Translation by AI."
+
+  - id: "C06"
+    core: false
+    statement: "A special tribunal convened under the decree of 25 February 1895 sentenced four villagers to death and others to penal servitude, hard labour with flogging, or flogging, after a confrontation on 13 June 1906 in which an officer died."
+    mainstream_contrast: "M01 gives a shorter account of the sentences and of the court."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P03"
+        locator: "pp. 3-4, 14-17, 19-20"
+        note: "Decree, judgment, sentences and report on their execution."
+    counter_or_nuance_sources:
+      - source_id: "P03"
+        locator: "pp. 10, 13"
+        note: "A man was also found dead at Sersena market; responsibility not established on 5 July."
+      - source_id: "P06"
+        locator: "p. 478"
+        note: "Differing account of how the confrontation began."
+      - source_id: "P09"
+        locator: "pp. 9-10"
+        note: "Blunt disputes the trial and says the evidence was not printed."
+    verifier_notes: "v0.2.0 reviewed in round 2 (PASS WITH MINOR REVISIONS); v0.2.1 changes not yet checked. The trial evidence itself was not seen."
+
+  - id: "C07"
+    core: false
+    statement: "In 1915 Cromer wrote that the Denshawai case had been vigorously exploited by opponents of the existing regime."
+    mainstream_contrast: "M01 reports that the nationalist press saw one of the hangings as tyranny and does not mention Cromer's later comment."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P07"
+        locator: "pp. ix-x"
+        note: "Cromer's own words."
+    counter_or_nuance_sources: []
+    verifier_notes: "v0.2.0 reviewed in round 2 (PASS WITH MINOR REVISIONS); v0.2.1 changes not yet checked."

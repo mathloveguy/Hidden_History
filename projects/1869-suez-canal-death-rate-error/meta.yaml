@@ -1,0 +1,41 @@
+slug: "1869-suez-canal-death-rate-error"
+title: "Per Cent, Not Per Thousand: A Suez Canal Mortality Series"
+subtitle: "A popular account reads the canal company's health figures as deaths per thousand; the company printed them as per cent"
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "CORROBORATED-SYNTHESIS"
+regions:
+  - "North Africa and Middle East"
+countries_modern:
+  - "Egypt"
+time_period:
+  start_year: 1859
+  end_year: 1869
+  label: "Construction of the Suez Canal"
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "fr"
+  secondary_sources:
+    - "en"
+tags:
+  - "suez-canal"
+  - "mortality-statistics"
+  - "corvee-labour"
+  - "transmission-error"
+version: "1.0.0"
+published_date: "2026-12-24"
+last_verified: "2026-12-24"
+verification_summary: "Round 1 (2026-12-24, Gemini Helium (XHigh), Google) gave PASS WITH MINOR REVISIONS on v0.1.0. Round 2 (2026-12-24, Gemini Helium (Medium), Google) verified v0.1.1 with verdict PASS (ai-independently-verified)."
+ai_provenance:
+  drafting_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic" # drafting (0.1.0), round-1 revisions and internal-review edits (0.1.1)
+  verifier_models:
+    - "Gemini Helium (XHigh), Google" # round 1 (v0.1.0, PASS WITH MINOR REVISIONS)
+    - "Gemini Helium (Medium), Google" # round 2 (v0.1.1, PASS)
+summary: >
+  The English Wikipedia article on the canal (revision 1392898240) derives "fewer than 3,000" deaths from a company
+  doctor's "2.49 deaths per thousand", citing Wilson's book. The company's 1868 report prints 2.49 as per cent, and the
+  other four figures in Wilson's series also appear in company publications as per cent. No new death toll is offered.

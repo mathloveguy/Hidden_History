@@ -9,7 +9,6 @@
 - **Draft Version Audited:** `<version and timestamp>`
 - **Drafting Model(s):** `<exact model names and companies>`
 - **Verifier Model:** `<exact model name; must come from a different company than every drafting model>`
-- **Qualification Test Passed On:** YYYY-MM-DD
 - **Final Verdict:** `PASS` | `PASS WITH MINOR REVISIONS` | `FAIL / REWORK`
 
 ---

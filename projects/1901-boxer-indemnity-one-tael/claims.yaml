@@ -1,0 +1,73 @@
+claims:
+  - id: "C01"
+    core: true
+    statement: "In May 1901 the diplomatic record presents 450,000,000 taels as the approximate total of the Powers' military expenditures and public and private losses calculated to 1 July 1901."
+    mainstream_contrast: "M01 says the sum was estimated by the Chinese population size at one tael per person."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. 155-156, 370"
+        note: "Rockhill's dispatch of 7 May and the statement sent to the Chinese plenipotentiaries; telegram paraphrase of the same day."
+      - source_id: "P02"
+        locator: "pp. 324-325"
+        note: "Annex 12 (French and Chinese) quotes a note from the Powers, received on 24 May, that recalls their own communication of 7 May (P01 pp. 155-156). It shows that the statement of the figure reached the Chinese side; it is not a second, independent witness to the 7 May estimate."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "pp. 155, 370"
+        note: "p. 155 prints GBP 62,500,000 where the telegram paraphrase on p. 370 has GBP 67,500,000."
+      - source_id: "P01"
+        locator: "p. 245"
+        note: "Rockhill, 15 June: the taels sum was 'only given to the Chinese as a convenient indication'; the claims were in gold, payable in each claimant's currency."
+    verifier_notes: "Verified in Round 2 (2026-12-24, Gemini Helium (Medium), Google): PASS."
+
+  - id: "C02"
+    core: true
+    statement: "Article VI of the 1901 Protocol defines the 450,000,000 Haikwan taels as the total of the indemnities for states, societies, individuals and the Chinese covered by the note of 22 December 1900."
+    mainstream_contrast: "M01 gives population at one tael per person as the basis of the estimate."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P02"
+        locator: "p. 307"
+        note: "French and Chinese texts of Art. VI."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "p. 6"
+        note: "Calls the outcome a lump sum, so total in Art. VI is not an exact addition of the individual claims."
+    verifier_notes: "Verified in Round 2 (2026-12-24, Gemini Helium (Medium), Google): PASS."
+
+  - id: "C03"
+    core: true
+    statement: "The passages inspected in P01 and P02 give claims for expenditures and losses, not China's population, as the basis of the 450,000,000 taels; none of them supports the statement that the sum was estimated from population."
+    mainstream_contrast: "M01 states the opposite basis."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. 6, 155-156, 224-225, 370"
+        note: "Claims totals, commission list and lump-sum account."
+      - source_id: "P02"
+        locator: "pp. 307, 325"
+        note: "Definition of the sum."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "p. 6"
+        note: "According to Rockhill's own report, the final figure was closed as a lump sum under US pressure for a lower sum; it was not an exact addition of claims."
+      - source_id: "P01"
+        locator: "pp. 117-118"
+        note: "Hart's memorandum used per-head arithmetic (population 400,000,000) when discussing China's taxes."
+    verifier_notes: "Verified in Round 2 (2026-12-24, Gemini Helium (Medium), Google): PASS."
+
+  - id: "C04"
+    core: false
+    statement: "The commission list of May 1901 printed a provisional total of 462,538,116.22 Haikwan taels, expected not to exceed 450,000,000; the printed country totals add to 462,585,651.22, which is 47,535.00 more."
+    mainstream_contrast: "M01 does not mention the claims list."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. 224-225"
+        note: "Rockhill No. 110 and the enclosed von Mumm letter and table; the sum of the Total column is this study's arithmetic."
+    counter_or_nuance_sources: []
+    verifier_notes: "Verified in Round 2 (2026-12-24, Gemini Helium (Medium), Google): PASS."

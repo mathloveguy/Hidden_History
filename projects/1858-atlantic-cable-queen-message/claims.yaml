@@ -1,0 +1,143 @@
+# Claim-to-evidence graph. Quotations are normalised as described in manuscripts/en.md, section 3.
+# "canvas N" is the 0-based IIIF manifest index (items[N]); a viewer counting from 1 shows N+1.
+claims:
+  - id: "C01"
+    core: true
+    statement: >
+      A letter from the Atlantic Telegraph Company's secretary, sent out on 17 August 1858 and printed by
+      The Engineer on 20 August, states that the Queen's 99-word message was received by Newfoundland in
+      sixty-seven minutes. The figure is attached to reception at Newfoundland; the letter gives no duration
+      for the repetition back to Valentia.
+    mainstream_contrast: >
+      M01 ("Communication speeds") also attaches 67 minutes to transmission to Newfoundland, but then assigns
+      16 hours to the confirmation copy.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "Vol. 6, p. 133 (0-based IIIF canvas 136), letter headed 'THE ATLANTIC TELEGRAPH.'"
+        note: "'was received by Newfoundland in sixty-seven minutes'; 'Both messages were repeated back to Valentia'."
+      - source_id: "P01"
+        locator: "Vol. 6, p. 141 (0-based canvas 144), leading article"
+        note: "The journal reads the figure as a transmission rate of one word and a half per minute."
+      - source_id: "P02"
+        locator: "p. 237 (0-based canvas 316), T. P. Shaffner"
+        note: "Refers to the secretary's published statement of 99 words in 67 minutes."
+    counter_or_nuance_sources:
+      - source_id: "P03"
+        locator: "Vol. 14, no. 1, p. 5 (0-based canvas 6)"
+        note: "Attributes the statement to G. Saward and disputes it at the time; prints 'seconds', presumably a slip."
+      - source_id: "P02"
+        locator: "pp. 231-232 (0-based canvases 310-311)"
+        note: "Station diary shows delivery was not complete until the next morning. The figure may in fact have timed the copy sent back (see C04)."
+    verifier_notes: "Verified in Round 2 (2026-12-24, Gemini Helium (Medium), Google): PASS."
+
+  - id: "C02"
+    core: true
+    statement: >
+      The station diary printed in the 1861 Joint Committee report records that Valentia broke off on 16 August
+      (entry "Sent 4.15", between the 2.08 p.m. and 6.29 p.m. entries) with the Queen's message sent only as far
+      as "greatest interest"; that Newfoundland was still asking for its closing words at 5 a.m. on 17 August and sent "Go on after 'United States.'" at 6.28 a.m.;
+      and, in a note signed H. W. Irvin, that it was not completely finished until 6.48 a.m.
+    mainstream_contrast: >
+      M01 ("Cable is damaged and Whitehouse dismissed") says the message had been received in Newfoundland and
+      that the difficulty was reading the copy sent back.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P02"
+        locator: "p. 232 (0-based canvas 311), diary entries of 16-17 August"
+        note: "Entries at 4.15, 6.29 p.m., the note on completion at 6.48 a.m., and requests up to 6.28 a.m."
+      - source_id: "P02"
+        locator: "p. 237 (0-based canvas 316), certificates"
+        note: "Certified by H. W. Irvin (Newfoundland staff) and Edward Bull (Valentia staff)."
+      - source_id: "P05"
+        locator: "New-York Daily Tribune, 18 August 1858, p. 4, column 4, De Sauty telegram"
+        note: "Contemporaneous report from Trinity Bay of the interruption for cable repairs and of completion on the 17th."
+    counter_or_nuance_sources:
+      - source_id: "P05"
+        locator: "p. 4, De Sauty telegram"
+        note: "Gives completion as 5 o'clock, not 6.48; not reconciled."
+      - source_id: "P02"
+        locator: "p. 237 (0-based canvas 316), T. P. Shaffner"
+        note: "Says he had not had an opportunity to check the statement and that many explanations were needed."
+      - source_id: "P02"
+        locator: "p. 232 (0-based canvas 311)"
+        note: "Single time stamps, clock basis unstated, and Valentia's answering repetitions are not entered."
+    verifier_notes: "Verified in Round 2 (2026-12-24, Gemini Helium (Medium), Google): PASS."
+
+  - id: "C03"
+    core: true
+    statement: >
+      Delivering the complete message to Newfoundland took many hours of elapsed time, not 67 minutes. The
+      sources disagree on the exact duration: on a single clock the diary implies more than 14 hours 33 minutes;
+      William Thomson testified to 16 hours and perhaps more; Saward's later narrative says sixteen hours; 1858
+      American accounts say about twenty-four hours.
+    mainstream_contrast: >
+      M01 says 16 hours to send in "First contact" but 67 minutes to transmit to Newfoundland in
+      "Communication speeds".
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P02"
+        locator: "p. 232 (0-based canvas 311)"
+        note: "Message under way before 4.15 on 16 August; finished 6.48 a.m. on 17 August."
+      - source_id: "P02"
+        locator: "p. 121 (0-based canvas 180), Q. 2550, W. Thomson, 17 December 1859"
+        note: "Says he cannot state the exact time, but that it was 16 hours from beginning to end, and perhaps more."
+      - source_id: "P04"
+        locator: "p. 34 (0-based canvas 46)"
+        note: "'occupied sixteen hours in transmission'; retrospective, possibly drawing on the same records."
+      - source_id: "P05"
+        locator: "p. 4, editorial (column 1) and 'HOW THE LINE WORKS' (column 4)"
+        note: "About twenty-four hours between first and last words; reception stopped for several hours."
+      - source_id: "P03"
+        locator: "p. 5 (0-based canvas 6)"
+        note: "'it took about twenty-four hours', citing a published statement of the Newfoundland manager."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "p. 133 (0-based canvas 136)"
+        note: "The Company's published 67 minutes, which may describe a single outward pass or the copy sent back; the letter's wording says reception at Newfoundland."
+      - source_id: "P06"
+        locator: "p. 32 (0-based canvas 32), Whitehouse to the Directors, 23 August 1858"
+        note: "Reported speed of 1 1/2 words per minute, at which 99 words take about 66 minutes of sending (the same sentence calls it 100 words an hour, about 59 minutes)."
+    verifier_notes: "Verified in Round 2 (2026-12-24, Gemini Helium (Medium), Google): PASS."
+
+  - id: "C04"
+    core: true
+    statement: >
+      The station diary does not show a confirmation copy that took 16 hours to return. It enters the repetition
+      of the Queen's message to Valentia once, stamped 7.53 a.m. on 17 August, after the 6.48 completion, and
+      Valentia's "Sent correct. Go faster." at 8.12 a.m. The diary does not say whether 7.53 marks a start or an
+      end. It likely marks the end, in which case the copy may have taken about 65 minutes and the Company's
+      67 minutes may have timed it, although the Company's letter says the message "was received by
+      Newfoundland" in that time.
+    mainstream_contrast: >
+      M01 ("Communication speeds") says it took 16 hours for the confirmation copy to be transmitted back to
+      Whitehouse in Valentia, citing Lindley, p. 139, which was not inspected here.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "PROVISIONAL-HYPOTHESIS"
+    supporting_sources:
+      - source_id: "P02"
+        locator: "p. 232 (0-based canvas 311), entries of 17 August"
+        note: "Requests for parts up to 6.28 a.m.; repetition at 7.53 a.m.; acknowledgement at 8.12 a.m."
+    counter_or_nuance_sources:
+      - source_id: "P02"
+        locator: "p. 232 (0-based canvas 311), entry at 8.5 a.m."
+        note: "'Now take one.' follows 12 minutes after 7.53, too soon for a 99-word copy begun at 7.53 at the rates reported."
+      - source_id: "P02"
+        locator: "p. 232 (0-based canvas 311), entries at 10.10 and 10.20 a.m."
+        note: "Field's message is stamped 10.10 and acknowledged at 10.20, so 10.10 appears not to be its start."
+      - source_id: "P01"
+        locator: "p. 133 (0-based canvas 136) and p. 141 (0-based canvas 144)"
+        note: "The last thirty-eight words of Field's message were received in twenty-two minutes (about 57 minutes for 99 words)."
+      - source_id: "P02"
+        locator: "p. 232 (0-based canvas 311)"
+        note: "From the 4.15 entry to 8.12 a.m. is 15 h 57 min, so a send-to-acknowledgement reading of '16 hours' is possible; that span includes the outward transmission."
+      - source_id: "P01"
+        locator: "p. 133 (0-based canvas 136)"
+        note: "The Company letter says both messages were repeated back but gives no duration."
+      - source_id: "P06"
+        locator: "p. 26 (0-based canvas 26)"
+        note: "The Company asked Whitehouse how long it took to send and repeat the message; no reply with a figure was found."
+    verifier_notes: "Verified in Round 2 (2026-12-24, Gemini Helium (Medium), Google): PASS."

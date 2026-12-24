@@ -1,0 +1,62 @@
+# Machine-readable project metadata (powers PROJECTS.md, AI consumption, and future website)
+slug: "1909-gotzen-maji-maji-cotton"
+title: "Cotton in Governor Götzen's 1909 Book on the Maji Maji War: What It Says and What His 1905 Memorandum Said"
+subtitle: "The book does refer to the official effort to introduce cotton; we found in it no description of the compulsory village plots"
+
+# Classification (see METHODOLOGY.md)
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+
+# Scope
+regions:
+  - "East Africa"
+countries_modern:
+  - "Tanzania"
+  - "Germany"
+time_period:
+  start_year: 1902
+  end_year: 1909
+  label: "Early 20th Century"
+
+# Languages (ISO 639-1 or ISO 639-3 codes)
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "de"
+    - "en"
+    - "sw"
+  secondary_sources:
+    - "en"
+    - "es"
+
+tags:
+  - "maji-maji"
+  - "german-east-africa"
+  - "cotton"
+  - "forced-labour"
+  - "historiography"
+
+# Audit & Provenance
+version: "1.0.0"
+published_date: "2026-12-24"
+last_verified: "2026-12-24"
+verification_summary: "Independent cross-company AI verification: Round 1 FAIL / REWORK (2026-12-23, OpenAI Codex based on GPT-6); Round 2 on 0.2.0 PASS WITH MINOR REVISIONS (2026-12-24, Gemini Helium XHigh, Google); Round 3 on 0.2.1 PASS (2026-12-24, Gemini Helium Medium, Google)."
+ai_provenance:
+  drafting_models:
+    - "Claude Opus 5.6 (Anthropic)"
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic: revisions 0.2.0 and 0.2.1"
+  verifier_models:
+    - "OpenAI Codex based on GPT-6 (OpenAI, build not disclosed) (r1 FAIL / REWORK)"
+    - "Gemini Helium (XHigh), Google (r2 PASS WITH MINOR REVISIONS)"
+    - "Gemini Helium (Medium), Google (r3 PASS)"
+
+summary: >
+  A sentence by John Iliffe (1967), quoted in later accounts, says that Governor Götzen's 1909
+  history of the Maji Maji war contains no reference whatever to the cotton scheme. The book does
+  refer to cotton and to the official effort to introduce it, but in a search of it we found no
+  description of the compulsory village cotton plots. Unlike Götzen's memorandum of December 1905,
+  it gives no term for compulsory cultivation, no district figure and no proposal to replace it with
+  a tax, although p. 238 acknowledges compulsion felt in the introduction of cotton growing.

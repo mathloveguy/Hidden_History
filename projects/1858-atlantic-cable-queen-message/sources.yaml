@@ -1,0 +1,167 @@
+# Source registry. Quotations are normalised as described in manuscripts/en.md, section 3.
+# "canvas N" is the 0-based IIIF manifest index (items[N]); a viewer counting from 1 shows N+1.
+sources:
+  - id: "P01"
+    tier: "Tier 1"
+    type: "newspaper"
+    title: "The Atlantic Telegraph (letter of the Secretary of the Atlantic Telegraph Company) and leading article, The Engineer, vol. 6"
+    author_or_issuer: "The Engineer (London); letter by the Secretary of the Atlantic Telegraph Company"
+    date: "1858-08-20"
+    language: "en"
+    repository: "Internet Archive"
+    call_number_or_locator: "The Engineer, vol. 6, pp. 133 and 141 (0-based IIIF canvases 136 and 144)"
+    canonical_url: "https://archive.org/details/sim_engineer_july-2-december-31-1858_6"
+    persistent_id: "ark:/13960/t1hj71k4v"
+    snapshot_url: ""
+    accessed_date: "2026-12-24"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "was received by Newfoundland in sixty-seven minutes."
+    notes: >
+      A trade journal's reprint of the Company's own announcement, written while the Company was presenting the
+      line as working. The print has turned letters ('iucluding', 'consistiug') in the letter. The leading article
+      on p. 141 dates the letter to Tuesday 17 August. The letter and the article also give thirty-eight words
+      of a message from Cyrus Field as received in twenty-two minutes.
+
+  - id: "P02"
+    tier: "Tier 1"
+    type: "official_report"
+    title: "Report of the Joint Committee appointed by the Lords of the Committee of Privy Council for Trade and the Atlantic Telegraph Company to inquire into the construction of submarine telegraph cables; together with the minutes of evidence and appendix"
+    author_or_issuer: "Joint Committee of the Board of Trade and the Atlantic Telegraph Company (London: Eyre and Spottiswoode for HMSO)"
+    date: "1861"
+    language: "en"
+    repository: "Internet Archive"
+    call_number_or_locator: "Minutes of evidence pp. 121, 220, 230-232, 237 (0-based IIIF canvases 180, 299, 309-311, 316)"
+    canonical_url: "https://archive.org/details/report-of-the-joint-committee-appointed-by-the-lords-of-the-committee-of-privy-c"
+    persistent_id: "ark:/13960/s2vpg0crp5q"
+    snapshot_url: ""
+    accessed_date: "2026-12-24"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "The Queen’s message was not completely finished until 6.48 A.M., of the 17th August."
+    notes: >
+      The diary ('Manipulation of the Atlantic Telegraph Line') was put in evidence by T. P. Shaffner on 14 March
+      1860. Shaffner was pursuing a competing route by way of Greenland, Iceland and the Faroes (p. 220) and used
+      the diary to argue that so long a circuit could not be commercial (p. 230). It is certified as extracted from
+      and collated with the station diaries by H. W. Irvin of the Newfoundland staff, who signed before the US consul
+      in London, and as a correct account by Edward Bull of the Valentia staff (p. 237). The certificate
+      is addressed to Cyrus W. Field. The certificate pages carry the dates 4, 6 and 7 July 1859; Bull's statement is undated.
+      A note on p. 231 names 'N.W. Irwin' as on duty in Newfoundland. The diary's two copies of the message read
+      'common interests' (6.29 P.M.) and 'common interest' (7.53 A.M.). The original station diaries were not inspected. Thomson's answers (p. 121) are participant testimony given about sixteen
+      months after the events. The minutes of 1859-60 are retrospective; only the diary entries are of 1858.
+
+  - id: "P03"
+    tier: "Tier 1"
+    type: "newspaper"
+    title: "The Great Celebration and the Atlantic Telegraph, Scientific American, vol. 14, no. 1"
+    author_or_issuer: "Scientific American (New York), unsigned editorial"
+    date: "1858-09-11"
+    language: "en"
+    repository: "Internet Archive"
+    call_number_or_locator: "Scientific American, vol. 14, no. 1, p. 5 (0-based IIIF canvas 6)"
+    canonical_url: "https://archive.org/details/sim_scientific-american_1858-09-11_14_1"
+    persistent_id: "ark:/13960/t10q3mg7j"
+    snapshot_url: ""
+    accessed_date: "2026-12-24"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "it took about twenty-four hours."
+    notes: >
+      A sceptical American editorial of the time, attacking statements by those interested in the line. It prints
+      the Company figure as 'sixty-seven seconds', presumably a slip for minutes. Its twenty-four hours is
+      attributed to a published statement of de Sauty; the telegram of de Sauty inspected here (P05) gives no
+      number of hours.
+
+  - id: "P04"
+    tier: "Tier 2"
+    type: "monograph"
+    title: "The Trans-Atlantic Submarine Telegraph: A Brief Narrative of the Principal Incidents in the History of the Atlantic Telegraph Company"
+    author_or_issuer: "George Saward (London: printed for private circulation)"
+    date: "1878"
+    language: "en"
+    repository: "Internet Archive"
+    call_number_or_locator: "p. 34 (0-based IIIF canvas 46); title page canvas 9; preface canvas 11"
+    canonical_url: "https://archive.org/details/transatlanticsu00sawagoog"
+    persistent_id: "ark:/13960/t1vd70d4x"
+    snapshot_url: ""
+    accessed_date: "2026-12-24"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "occupied sixteen hours in transmission."
+    notes: >
+      Published posthumously by Harriet Saward, who says in the preface that her husband worked on it in the last
+      two years of his life; the title page says it was compiled from authentic and official documents. A
+      retrospective account by the Company's secretary, about twenty years after the event; its figure may
+      derive from the same diaries or testimony and is not counted as independent confirmation.
+
+  - id: "P05"
+    tier: "Tier 1"
+    type: "newspaper"
+    title: "New-York Daily Tribune, Wednesday 18 August 1858, p. 4 (editorial, telegram of de Sauty, St. John's despatch)"
+    author_or_issuer: "New-York Daily Tribune"
+    date: "1858-08-18"
+    language: "en"
+    repository: "Library of Congress, Chronicling America"
+    call_number_or_locator: "LCCN sn83030213, 18 August 1858, edition 1, page 4 (image sequence 4); editorial in column 1, telegram and despatch in column 4"
+    canonical_url: "https://www.loc.gov/resource/sn83030213/1858-08-18/ed-1/?sp=4"
+    persistent_id: "LCCN sn83030213 / 1858-08-18 / ed-1 / seq-4"
+    snapshot_url: "https://web.archive.org/web/20170228192138/http://chroniclingamerica.loc.gov/lccn/sn83030213/1858-08-18/ed-1/seq-4.pdf"
+    accessed_date: "2026-12-24"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "Its transmission occupied some twenty-four hours"
+    notes: >
+      Contemporaneous American press. The telegram signed (as printed) 'DE SANTY' is from the Newfoundland
+      station's chief electrician; the editorial's twenty-four hours is the paper's own statement. Read from the
+      Wayback Machine capture (28 February 2017) of the Chronicling America page PDF, SHA-256
+      c76ffb2ae560d78140bf83782fb875182ea69631e79cfa5c0844cc9c8c6ef01e; www.loc.gov answered automated requests
+      with a bot challenge, which was not bypassed. The mark after 'Through a mistake' shows as a dot on this
+      scan, so the manuscript's quotation from that sentence starts after it.
+
+  - id: "P06"
+    tier: "Tier 1"
+    type: "correspondence"
+    title: "Recent correspondence between Mr. Wildman Whitehouse and the Atlantic Telegraph Company, with an appendix containing every telegram and letter for reference"
+    author_or_issuer: "Wildman Whitehouse (London: printed by Bradbury & Evans)"
+    date: "1858"
+    language: "en"
+    repository: "Internet Archive (microfilm scan)"
+    call_number_or_locator: "pp. 26, 30 and 32 (0-based IIIF canvases 26, 30 and 32; canvas number equals printed page)"
+    canonical_url: "https://archive.org/details/cihm_68508"
+    persistent_id: "ark:/13960/t1xd23g58"
+    snapshot_url: ""
+    accessed_date: "2026-12-24"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "please say how long it took to send and repeat it."
+    notes: >
+      Published by the Company's electrician in his dispute with the Company after he was recalled, so a partisan
+      compilation; used here only for the dated question of 16 August and his own stated working speeds. The
+      scan cuts off the right margin of several lines; only fully visible words are quoted. The p. 32 letter is
+      dated from the Euston Hotel, 23 August 1858, after the Board's resolution of 17 August printed on p. 30; it
+      gives about two words per minute for the direction Newfoundland to Valentia, and equates 1 1/2 words per
+      minute with 100 words an hour (it is 90).
+
+  - id: "M01"
+    tier: "Tier 4"
+    type: "reference"
+    title: "Transatlantic telegraph cable"
+    author_or_issuer: "Wikipedia contributors"
+    date: "2026-12-18"
+    language: "en"
+    repository: "English Wikipedia"
+    call_number_or_locator: "Sections 'First contact', 'Cable is damaged and Whitehouse dismissed', 'Communication speeds' (revision 1392212204)"
+    canonical_url: "https://en.wikipedia.org/w/index.php?title=Transatlantic_telegraph_cable&oldid=1392212204"
+    persistent_id: "Wikipedia revision 1392212204"
+    snapshot_url: "https://en.wikipedia.org/w/index.php?title=Transatlantic_telegraph_cable&oldid=1392212204"
+    accessed_date: "2026-12-24"
+    license_status: "CC BY-SA 4.0"
+    inspection_level: "full_text"
+    ocr_or_scan_checked: false
+    notes: "Baseline narrative only. Its cited source for the 67-minute sentence (Lindley 2004) was not inspected."

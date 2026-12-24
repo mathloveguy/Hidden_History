@@ -1,0 +1,42 @@
+slug: "1839-coringa-cyclone-death-toll"
+title: "The 1839 Coringa Cyclone: What the Death Figures Rest On"
+subtitle: "The popular 'over 300,000 dead' is far above every 1839 figure found in the older records inspected"
+finding_type: "Type A"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "PROVISIONAL-HYPOTHESIS"
+regions:
+  - "Godavari delta"
+countries_modern:
+  - "India"
+time_period:
+  start_year: 1839
+  end_year: 1840
+  label: "19th Century"
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+  secondary_sources:
+    - "en"
+tags:
+  - "cyclone"
+  - "disaster-mortality"
+  - "coringa"
+version: "1.0.0"
+published_date: "2026-12-24"
+last_verified: "2026-12-24"
+verification_summary: "Round 1 (2026-12-24, Gemini Helium (XHigh), Google) gave PASS WITH MINOR REVISIONS on v0.1.0. Round 2 (2026-12-24, Gemini Helium (Medium), Google) verified v0.1.1 with verdict PASS (ai-independently-verified)."
+ai_provenance:
+  drafting_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic (initial draft 0.1.0; round-1 minor revisions, internal pre-publication edits, counter-evidence pass and internal check of it 0.1.1)"
+  verifier_models:
+    - "Gemini Helium (XHigh), Google" # round 1 (v0.1.0, PASS WITH MINOR REVISIONS)
+    - "Gemini Helium (Medium), Google" # round 2 (v0.1.1, PASS)
+summary: >
+  English Wikipedia (revision 1358501662) says the 1839 Coringa cyclone killed over 300,000 people.
+  The older records inspected give much lower, mostly hedged figures: a Collector's estimate of at least 5,000,
+  reported reckonings of 10,000 and more than 20,000, and 6,000 and above 7,000 in later compilations (one of which also gives 15,000 for a Coringa
+  catastrophe it dates 1837, which may or may not be this storm).
+  No official final return was found, so the true toll remains unknown.

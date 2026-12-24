@@ -1,0 +1,49 @@
+slug: "1901-boxer-indemnity-one-tael"
+title: "The Boxer Indemnity and the 'one tael per person' explanation"
+subtitle: "The inspected 1901 records give claims for expenses and losses, not population, as the basis of the 450 million taels"
+
+finding_type: "Type A"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "CORROBORATED-SYNTHESIS"
+
+regions:
+  - "East Asia"
+countries_modern:
+  - "China"
+time_period:
+  start_year: 1901
+  end_year: 1901
+  label: "1901 (Boxer Protocol negotiations)"
+
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+    - "fr"
+    - "zh"
+  secondary_sources: []
+
+tags:
+  - "Boxer Protocol"
+  - "indemnity"
+  - "Qing China"
+  - "public finance"
+
+version: "1.0.0"
+published_date: "2026-12-24"
+last_verified: "2026-12-24"
+verification_summary: "Round 1 (2026-12-24, Gemini Helium (XHigh), Google) gave PASS WITH MINOR REVISIONS on v0.1.0. Round 2 (2026-12-24, Gemini Helium (Medium), Google) verified v0.1.1 with verdict PASS (ai-independently-verified)."
+ai_provenance:
+  drafting_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic" # drafted 0.1.0; applied the round 1 revisions and internal deep-review edits in 0.1.1
+  verifier_models:
+    - "Gemini Helium (XHigh), Google" # round 1, audited 0.1.0 (PASS WITH MINOR REVISIONS)
+    - "Gemini Helium (Medium), Google" # round 2, audited 0.1.1 (PASS)
+
+summary: >
+  English Wikipedia (revision 1391455144) says the Boxer indemnity was estimated from China's
+  population at one tael per person. The inspected 1901 records instead present 450 million taels
+  as the approximate total of the Powers' expenditures and losses to 1 July 1901, and the
+  Protocol defines it as the total of indemnities.

@@ -1,0 +1,105 @@
+# Machine-readable claim-to-evidence graph (for AI agents, automated validators, and future website)
+claims:
+  - id: "C01"
+    core: true
+    statement: "Götzen's 1909 book refers to cotton and to the official effort to introduce it: cotton is in its contents and index, p. 81 names the government and the communes as partners of the Colonial Economic Committee in that effort, and p. 238 reports that in measures including the introduction of cotton growing the natives felt only burdensome compulsion."
+    mainstream_contrast: "M01 quotes, and M02 paraphrases, a statement that the book has no reference to the cotton scheme. Read as 'nothing about cotton', that is not correct; read as 'nothing on the compulsory plots', it fits our search (C02)."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. X, 81-82, 238, 258"
+        note: "Read on page images."
+    counter_or_nuance_sources:
+      - source_id: "S03"
+        locator: "p. 82, footnote 3"
+        note: "East's footnote to the preference for European plantations recalls that Götzen's administration introduced forced cotton cultivation on village plantations."
+    verifier_notes: "Revised in 0.2.0 after round 1 FAIL."
+
+  - id: "C02"
+    core: true
+    statement: "In our search of the 1909 book we found no passage that describes compulsory village or communal cotton plots, or says who had to grow cotton on them."
+    mainstream_contrast: "If Iliffe's 'cotton scheme' means those plots, his sentence is consistent with this."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. 15, 16, 36, 45, 88, 97, 238-239 (nearest passages); search of the machine-read text of all 292 leaves"
+        note: "Negative search result; not every page was read by eye."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "pp. 15, 238-239"
+        note: "The book openly speaks of compulsion, including compulsion felt in the introduction of cotton growing."
+      - source_id: "S04"
+        locator: "p. 94"
+        note: "In April 1906 (translation) Götzen referred to the communal plantations, so he knew of communal plantations."
+    verifier_notes: "Revised in 0.2.0 after round 1 FAIL."
+
+  - id: "C03"
+    core: true
+    statement: "Götzen's memorandum of 26 December 1905 names compulsory cultivation of local products, especially cotton, as a measure of the administration; says pressure to enlarge natives' own fields was being applied in 4 of the 8 districts in the rising; and concludes that the compulsory cultivation could be dropped with a moderate hut tax increase, on stated conditions. In our search of the 1909 book we found no term for compulsory cultivation, no district figure and no such tax proposal; p. 238 does acknowledge compulsion felt in the introduction of cotton growing."
+    mainstream_contrast: "M01 and M02 discuss the book's silence without setting it beside these statements of 1905."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P02"
+        locator: "p. 3084"
+        note: "Read on the page image."
+      - source_id: "P01"
+        locator: "pp. 81-82, 238; search of the machine-read text of all 292 leaves"
+        note: "Nearest statement is p. 238."
+    counter_or_nuance_sources:
+      - source_id: "P02"
+        locator: "pp. 3083-3085"
+        note: "The memorandum defends compulsion, calls the measure desirable, says it alone was no reason for the rising, and blames subordinates. The same passage reports that the increased cultivation was very unpopular."
+      - source_id: "P01"
+        locator: "pp. 238-239"
+        note: "The book says the natives felt compulsion and that a certain compulsion is unavoidable."
+      - source_id: "S04"
+        locator: "p. 79"
+        note: "East: the memorandum does not mention the communal cotton plantations, runs together compulsion on communal and private land, and is disingenuous in suggesting that the proceeds went to the cultivator."
+    verifier_notes: "Revised in 0.2.0 after round 1 FAIL."
+
+  - id: "C04"
+    core: false
+    statement: "Later accounts state that the book does not mention the cotton scheme or production system: East quotes Iliffe (2019), English Wikipedia quotes him (since 29 April 2024), Saavedra Casco (2014) writes that the book never mentions the cotton production system, and World History Edu (2024) that it omits any mention of the cotton scheme."
+    mainstream_contrast: "M01 and M02 state the point without saying what the book does say about cotton."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "S02"
+        locator: "p. 78 (and pp. 43-44 for the system meant)"
+        note: "Publisher PDF text layer; pages also viewed as rendered pages. The sentence has no footnote; footnote 36, on the next sentence, cites Iliffe 1967, p. 571, so this is not counted as independent of Iliffe."
+      - source_id: "S03"
+        locator: "Introduction, pp. iv-v"
+        note: "Quotes Iliffe."
+      - source_id: "S04"
+        locator: "p. 7"
+        note: "Quotes Iliffe."
+    counter_or_nuance_sources:
+      - source_id: "S03"
+        locator: "p. 82, footnote 3"
+        note: "East knew of the cotton passage and reads it against the forced village plots."
+    verifier_notes: "Revised in 0.2.0; dependence on Iliffe noted in 0.2.1. The accounts are not counted as independent findings about the book. Iliffe's chapter was not read."
+
+  - id: "C05"
+    core: false
+    statement: "In interviews of September 1967, Mangaya and Njimbwi described cotton work under the whip. Mangaya said the hatred was not about farming as such and that people turned on the ruler when made to grow cotton and dig roads."
+    mainstream_contrast: "A separate, later kind of evidence from the governor's two texts."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P04"
+        locator: "pp. 4-5; interview references 4 and 5 on p. 31"
+        note: "Read on page images."
+      - source_id: "P05"
+        locator: "pp. 8-9"
+        note: "Read on page images."
+    counter_or_nuance_sources:
+      - source_id: "P04"
+        locator: "p. 7"
+        note: "Editors: forced cultivation was not the only grievance."
+      - source_id: "S05"
+        locator: "pp. 15-16"
+        note: "Koponen treats compulsory cotton as a narrow, contingent explanation of the war."
+    verifier_notes: "Revised in 0.2.0 after round 1."

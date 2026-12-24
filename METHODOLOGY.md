@@ -84,6 +84,8 @@ A primary source proves what a document says, not automatically what happened. C
 - **Check independence:** Several documents copying one report count as one witness.
 - **Apply the same skepticism to every side,** including sources that support our thesis or come from marginalized communities.
 - **Include the affected side:** Digitized collections over-represent states and empires. Use at least one source produced by the people whose history is at stake. If none can be found, the manuscript's limits section must list where we searched and explain what the gap means. A study that rests only on the dominant power's records cannot be `DIRECT-PRIMARY`.
+- **Never cut a quotation so it drops operative qualifiers or alters meaning:** Re-read the words immediately before and after every ellipsis or omitted clause.
+- **Search prior work and counter-evidence in the languages of the parties involved,** not only English.
 - **Do not argue from silence:** Absence from the archive is not evidence that something did not happen.
 
 ---
@@ -101,6 +103,7 @@ A primary source proves what a document says, not automatically what happened. C
 - **Original-Text Anchoring:** Every translated primary quote must preserve the **verbatim original-language text** (and original script + romanization/transliteration when non-Latin).
 - **Concise Clause-Focused Excerpts:** Standardize `translations/` files on concise, clause-focused verbatim excerpts (around **25 words or fewer** per block where practical) anchored by exact locators—preserving fair excerpting and avoiding automated recitation-filter triggers on long contiguous transcriptions.
 - **Orthography & Normalization Disclosure:** Explicitly state at the top of each `translations/` file any spelling, typography, or orthography normalization applied (e.g., long-s `ſ` → `s`, ligature expansion, joining hyphenated line breaks); otherwise preserve exact printed or manuscript spelling.
+- **Script Purity:** Verify non-Latin quotations character-by-character for Unicode script integrity (no mixed-script lookalike corruption, e.g., Latin/Cyrillic/Greek homoglyphs).
 - **OCR Transparency:** Mark illegible or damaged spans explicitly (`[illegible]`, `[uncertain: ...]`); never silently reconstruct missing characters without bracketed philological annotation.
 - **Loaded Terminology Notes:** Explicitly annotate period terms whose translation carries legal or ideological weight (e.g., *treaty*, *cession*, *protectorate*, *sovereignty*, *tribute*, *mutiny*, *rebellion*, *bandit*).
 

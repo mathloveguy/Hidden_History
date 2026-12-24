@@ -1,0 +1,59 @@
+# Machine-readable project metadata (powers PROJECTS.md, AI consumption, and future website)
+slug: "1901-queensland-pacific-islanders-deportation"
+title: "Eight Grounds Recommended, Six Enacted: The 1906 Exemptions from Pacific Islander Deportation"
+subtitle: "Some published summaries list children at State schools among the 1906 grounds. The Act has no such ground, and the Senate twice voted down forms of it."
+
+# Classification (see METHODOLOGY.md)
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+
+# Scope
+regions:
+  - "Oceania"
+countries_modern:
+  - "Australia"
+  - "Solomon Islands"
+  - "Vanuatu"
+time_period:
+  start_year: 1901
+  end_year: 1908
+  label: "Early 20th Century"
+
+# Languages (ISO 639-1 or ISO 639-3 codes)
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+  secondary_sources:
+    - "en"
+
+tags:
+  - "australian-south-sea-islanders"
+  - "deportation"
+  - "white-australia-policy"
+  - "legislative-history"
+  - "queensland"
+
+# Audit & Provenance
+version: "1.0.0"
+published_date: "2026-12-24"
+last_verified: "2026-12-24"
+verification_summary: "Independent cross-company AI verification: Round 1 FAIL / REWORK (2026-12-23, OpenAI Codex based on GPT-6); Round 2 on 0.2.0 PASS WITH MINOR REVISIONS (2026-12-24, Gemini Helium XHigh, Google); Round 3 on 0.2.1 PASS (2026-12-24, Gemini Helium Medium, Google)."
+ai_provenance:
+  drafting_models:
+    - "Claude Opus 5.6 (Anthropic)"
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6, Anthropic), role: revisions 0.2.0 and 0.2.1"
+  verifier_models:
+    - "OpenAI Codex based on GPT-6 (OpenAI, build not disclosed) (r1 FAIL / REWORK)"
+    - "Gemini Helium (XHigh), Google (r2 PASS WITH MINOR REVISIONS)"
+    - "Gemini Helium (Medium), Google (r3 PASS)"
+
+summary: >
+  In 1906 a Queensland Royal Commission recommended eight grounds for exempting Pacific Islanders
+  from deportation. Some published summaries list children at State schools among the 1906 grounds.
+  Act No. 22 of 1906 sets out six facts for a general certificate, without that ground or the
+  recommended leasehold ground. A memorandum advised against both and the Senate rejected forms of
+  both. Specialists reported this in 1970 and 1981. Individual cases could still be considered.

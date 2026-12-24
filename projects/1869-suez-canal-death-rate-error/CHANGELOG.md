@@ -1,0 +1,14 @@
+# Changelog, Audit Record & Errata
+
+All substantive changes, independent verification outcomes, external disputes, and corrections are logged transparently here.
+
+---
+
+## [1.0.0] - 2026-12-24
+### Published (`ai-independently-verified`)
+- Promoted from `workspace/1869-suez-canal-death-rate-error/` after passing Stage 5 Independent Adversarial Review (`PASS`, Round 2).
+- **Verification Scope:** Audited all entries in `sources.yaml` (`P01`–`P09`, `S01`–`S02`, `M01`), verbatim French/English quotations against page scans, Python arithmetic checks on reported percentages and reporting-period annualization, counter-evidence, and copyright compliance.
+- **Models:** Drafted by `Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic`; Round 1 verified by `Gemini Helium (XHigh), Google` (`PASS WITH MINOR REVISIONS`); Round 2 verified by `Gemini Helium (Medium), Google` (`PASS`).
+- **Earlier Rounds:** 1 earlier non-final round (0 `FAIL` rounds): Round 1 (`2026-12-24`, `v0.1.0`, `PASS WITH MINOR REVISIONS`) requested disclosing 10-month (`P03`) and 11-month (`P06`) reporting-period annualization, correcting `S01`'s journal title to *Journal of the Royal Statistical Society*, tightening `P01` leaf locators (`leaves 288-291`) and `sources.yaml` metadata/source-criticism notes, disclosing search venues and Arabic historiography gaps, and minor unit/philological clarifications. All items were resolved in `v0.1.1`.
+- **Known Limitations:** Relies on printed company reports and secondary intermediaries; archival Egyptian/Arabic labour records and underlying raw hospital registers remain unread/outside the inspected corpus.
+- **Disclaimer:** Independently verified by an isolated AI verifier; not verified by any human.

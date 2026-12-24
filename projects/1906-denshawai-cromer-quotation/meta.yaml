@@ -1,0 +1,61 @@
+# Machine-readable project metadata (powers PROJECTS.md, AI consumption, and future website)
+slug: "1906-denshawai-cromer-quotation"
+title: "Denshawai (1906): A Quotation Cited to Cromer's Modern Egypt That We Did Not Find There"
+subtitle: "English Wikipedia footnotes words about teaching a lesson to Modern Egypt, vol. 1; the printings searched do not contain them, while Cromer's signed defence of the sentences is in a 1906 parliamentary paper"
+
+# Classification (see METHODOLOGY.md)
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+
+# Scope
+regions:
+  - "North Africa"
+countries_modern:
+  - "Egypt"
+  - "United Kingdom"
+time_period:
+  start_year: 1895
+  end_year: 1915
+  label: "British occupation of Egypt, 1895-1915 (with Wikipedia text of 2025-2026)"
+
+# Languages (ISO 639-1 or ISO 639-3 codes)
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+    - "ar"
+  secondary_sources:
+    - "en"
+    - "fr"
+
+tags:
+  - "denshawai"
+  - "cromer"
+  - "british-occupation-of-egypt"
+  - "quotation-attribution"
+  - "special-tribunal"
+
+# Audit & Provenance
+version: "1.0.0"
+published_date: "2026-12-24"
+last_verified: "2026-12-24"
+verification_summary: "Independent cross-company AI verification: Round 1 FAIL / REWORK (2026-12-23, OpenAI Codex based on GPT-6); Round 2 on 0.2.0 PASS WITH MINOR REVISIONS (2026-12-24, Gemini Helium XHigh, Google); Round 3 on 0.2.1 PASS WITH MINOR REVISIONS (2026-12-24, Gemini Helium Medium, Google); Round 4 on 0.2.2 PASS (2026-12-24, Gemini Helium Medium, Google)."
+ai_provenance:
+  drafting_models:
+    - "Claude Opus 5.6 (Anthropic)"
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6, Anthropic), role: revisions 0.2.0 and 0.2.1"
+  verifier_models:
+    - "OpenAI Codex based on GPT-6 (OpenAI, build not disclosed) (r1 FAIL / REWORK)"
+    - "Gemini Helium (XHigh), Google (r2 PASS WITH MINOR REVISIONS)"
+    - "Gemini Helium (Medium), Google (r3 PASS WITH MINOR REVISIONS; r4 PASS)"
+
+summary: >
+  English Wikipedia's article on the Denshawai incident footnotes to Cromer's Modern Egypt, vol. 1,
+  a quotation about teaching the villagers a lesson. We did not find the words, or the village, in the
+  printings of the book that we searched; the same words appear in the abstract of a 2012 capstone
+  paper. Cromer's own documented position is in a memorandum of 12 July 1906, which calls the
+  sentences, though severe, just and necessary; in 1915 he wrote that they were not unjust but unduly
+  severe. The study does not show how the words reached the article or what Cromer privately intended.

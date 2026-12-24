@@ -1,0 +1,60 @@
+# Machine-readable project metadata (powers PROJECTS.md, AI consumption, and future website)
+slug: "1908-aves-de-rapina-judgments"
+title: "Reduced and Raised: What the Courts Decided in the 'Aves de rapiña' Cases (1909–1914)"
+subtitle: "The Philippine Supreme Court cut the civil damages by more than half, lengthened one prison term and reversed one conviction; English Wikipedia's biography of Dean Worcester says that it affirmed the lower court"
+
+# Classification (see METHODOLOGY.md)
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+
+# Scope
+regions:
+  - "Southeast Asia"
+countries_modern:
+  - "Philippines"
+  - "United States"
+time_period:
+  start_year: 1908
+  end_year: 1914
+  label: "Early 20th Century"
+
+# Languages (ISO 639-1 or ISO 639-3 codes)
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+    - "es"
+  secondary_sources:
+    - "en"
+    - "es"
+
+tags:
+  - "philippines"
+  - "el-renacimiento"
+  - "aves-de-rapina"
+  - "libel"
+  - "press-freedom"
+
+# Audit & Provenance
+version: "1.0.0"
+published_date: "2026-12-24"
+last_verified: "2026-12-24"
+verification_summary: "Independent cross-company AI verification: Round 1 FAIL / REWORK (2026-12-23, OpenAI Codex based on GPT-6); Round 2 on 0.2.2 PASS WITH MINOR REVISIONS (2026-12-24, Gemini Helium XHigh, Google); Round 3 on 0.2.3 PASS WITH MINOR REVISIONS (2026-12-24, Gemini Helium Medium, Google); Round 4 on 0.2.4 PASS (2026-12-24, Gemini Helium Medium, Google)."
+ai_provenance:
+  drafting_models:
+    - "Claude Opus 5.6 (Anthropic)"
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6, Anthropic), role: revisions 0.2.0 to 0.2.3"
+  verifier_models:
+    - "OpenAI Codex based on GPT-6 (OpenAI, build not disclosed) (r1 FAIL / REWORK)"
+    - "Gemini Helium (XHigh), Google (r2 PASS WITH MINOR REVISIONS)"
+    - "Gemini Helium (Medium), Google (r3 PASS WITH MINOR REVISIONS; r4 PASS)"
+
+summary: >
+  English Wikipedia's biography of Dean Worcester says that the Supreme Court of the Philippines affirmed
+  the lower court in the libel case over the editorial "Aves de rapiña" of 1908. The judgments show that it
+  reduced the civil damages from 60,000 to 25,000 pesos, raised Teodoro Kalaw's prison term from nine to
+  twelve months and reversed the conviction of Fidel Reyes. The 1909 decision that the article links for
+  the affirmation refused a preliminary injunction before the civil award had been made.

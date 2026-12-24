@@ -745,6 +745,53 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
         self.assertIn("FAILED:", err.getvalue())
         self.assertIn("[P99]", err.getvalue())
 
+    def test_compare_draft_allows_exact_status_disclaimer_transition(self) -> None:
+        draft_pkg = make_valid_package(self.tmpdir / "workspace", published=False)
+        pub_pkg = make_valid_package(self.tmpdir / "projects", published=True)
+        append_to(draft_pkg / "manuscripts" / "en.md", "\nAI-based research, not yet independently verified.\n")
+        append_to(
+            pub_pkg / "manuscripts" / "en.md",
+            "\nAI-based research; independently verified by an AI verifier, not by a human author.\n",
+        )
+        res = validate_project(pub_pkg, mode="published", compare_draft=draft_pkg)
+        self.assertTrue(res.ok, res.errors)
+
+        # Extra substantive prose on the same line must still be rejected
+        replace_in(
+            pub_pkg / "manuscripts" / "en.md",
+            "AI-based research; independently verified by an AI verifier, not by a human author.",
+            "AI-based research; independently verified by an AI verifier, not by a human author. Also 300 died.",
+        )
+        res2 = validate_project(pub_pkg, mode="published", compare_draft=draft_pkg)
+        self.assertFalse(res2.ok)
+        self.assertTrue(any("Post-PASS disallowed edit" in e for e in res2.errors), res2.errors)
+
+    def test_placeholder_persistent_id_rejected(self) -> None:
+        for idx, bad_pid in enumerate(
+            ("TBD", "TODO", "pending", "none", "n/a", "placeholder", "<insert-doi>", "   ")
+        ):
+            with self.subTest(persistent_id=bad_pid):
+                pkg = make_valid_package(self.tmpdir / f"pid-{idx}", published=False)
+                s_path = pkg / "sources.yaml"
+                data = yaml.safe_load(s_path.read_text(encoding="utf-8"))
+                data["sources"][0]["persistent_id"] = bad_pid
+                data["sources"][0]["snapshot_url"] = None
+                s_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+                res = validate_project(pkg, mode="draft")
+                self.assertFalse(res.ok)
+                self.assertTrue(any("persistent_id" in e for e in res.errors), res.errors)
+
+    def test_placeholder_persistent_id_rejected_even_with_snapshot_url(self) -> None:
+        pkg = make_valid_package(self.tmpdir / "pid-snap", published=False)
+        s_path = pkg / "sources.yaml"
+        data = yaml.safe_load(s_path.read_text(encoding="utf-8"))
+        data["sources"][0]["persistent_id"] = "TBD"
+        data["sources"][0]["snapshot_url"] = "https://web.archive.org/web/20261222/https://example.org/treaty"
+        s_path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+        res = validate_project(pkg, mode="draft")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("placeholder" in e and "persistent_id" in e for e in res.errors), res.errors)
+
     def test_cli_multi_path_rejects_single_dir_only_flags(self) -> None:
         pkg1 = make_valid_package(self.tmpdir / "a", slug="1800-study-one", published=False)
         pkg2 = make_valid_package(self.tmpdir / "b", slug="1810-study-two", published=False)

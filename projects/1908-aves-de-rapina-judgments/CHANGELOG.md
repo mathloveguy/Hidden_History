@@ -1,0 +1,17 @@
+# Changelog, Audit Record & Errata
+
+All substantive changes, independent verification outcomes, external disputes, and corrections are logged transparently here.
+
+---
+
+## [1.0.0] - 2026-12-24
+### Published (`ai-independently-verified`)
+- Promoted from draft `0.2.4` after passing Stage 5 Independent Adversarial Review (**`PASS`**, Round 4).
+- **Verification Scope:** Audited all entries in `sources.yaml` (including `P01`–`P08`, `S01`–`S02`, `M01`–`M09`), verbatim court judgment quotations, scanned title/copyright pages, Wayback Machine snapshots (including newly archived `M09`), counter-evidence, and copyright compliance.
+- **Models:** Drafted by Claude Opus 5.6 (Anthropic) and revised in `0.2.0`–`0.2.4` by Claude Sonnet 5.6 (`claude-sonnet-5-6`, Anthropic); audited across rounds by OpenAI Codex based on GPT-6 (OpenAI, r1), Gemini Helium (XHigh), Google (r2), and Gemini Helium (Medium), Google (r3, r4 final **`PASS`**).
+- **Earlier Rounds:**
+  - Round 1 (`v0.1.0`, 2026-12-23, OpenAI Codex based on GPT-6): **`FAIL / REWORK`** — Taylor OCR currency-sign wording and two silent omissions in quotations of Worcester/judgment text.
+  - Round 2 (`v0.2.2`, 2026-12-24, Gemini Helium XHigh, Google): **`PASS WITH MINOR REVISIONS`** — eight minor precision, provenance, and completeness defects (`M04` peso sign, `P01` ChanRobles/LawPhil division discrepancy, `P04` imprint, `P07` copyright verso, Lichauco blog disambiguation, Santos release ground, LawPhil months claim, `P02` https snapshot).
+  - Round 3 (`v0.2.3`, 2026-12-24, Gemini Helium Medium, Google): **`PASS WITH MINOR REVISIONS`** — one minor provenance defect remaining (Sandy Lichauco blog post cited inline without a `sources.yaml` entry or snapshot). Archived and registered as `M09` in `v0.2.4` and confirmed in Round 4.
+- **Known Limitations:** Relies on published online reproductions of Philippine Supreme Court decisions (noting the ChanRobles `FIRST DIVISION` vs. LawPhil `EN BANC` header difference); Torres article seen at abstract level; secondary/popular reference accounts may evolve after the archived dates.
+- **Disclaimer:** Independently verified by an isolated cross-company AI verifier; not verified by any human.

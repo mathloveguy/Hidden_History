@@ -111,6 +111,10 @@ UNAUDITED_WORDING_RE = re.compile(
     re.IGNORECASE,
 )
 PENDING_TEXT_RE = re.compile(r"^\s*(?:pending|populated during stage 5)\b", re.IGNORECASE)
+PLACEHOLDER_PID_RE = re.compile(
+    r"^(?:tbd|todo|pending|none|n/a|na|null|nil|placeholder|unknown|tba|fixme|xxx|\?+|-+|—+|\.{2,}|<.*>|\[.*\])$",
+    re.IGNORECASE,
+)
 
 LOCAL_PATH_PATTERNS = [
     re.compile(r"/Users/[^\s\"'`)]+"),
@@ -159,6 +163,16 @@ def is_valid_iso_date(value: Any) -> bool:
         return True
     except ValueError:
         return False
+
+
+def is_placeholder_persistent_id(value: Any) -> bool:
+    """Return True if persistent_id is an obvious placeholder string."""
+    if not isinstance(value, str):
+        return False
+    stripped = value.strip()
+    if not stripped:
+        return False
+    return bool(PLACEHOLDER_PID_RE.fullmatch(stripped))
 
 
 def is_generic_root_url(url: str) -> bool:
@@ -538,6 +552,12 @@ def validate_sources(
         url = src.get("canonical_url")
         pid = src.get("persistent_id")
         snap = src.get("snapshot_url")
+        pid_is_placeholder = is_placeholder_persistent_id(pid)
+        if pid_is_placeholder:
+            result.error(
+                f"sources.yaml [{sid}] 'persistent_id' contains a placeholder value {pid!r}; "
+                "use a real persistent identifier or set it to null"
+            )
         if isinstance(url, str) and url.strip():
             url_str = url.strip()
             if not url_str.startswith(("http://", "https://")):
@@ -553,7 +573,7 @@ def validate_sources(
                         f"sources.yaml [{sid}] canonical_url '{url_str}' has a bare root path; "
                         "cite a specific archival item, article, or document URL instead of a generic homepage"
                     )
-            has_pid = isinstance(pid, str) and bool(pid.strip())
+            has_pid = isinstance(pid, str) and bool(pid.strip()) and not pid_is_placeholder
             has_snap = isinstance(snap, str) and snap.strip().startswith(("http://", "https://"))
             if not (has_pid or has_snap):
                 result.error(
@@ -1015,6 +1035,13 @@ def compare_published_against_draft(
         r"|ai-independently-verified|VERIFICATION_REPORT\.md|CHANGELOG\.md)",
         re.IGNORECASE,
     )
+    allowed_disclaimer_line_re = re.compile(
+        r"^(?:"
+        r"AI-based research,\s*not yet independently verified\."
+        r"|AI-based research;\s*independently verified by an AI verifier,\s*not by a human author\."
+        r")$",
+        re.IGNORECASE,
+    )
     md_rel_paths = [Path("README.md")]
     if (published_dir / "manuscripts").exists():
         md_rel_paths.extend(
@@ -1032,7 +1059,9 @@ def compare_published_against_draft(
             if line.startswith(("+++", "---", "@@", " ")):
                 continue
             body = line[1:]
-            if body.strip() and not allowed_line_re.search(body):
+            if body.strip() and not (
+                allowed_line_re.search(body) or allowed_disclaimer_line_re.fullmatch(body.strip())
+            ):
                 result.error(f"Post-PASS disallowed edit in {rel}: {body[:100]!r}")
 
 

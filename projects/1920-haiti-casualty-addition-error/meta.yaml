@@ -1,0 +1,58 @@
+# Machine-readable project metadata (powers PROJECTS.md, AI consumption, and future website)
+slug: "1920-haiti-casualty-addition-error"
+title: "A Mistake in Addition: The Figure of 3,250 Haitian Dead (1920)"
+subtitle: "Five English Wikipedia articles give 3,250 without saying that it was an adding error, corrected in October 1920; the corrected 2,250 is a Marine Corps tabulation of reported kills, not a death toll"
+
+# Classification (see METHODOLOGY.md)
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "CORROBORATED-SYNTHESIS"
+
+# Scope
+regions:
+  - "Caribbean"
+countries_modern:
+  - "Haiti"
+  - "United States"
+time_period:
+  start_year: 1915
+  end_year: 1922
+  label: "Early 20th Century"
+
+# Languages (ISO 639-1 or ISO 639-3 codes)
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+  secondary_sources:
+    - "en"
+
+tags:
+  - "haiti"
+  - "united-states-occupation-of-haiti"
+  - "casualty-figures"
+  - "marine-corps"
+  - "senate-inquiry"
+
+# Audit & Provenance
+version: "1.0.0"
+published_date: "2026-12-24"
+last_verified: "2026-12-24"
+verification_summary: "Independent cross-company AI verification: Round 1 FAIL / REWORK (2026-12-23, OpenAI Codex based on GPT-6); Round 2 on 0.2.0 PASS WITH MINOR REVISIONS (2026-12-24, Gemini Helium XHigh, Google); Round 3 on 0.2.1 PASS (2026-12-24, Gemini Helium Medium, Google)."
+ai_provenance:
+  drafting_models:
+    - "Claude Opus 5.6 (Anthropic)"
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6, Anthropic), role: revisions 0.2.0 and 0.2.1"
+  verifier_models:
+    - "OpenAI Codex based on GPT-6 (OpenAI, build not disclosed) (r1 FAIL / REWORK)"
+    - "Gemini Helium (XHigh), Google (r2 PASS WITH MINOR REVISIONS)"
+    - "Gemini Helium (Medium), Google (r3 PASS)"
+
+summary: >
+  In October 1920 a United States Navy release said that about 3,250 armed Haitians had been killed by
+  marines and the gendarmerie. The officer who compiled the figures reported that they had been added
+  wrongly and that the total was 2,250, a correction printed at the time and again in 1929. Five English
+  Wikipedia articles still give 3,250 without it. The corrected total is a tabulation of reported kills of
+  armed opponents, doubted at the time, and not a death toll.

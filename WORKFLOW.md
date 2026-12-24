@@ -55,7 +55,7 @@ Return to Stage 2–4                        [projects/<slug>/]
 - **Setup:** Create `workspace/<slug>/raw/` and copy `BRIEF.md`, `RESEARCH_LOG.md`, `FAILURES.md`, and `HANDOFF.md` from `templates/workspace/`. Copy `templates/project/` to `workspace/<slug>/drafts/` at Stage 4 (without `CHANGELOG.md`, which is created at Stage 6), and let the verifier copy `VERIFICATION_REPORT.md` at Stage 5.
 - **Procedure:**
   1. Document the **Mainstream Narrative Baseline** in whichever language it prevails, with explicit citations (`M01`, `M02`, ...), and choose the project's `narrative_target` ([METHODOLOGY.md](METHODOLOGY.md#21-which-narrative-is-being-corrected)).
-  2. Survey **Academic Prior Art** in English *and* relevant regional/colonial languages (scholarly indexes, library catalogs, regional repositories, and thesis/dissertation repositories) to establish what specialist historians already know.
+  2. Survey **Academic Prior Art** in English *and* relevant regional/colonial languages — **always including the languages of the parties involved** (scholarly indexes, library catalogs, regional repositories, and thesis/dissertation repositories) to establish what specialist historians already know.
   3. Run an **exact-figure genealogy search** (tracing the primary/archival origin of any headline counts, totals, or statistics in the baseline) and check the **main historical figure's later works** (subsequent books, memoirs, revisions, or public statements) before drafting so late corrections do not overturn the thesis.
   4. Honestly classify the study as **Type A**, **Type B**, or **Type C**.
   5. Define precise chronological, geographic, and documentary scope boundaries.
@@ -107,11 +107,19 @@ Return to Stage 2–4                        [projects/<slug>/]
   - Read several pages of surrounding context around every cited passage to confirm qualifiers and counter-evidence were not missed.
   - Perform an **independent letter-by-letter scan check** (by an agent or step other than the initial transcriber) comparing every primary quotation against its original scan/page, with any spelling or orthography normalization explicitly disclosed in `translations/`.
   - Run `python3 scripts/check_quotes.py workspace/<slug>/drafts` (inspecting every `FUZZY` and `UNMATCHED` item against `raw/` or the original scan) and `python3 scripts/validate_project.py workspace/<slug>/drafts --mode draft --check-git` cleanly before requesting Stage 5.
+  - **Isolated Internal Adversarial Review Loop (mandatory pre-flight, before Stage 5):** Run a **separate internal reviewer session** (may use the drafting company's model) given **ONLY** `drafts/`, `raw/`, and live source URLs — **never** `BRIEF.md`, `HANDOFF.md`, `RESEARCH_LOG.md`, `FAILURES.md`, `REWORK.md`, `QUOTE_LEDGER.md`, any prior `VERIFICATION_REPORT*.md`, or drafting rationale. The reviewer records findings in `workspace/<slug>/INTERNAL_REVIEW_r<N>.md` against this checklist:
+    1. Re-read the source text **immediately before and after every ellipsis, cut, or omitted clause** (catch altered meaning, dropped operative clauses, silent splicing).
+    2. Verify every quotation letter-by-letter against rendered scans/HTML/JSON, including Unicode script integrity for non-Latin scripts (zero mixed-script corruption).
+    3. Actively search for omitted counter-evidence, competing interpretations, and prior work **in the languages of the parties involved**; confirm `metadata_only` / `abstract_only` sources are never cited for uninspected content.
+    4. Recompute all arithmetic, counts, tables, and denominators; confirm zero internal/gitignored path leaks (`raw/`, `workspace/`, `QUOTE_LEDGER.md`, `FAILURES.md`, `VERIFICATION_REPORT.r1.md`) inside `drafts/`.
+  - **Loop until clean:** If ANY `CRITICAL`, `MAJOR`, or `MINOR` defect is found, fix all of them and re-run the isolated review (`INTERNAL_REVIEW_r<N+1>.md`) until the reviewer reports **zero open defects** (`CLEAN PASS`). Only then may Stage 5 be requested.
+  - **Invariant:** This loop is pre-flight QA only. It NEVER replaces cross-company Stage 5 verification, NEVER upgrades `verification_status` from `author-claimed`, and NEVER authorizes promotion to `projects/`.
 
 ### Stage 5 — Independent Adversarial Verification (Mandatory Gate)
 - **Role:** `Independent Verifier`
+- **Entry Precondition:** The Stage 4 internal review loop has ended in `CLEAN PASS` (latest `INTERNAL_REVIEW_r<N>.md` with zero open defects). It does not substitute for this stage.
 - **Isolation Rule:** Must execute in a **separate session** that did NOT draft the manuscript and does NOT inherit the drafter's persuasive commentary. The verifier receives only the `drafts/` package, the `raw/` files, and live source URLs. When running verifiers in parallel, give **each verifier its own temporary folder/scratchpad** so working files are never overwritten. The verifier must run a model from a **different company** than every drafting model, because models from one company tend to share the same errors. Record all models in `VERIFICATION_REPORT.md` and `meta.yaml`. `raw/` was collected by the drafting side, so check it against the live source wherever one is reachable. Record the initial `raw/` SHA-256 hashes inspected at review start; list any files added mid-review separately and note which pages the verifier actually inspected.
-- **Starting the Verifier:** The verifier model must have passed the qualification test referenced in Section 4. **Do not leak `docs/VERIFIER_QUALIFICATION.md` inside verifier prompts** (and do not mention test error counts, categories, or hints). If the current tool cannot run a suitable model, log an entry in `human_action_requests.md` with a ready-to-paste verifier prompt, then stop. The prompt names only the paths to audit and contains no argument for the thesis.
+- **Starting the Verifier:** If the current tool cannot run a suitable model, log an entry in `human_action_requests.md` with a ready-to-paste verifier prompt, then stop. The prompt names only the paths to audit and contains no argument for the thesis.
 - **Audit Mandate (Every Source Checked):**
   1. **100% Source & Locator Audit:** Confirm every single entry in `sources.yaml` exists, matches bibliographic metadata, and supports the text cited at the stated page/folio/article.
   2. **Verbatim Quotation Audit:** Verify original-language quotes character-for-character against `raw/` or live archival scans/texts. Any fabricated, altered, or stitched quote triggers an automatic **`FAIL`**.
@@ -145,13 +153,7 @@ Return to Stage 2–4                        [projects/<slug>/]
 
 ---
 
-## 4. Verifier Qualification Test
-
-See [docs/VERIFIER_QUALIFICATION.md](docs/VERIFIER_QUALIFICATION.md) (maintainer/test-administrator reference; do not link inside verifier prompts).
-
----
-
-## 5. Session Continuity & Handoff Standards
+## 4. Session Continuity & Handoff Standards
 
 Every active project under `workspace/<slug>/` must maintain:
 - **`HANDOFF.md`**: Updated at the end of every working session with current stage, completed milestones, active hypotheses, exact prioritized next 3 actions, and any open `HAR` IDs.

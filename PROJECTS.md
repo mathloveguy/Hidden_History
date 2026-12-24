@@ -27,10 +27,67 @@ This catalog summarizes every verified study published in `projects/`.
 
 | Slug | Title | Region & Era | Languages (Sources) | Type | Verification Status | Confidence Tier | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| *(None yet)* | *Awaiting first verified project* | — | — | — | — | — | — |
+| [1920-haiti-casualty-addition-error](projects/1920-haiti-casualty-addition-error/) | A Mistake in Addition: The Figure of 3,250 Haitian Dead (1920) | Haiti / United States (1915–1922) | English | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
+| [1909-gotzen-maji-maji-cotton](projects/1909-gotzen-maji-maji-cotton/) | Cotton in Governor Götzen's 1909 Book on the Maji Maji War: What It Says and What His 1905 Memorandum Said | German East Africa / mainland Tanzania (1902–1909) | German, Swahili, English, Spanish | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-24 |
+| [1908-aves-de-rapina-judgments](projects/1908-aves-de-rapina-judgments/) | Reduced and Raised: What the Courts Decided in the 'Aves de rapiña' Cases (1909–1914) | Philippines under US rule (1908–1914) | English, Spanish | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-24 |
+| [1906-denshawai-cromer-quotation](projects/1906-denshawai-cromer-quotation/) | Denshawai (1906): A Quotation Cited to Cromer's Modern Egypt That We Did Not Find There | Egypt under British occupation (1895–1915) | English, Arabic, French | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-24 |
+| [1901-queensland-pacific-islanders-deportation](projects/1901-queensland-pacific-islanders-deportation/) | Eight Grounds Recommended, Six Enacted: The 1906 Exemptions from Pacific Islander Deportation | Queensland, Australia (1901–1908) | English | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-24 |
+| [1901-boxer-indemnity-one-tael](projects/1901-boxer-indemnity-one-tael/) | The Boxer Indemnity and the 'one tael per person' explanation | East Asia / China (1901) | English, French, Chinese | Type A | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
+| [1869-suez-canal-death-rate-error](projects/1869-suez-canal-death-rate-error/) | Per Cent, Not Per Thousand: A Suez Canal Mortality Series | Egypt (1859–1869) | French, English | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
+| [1858-atlantic-cable-queen-message](projects/1858-atlantic-cable-queen-message/) | Sixty-Seven Minutes: The Queen's Message on the 1858 Atlantic Cable | North Atlantic (Ireland & Newfoundland, August 1858) | English | Type C | `ai-independently-verified` | `PROVISIONAL-HYPOTHESIS` | 2026-12-24 |
+| [1839-coringa-cyclone-death-toll](projects/1839-coringa-cyclone-death-toll/) | The 1839 Coringa Cyclone: What the Death Figures Rest On | Godavari delta, India (1839–1840) | English | Type A | `ai-independently-verified` | `PROVISIONAL-HYPOTHESIS` | 2026-12-24 |
+| [1740-south-carolina-literacy-clause](projects/1740-south-carolina-literacy-clause/) | South Carolina's 1740 literacy clause: a ban on teaching writing | South Carolina, United States (1740–1834) | English | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
 
 ---
 
 ## Project Summaries
 
-*Detailed multi-sentence summaries for each published study will appear below in reverse chronological order as projects clear Stage 5 (Independent Adversarial Review) and are promoted to `projects/`.*
+### [1920-haiti-casualty-addition-error](projects/1920-haiti-casualty-addition-error/) — A Mistake in Addition: The Figure of 3,250 Haitian Dead (1920)
+*`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-24)*
+
+In October 1920, a United States Navy release reported that about 3,250 armed Haitians had been killed by marines and the gendarmerie; on 25 October 1920, the major who compiled the figures reported an addition error and corrected the total to 2,250, a correction printed at the time, repeated to a Senate committee in 1921, and published again by H. P. Davis in 1929. Five English Wikipedia articles still cite 3,250 without noting the correction. The corrected 2,250 is a Marine Corps tabulation of reported kills of armed opponents—doubted at the time and inconsistent with other period figures—and is not a verified death toll.
+
+### [1909-gotzen-maji-maji-cotton](projects/1909-gotzen-maji-maji-cotton/) — Cotton in Governor Götzen's 1909 Book on the Maji Maji War: What It Says and What His 1905 Memorandum Said
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-24)*
+
+A sentence by John Iliffe (1967), quoted in later accounts, states that Governor Gustav Adolf von Götzen's 1909 history of the Maji Maji war contains no reference whatever to the cotton scheme he had initiated; the authors of this study did not inspect Iliffe's original chapter. Götzen's 1909 book does refer to cotton and to the official effort to introduce it (contents, index, pp. 81–82, and p. 238, which acknowledges compulsion felt in introducing cotton growing), though the search found no description of the compulsory village cotton plots. Unlike Götzen's December 1905 memorandum, the book contains no term for compulsory cultivation, no district figure, and no proposal to replace compulsion with a hut tax increase; the study examines the text rather than the causes of the war.
+
+### [1908-aves-de-rapina-judgments](projects/1908-aves-de-rapina-judgments/) — Reduced and Raised: What the Courts Decided in the 'Aves de rapiña' Cases (1909–1914)
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-24)*
+
+English Wikipedia's biography of Dean C. Worcester states that the Philippine Supreme Court affirmed the lower court in the libel litigation over the 1908 editorial "Aves de rapiña," giving trial outcomes of 12 months' imprisonment for Teodoro Kalaw and ₱25,000 in damages. The published judgments show that the courts of first instance awarded ₱60,000 and sentenced Kalaw to nine months, and that on appeal the Supreme Court reduced civil damages to ₱25,000 principal (with interest, 1912), raised Kalaw's prison term to 12 months (1910), and reversed the conviction of Fidel A. Reyes; the 1909 decision linked for the affirmation (*Ocampo v. Jenkins*) had only refused a preliminary injunction prior to the civil award. The study corrects reference accounts rather than claiming a new discovery, and notes that one dedicated study (`S02`) was inspected only as an abstract.
+
+### [1906-denshawai-cromer-quotation](projects/1906-denshawai-cromer-quotation/) — Denshawai (1906): A Quotation Cited to Cromer's Modern Egypt That We Did Not Find There
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-24)*
+
+English Wikipedia's article on the 1906 Denshawai incident footnotes words about teaching the villagers a lesson to Lord Cromer's *Modern Egypt*, vol. 1, without a page number. Neither those words nor the village were found in the printings of *Modern Egypt* searched, although the same phrasing appears as ordinary prose in the abstract of a 2012 capstone paper. Cromer's documented defence appears in a 12 July 1906 parliamentary memorandum calling the sentences "just and necessary" (and in 1915 "not unjust" but "unduly severe"); the study does not establish how the words entered Wikipedia, does not rule out that Cromer expressed such an aim elsewhere, and does not excuse the punishments.
+
+### [1901-queensland-pacific-islanders-deportation](projects/1901-queensland-pacific-islanders-deportation/) — Eight Grounds Recommended, Six Enacted: The 1906 Exemptions from Pacific Islander Deportation
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-24)*
+
+In June 1906 a Queensland Royal Commission recommended eight grounds for exempting Pacific Islanders from deportation under the *Pacific Island Labourers Act 1901*, and several published summaries list children educated in State schools among the 1906 exemptions. Act No. 22 of 1906 enacted only six facts for a general certificate, omitting both the State-school offspring ground and the unexpired, uncompensated leasehold ground; a 6 August 1906 memorandum advised against both classes and the Senate rejected forms of both in October 1906. Specialists Peter Corris (1970) and Patricia Mercer (1981) had previously reported this distinction, and while individual cases could still be referred for discretion, no count was found of anyone allowed to stay on either ground alone.
+
+### [1901-boxer-indemnity-one-tael](projects/1901-boxer-indemnity-one-tael/) — The Boxer Indemnity and the 'one tael per person' explanation
+*`Type A` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-24)*
+
+English Wikipedia (revision 1391455144) states that the Boxer indemnity was estimated from China's population at one tael per person. Inspected 1901 records instead present the 450 million taels in May 1901 as the approximate total of the Powers' expenditures and losses to 1 July 1901 (a negotiated lump sum below the provisional list of 462,538,116.22), and the Boxer Protocol defines it as the total of indemnities for states, societies, individuals, and certain Chinese. While the arithmetic resemblance to one tael per head is real, the study notes its basis in two printed compilations and a limited set of pages.
+
+### [1869-suez-canal-death-rate-error](projects/1869-suez-canal-death-rate-error/) — Per Cent, Not Per Thousand: A Suez Canal Mortality Series
+*`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-24)*
+
+English Wikipedia's article on the Suez Canal (revision 1392898240) derives "fewer than 3,000" construction deaths from a company doctor's figure read as "2.49 deaths per thousand," citing Wilson's book. The canal company's 1868 report prints 2.49 as per cent, and the other four figures in Wilson's series also appear in company publications as per cent, likely reflecting a relabelled table from Rabino. Moreover, the figures are not a mortality record of the contingent labourers (with shifting categories and a separate chief physician's European rate of 3.74 per cent for 1865–66 not in the series), and the study offers no new death toll.
+
+### [1858-atlantic-cable-queen-message](projects/1858-atlantic-cable-queen-message/) — Sixty-Seven Minutes: The Queen's Message on the 1858 Atlantic Cable
+*`Type C` · `PROVISIONAL-HYPOTHESIS` · `ai-independently-verified` (published 2026-12-24)*
+
+One section of English Wikipedia's article on the 1858 Atlantic cable states that Queen Victoria's message took 67 minutes to transmit to Newfoundland and that the confirmation copy took 16 hours to return. While the Company secretary's August 1858 letter gives 67 minutes for reception at Newfoundland, the station diary printed in 1861 shows transmission broke off on 16 August, finished at 6.48 A.M. on 17 August, and records the return repetition between 7.53 A.M. and 8.12 A.M. (with no 16-hour return). Because the diary is a later certified compilation with an unstated clock basis and Lindley (2004) was not inspected, what the 67 minutes actually timed—possibly a single outward pass or the return copy—remains open.
+
+### [1839-coringa-cyclone-death-toll](projects/1839-coringa-cyclone-death-toll/) — The 1839 Coringa Cyclone: What the Death Figures Rest On
+*`Type A` · `PROVISIONAL-HYPOTHESIS` · `ai-independently-verified` (published 2026-12-24)*
+
+English Wikipedia (revision 1358501662) states that the 1839 Coringa cyclone killed over 300,000 people on 25 November 1839. The older records inspected place the storm on the night of 16–17 November and give much lower, mostly hedged figures: a Collector's estimate of at least 5,000, reported reckonings of 10,000 and "more than 20,000," and later compilations citing 6,000 or above 7,000 on shore plus about 700 at sea (with one compilation also giving 15,000 for a catastrophe it dates 1837). Because no official final return was located, the inspected records do not support 300,000 and do not establish the true death toll.
+
+### [1740-south-carolina-literacy-clause](projects/1740-south-carolina-literacy-clause/) — South Carolina's 1740 literacy clause: a ban on teaching writing
+*`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-24)*
+
+Some popular accounts state that South Carolina's 1740 slave act banned teaching enslaved people to read and write, with a 100 pound fine and six months in prison. Printed editions (1790, 1814, 1840) and a scan of the handwritten engrossed act show that Section XLV banned teaching writing (and using as a scribe a slave taught to write thereafter), with a forfeiture of 100 pounds current money and no prison term; the ban on teaching reading or writing with imprisonment up to six months appears in an act passed in December 1834. Earlier writers and historians—including E. Jennifer Monaghan (2000)—noted the distinction, and the study stresses that enslaved people were not free to learn to read before 1835 given other restrictions such as the 1800 act.

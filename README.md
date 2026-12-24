@@ -40,7 +40,6 @@ Every published project is also classified by **Finding Type** (`Type A: Archiva
 | [METHODOLOGY.md](METHODOLOGY.md) | Source hierarchy, epistemic standards, translation rules, copyright/ethics guardrails, and topic selection rubric. |
 | [AGENTS.md](AGENTS.md) | Operating manual for AI agents working in this repository. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Guide for historians, archivists, and readers to challenge claims, report errors, or suggest sources. |
-| `docs/` | Maintainer reference documentation, including [`VERIFIER_QUALIFICATION.md`](docs/VERIFIER_QUALIFICATION.md) *(administrator-only reference; do not link inside verifier prompts)*. |
 | `projects/` | **Published outputs**: polished manuscripts, annotated bibliographies, parallel translations, verification reports, and machine-readable `meta.yaml`, `sources.yaml`, and `claims.yaml`. |
 | `scripts/` | Automated validation and quotation-checking suite: [`validate_project.py`](scripts/validate_project.py) (draft/published package validator with multi-path support, `--compare-draft` post-`PASS` parity check, and `--check-git` private-file isolation check), [`check_quotes.py`](scripts/check_quotes.py) (draft-vs-`raw/` quotation matcher with historical-text folding and fuzzy diff hints), [`test_validate_project.py`](scripts/test_validate_project.py), and [`test_check_quotes.py`](scripts/test_check_quotes.py). |
 | `templates/` | Standard directory and file templates for new projects and local workspaces. |

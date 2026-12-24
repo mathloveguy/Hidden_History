@@ -1,0 +1,16 @@
+# Changelog, Audit Record & Errata
+
+All substantive changes, independent verification outcomes, external disputes, and corrections are logged transparently here.
+
+---
+
+## [1.0.0] - 2026-12-24
+### Published (`ai-independently-verified`)
+- Promoted from draft `0.2.1` after passing Stage 5 Independent Adversarial Review (**`PASS`**, Round 3).
+- **Verification Scope:** Audited all entries in `sources.yaml` (including the 20 entries from Round 2 plus the added primary source in `0.2.1`), verbatim quotations against Senate inquiry scans and contemporary reports, counter-evidence, and copyright compliance.
+- **Models:** Drafted by Claude Opus 5.6 (Anthropic) and revised in `0.2.0`–`0.2.1` by Claude Sonnet 5.6 (`claude-sonnet-5-6`, Anthropic); audited across rounds by OpenAI Codex based on GPT-6 (OpenAI, r1), Gemini Helium (XHigh), Google (r2), and Gemini Helium (Medium), Google (r3 final **`PASS`**).
+- **Earlier Rounds:**
+  - Round 1 (`v0.1.0`, 2026-12-23, OpenAI Codex based on GPT-6): **`FAIL / REWORK`** — evidence file silently supplied missing text from a later transcription, manuscript altered the question Barnett answered, and the Baroco citation had a locator defect.
+  - Round 2 (`v0.2.0`, 2026-12-24, Gemini Helium XHigh, Google): **`PASS WITH MINOR REVISIONS`** — five minor precision/citation items, all resolved in `v0.2.1` and confirmed in Round 3.
+- **Known Limitations:** Confidence tier is `CORROBORATED-SYNTHESIS`; the corrected 2,250 total is a Marine Corps tabulation of reported kills of armed opponents rather than a verified total death toll, and underlying field patrol reports remain undigitized/unexamined.
+- **Disclaimer:** Independently verified by an isolated cross-company AI verifier; not verified by any human.
