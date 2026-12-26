@@ -112,13 +112,18 @@ Return to Stage 2–4                        [projects/<slug>/]
     2. Verify every quotation letter-by-letter against rendered scans/HTML/JSON, including Unicode script integrity for non-Latin scripts (zero mixed-script corruption).
     3. Actively search for omitted counter-evidence, competing interpretations, and prior work **in the languages of the parties involved**; confirm `metadata_only` / `abstract_only` sources are never cited for uninspected content.
     4. Recompute all arithmetic, counts, tables, and denominators; confirm zero internal/gitignored path leaks (`raw/`, `workspace/`, `QUOTE_LEDGER.md`, `FAILURES.md`, `VERIFICATION_REPORT.r1.md`) inside `drafts/`.
+    5. Quote short sentences in full, or explicitly disclose every omitted clause, condition, or category; check against the full paragraph scan.
+    6. Check every contrast claim against the **full** saved baseline article; never misstate what the mainstream source mentions or omits.
+    7. On every cited page, check footnotes, table headers/columns, edition years, and adjacent concessions.
+    8. Confirm `drafts/` contains no stale version or rework-history notes (e.g., `v0.1.0` remarks) that could leak prior-round context to an isolated verifier.
+    9. Confirm `meta.yaml` `ai_provenance.drafting_models` lists **every** model that drafted or reworked the package, including each rework/revision model.
   - **Loop until clean:** If ANY `CRITICAL`, `MAJOR`, or `MINOR` defect is found, fix all of them and re-run the isolated review (`INTERNAL_REVIEW_r<N+1>.md`) until the reviewer reports **zero open defects** (`CLEAN PASS`). Only then may Stage 5 be requested.
   - **Invariant:** This loop is pre-flight QA only. It NEVER replaces cross-company Stage 5 verification, NEVER upgrades `verification_status` from `author-claimed`, and NEVER authorizes promotion to `projects/`.
 
 ### Stage 5 — Independent Adversarial Verification (Mandatory Gate)
 - **Role:** `Independent Verifier`
 - **Entry Precondition:** The Stage 4 internal review loop has ended in `CLEAN PASS` (latest `INTERNAL_REVIEW_r<N>.md` with zero open defects). It does not substitute for this stage.
-- **Isolation Rule:** Must execute in a **separate session** that did NOT draft the manuscript and does NOT inherit the drafter's persuasive commentary. The verifier receives only the `drafts/` package, the `raw/` files, and live source URLs. When running verifiers in parallel, give **each verifier its own temporary folder/scratchpad** so working files are never overwritten. The verifier must run a model from a **different company** than every drafting model, because models from one company tend to share the same errors. Record all models in `VERIFICATION_REPORT.md` and `meta.yaml`. `raw/` was collected by the drafting side, so check it against the live source wherever one is reachable. Record the initial `raw/` SHA-256 hashes inspected at review start; list any files added mid-review separately and note which pages the verifier actually inspected.
+- **Isolation Rule:** Must execute in a **separate session** that did NOT draft the manuscript and does NOT inherit the drafter's persuasive commentary. The verifier receives only the `drafts/` package, the `raw/` files, and live source URLs. When running verifiers in parallel, give **each verifier its own temporary folder/scratchpad** so working files are never overwritten. The verifier must run a model from a **different company** than every drafting model, because models from one company tend to share the same errors. Record all models in the verification report and `meta.yaml`; the verifier confirms cross-company independence against every model in `ai_provenance.drafting_models`. `raw/` was collected by the drafting side, so check it against the live source wherever one is reachable. Record the initial `raw/` SHA-256 hashes inspected at review start; list any files added mid-review separately and note which pages the verifier actually inspected.
 - **Starting the Verifier:** If the current tool cannot run a suitable model, log an entry in `human_action_requests.md` with a ready-to-paste verifier prompt, then stop. The prompt names only the paths to audit and contains no argument for the thesis.
 - **Audit Mandate (Every Source Checked):**
   1. **100% Source & Locator Audit:** Confirm every single entry in `sources.yaml` exists, matches bibliographic metadata, and supports the text cited at the stated page/folio/article.
@@ -127,7 +132,7 @@ Return to Stage 2–4                        [projects/<slug>/]
   4. **Adversarial Counter-Evidence Search:** Actively attempt to falsify the thesis by searching for mainstream rebuttals, later archival discoveries, or alternate scholarly interpretations.
   5. **Epistemic Calibration Audit:** Confirm `finding_type` (A/B/C) and `confidence_tier` are conservative and accurately scoped.
   6. **Copyright, Ethics & Tone Audit:** Confirm no copyrighted full texts or unlicensed media are staged, no living-person defamation risks exist, and tone remains scholarly and non-polemical.
-- **Output:** `workspace/<slug>/VERIFICATION_REPORT.md` ending in one explicit verdict:
+- **Output:** `workspace/<slug>/VERIFICATION_REPORT.r<N>.<model-slug>.md` (round number and verifier model; never open or overwrite an earlier round's file). When the round closes, the coordinator copies the latest round's report to `VERIFICATION_REPORT.md`. The report ends in one explicit verdict:
   - **`PASS`** → Eligible for `ai-independently-verified` status and Stage 6 promotion.
   - **`PASS WITH MINOR REVISIONS`** → Drafter applies bounded fixes; verifier re-checks the exact diff before granting `PASS`.
   - **`FAIL / REWORK`** → Blocked from `projects/`; return to Stage 2, 3, or 4 and log defects in `FAILURES.md`.
@@ -148,7 +153,7 @@ Return to Stage 2–4                        [projects/<slug>/]
 
 ### Stage 7 — Maintenance & Errata
 - External historians, archivists, and readers may audit published studies via GitHub Issues/PRs (see [CONTRIBUTING.md](CONTRIBUTING.md)).
-- **Maintenance check:** Work happens in irregular bursts, so there is no fixed schedule. At the start of a session, read the last check date in `workspace/MAINTENANCE.md`. If at least one project is published and the last check was more than 30 days ago (or never happened), check open GitHub Issues and all source links, then record the date and results there.
+- **Maintenance check:** Work happens in irregular bursts, so there is no fixed schedule. At the start of a session, read the last check date in `workspace/MAINTENANCE.md`. If at least one project is published and the last check was more than 30 days ago (or never happened), check open GitHub Issues and all source links (use `curl` if Python `urllib` hits local TLS certificate errors; for `web.archive.org`, use HTTPS and space requests about 12 s apart before declaring a snapshot dead; use repository-relative paths in commands that touch the network), then record the date and results there.
 - Credible disputes found during a check shift the affected claim or project to `contested` until re-audited; confirmed refutations transition status to `retracted` with transparent errata preserved in `CHANGELOG.md`.
 
 ---
