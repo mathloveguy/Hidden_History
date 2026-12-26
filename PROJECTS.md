@@ -29,6 +29,7 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 
 | Slug | Title | Region & Era | Papers (PDF) | Type | Verification Status | Confidence Tier | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [1839-humen-opium-jin-kilograms](projects/1839-humen-opium-jin-kilograms/) | Humen, 1839: a total in jin, a chest count, and one Wikipedia sentence | Guangdong, China (1839) | [en](projects/1839-humen-opium-jin-kilograms/manuscripts/1839-humen-opium-jin-kilograms-en.pdf) · [zh](projects/1839-humen-opium-jin-kilograms/manuscripts/1839-humen-opium-jin-kilograms-zh.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1819-six-acts-statutory-misstatements](projects/1819-six-acts-statutory-misstatements/) | When could a libel conviction lead to fourteen years’ transportation? | United Kingdom (1819–1830) | [en](projects/1819-six-acts-statutory-misstatements/manuscripts/1819-six-acts-statutory-misstatements-en.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1871-chicago-relief-report-arithmetic](projects/1871-chicago-relief-report-arithmetic/) | What Chicago’s Fire Relief Tables Counted | Chicago, United States (1871–1874) | [en](projects/1871-chicago-relief-report-arithmetic/manuscripts/1871-chicago-relief-report-arithmetic-en.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-27 |
 | [1904-general-slocum-casualty-mismatch](projects/1904-general-slocum-casualty-mismatch/) | Counting the dead and survivors of the 1904 *General Slocum* fire | New York, United States (1904) | [en](projects/1904-general-slocum-casualty-mismatch/manuscripts/1904-general-slocum-casualty-mismatch-en.pdf) · [de](projects/1904-general-slocum-casualty-mismatch/manuscripts/1904-general-slocum-casualty-mismatch-de.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
@@ -47,6 +48,11 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 ---
 
 ## Project Summaries
+
+### [1839-humen-opium-jin-kilograms](projects/1839-humen-opium-jin-kilograms/) — Humen, 1839: a total in jin, a chest count, and one Wikipedia sentence
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*
+
+English Wikipedia revision 1384678454 says 19,187 boxes and 2,119 bags, totaling 2,376,254 kilograms, were burned. A Guangxu-era print of Lin Zexu's memorials states 2,376,254 jin, net of chests and bags, for 19,179 chests and 2,119 bags; 19,187 chests is the number received, and eight sample chests were set apart. The figures have been published before. The physical mass depends on a weighing standard that is not established here.
 
 ### [1819-six-acts-statutory-misstatements](projects/1819-six-acts-statutory-misstatements/) — When could a libel conviction lead to fourteen years’ transportation?
 *`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*

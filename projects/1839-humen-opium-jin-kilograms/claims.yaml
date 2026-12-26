@@ -1,0 +1,51 @@
+claims:
+  - id: "C01"
+    core: true
+    statement: "The completion memorial, as printed in the Guangxu-era edition, states 2,376,254 jin, net of chests and bags, for 19,179 chests and 2,119 bags, with dissolving complete by the fifteenth day of the fifth month of Daoguang 19 (25 June 1839)."
+    mainstream_contrast: "M01 (line 36) labels 2,376,254 as kilograms. The sentence is present in M03 (line 35, unit spelled 'kilogram') and takes the place of the duration sentence in its parent M02 (line 35); the unchanged reference, M07 (capture 20131114033733, historical paragraph), lacks the figures 19,187, 2,119 and 2,376,254."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "使粵奏稿 juan 3, fols. 17b–18a (PDF p. 35, reprint p. 461)"
+        note: "States the chest, bag and net jin figures and the cutoff day."
+      - source_id: "P07"
+        locator: "Document 690"
+        note: "Transcription of the Grand Council copy gives the same chest, bag and net weight figures (its opening total reads 一萬馀箱 where the print reads 二萬餘箱); equates 5/25 with 5 July 1839."
+    counter_or_nuance_sources: []
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-27)."
+
+  - id: "C02"
+    core: true
+    statement: "19,187 chests is the number an earlier memorial reports as received; the completion memorial sets eight sample chests apart and gives 19,179 chests as destroyed, with 2,119 bags in both places."
+    mainstream_contrast: "M01 (line 36) gives 19,187 boxes as burned."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "使粵奏稿 juan 2, fol. 10a (PDF p. 19, reprint p. 445)"
+        note: "19,187 chests and 2,119 bags received."
+      - source_id: "P01"
+        locator: "使粵奏稿 juan 3, fols. 17b–18a (PDF p. 35, reprint p. 461)"
+        note: "Two chests of each of four kinds set apart; 19,179 chests and 2,119 bags destroyed."
+    counter_or_nuance_sources: []
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-27)."
+
+  - id: "C03"
+    core: false
+    statement: "If the 1856 commercial standard reported by Williams (133⅓ lb per 100 catties) is assumed, 2,376,254 jin is about 1,437 t; the standard used at Humen is not established here."
+    mainstream_contrast: "Read as kilograms, the figure would be 2,376 t."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "PROVISIONAL-HYPOTHESIS"
+    supporting_sources:
+      - source_id: "P04"
+        locator: "pp. 298–299 (leaves n313–n314)"
+        note: "Gives 100 catties to the picul and the picul as 133⅓ lb or 60.474 kg."
+      - source_id: "P01"
+        locator: "使粵奏稿 juan 3, fols. 17b–18a"
+        note: "Supplies the jin figure."
+    counter_or_nuance_sources:
+      - source_id: "P04"
+        locator: "p. 299 (leaf n314)"
+        note: "Different valuations of the picul; authors range from 114.06 lb to 133⅓ lb (the value assumed here is the highest); Canton market catties of 14 to 15¾ taels, seldom a full catty."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-27)."

@@ -1,0 +1,52 @@
+slug: "1839-humen-opium-jin-kilograms"
+title: "Humen, 1839: a total in jin, a chest count, and one Wikipedia sentence"
+subtitle: "The memorial print gives 2,376,254 jin for 19,179 chests and 2,119 bags; one English Wikipedia revision says kilograms"
+
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+
+regions:
+  - "East Asia"
+countries_modern:
+  - "China"
+time_period:
+  start_year: 1839
+  end_year: 1839
+  label: "March–June 1839 (Daoguang 19)"
+
+languages:
+  manuscripts: ["en", "zh"]
+  primary_sources:
+    - "zh"
+    - "en"
+  secondary_sources: []
+
+tags:
+  - "Humen"
+  - "Lin Zexu"
+  - "First Opium War"
+  - "Qing China"
+  - "metrology"
+  - "jin"
+  - "catty"
+
+version: "1.0.0"
+published_date: "2026-12-27"
+last_verified: "2026-12-27"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.2, 2026-12-27) after one FAIL / REWORK round and one bounded revision. The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "Claude Opus 5.5 (Medium), Anthropic"
+    - "Gemini Helium (XHigh), Google"
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+  verifier_models:
+    - "GPT-6 (Codex, gpt-6.3-astra), OpenAI"
+
+summary: >
+  English Wikipedia revision 1384678454 says 19,187 boxes and 2,119 bags, totaling 2,376,254
+  kilograms, were burned. A Guangxu-era print of Lin Zexu's memorials states 2,376,254 jin, net of
+  chests and bags, for 19,179 chests and 2,119 bags; 19,187 chests is the number received, and
+  eight sample chests were set apart. The figures have been published before. The physical mass
+  depends on a weighing standard that is not established here.

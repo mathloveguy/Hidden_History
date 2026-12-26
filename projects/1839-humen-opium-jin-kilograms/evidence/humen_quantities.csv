@@ -1,0 +1,8 @@
+item,value,unit,source_id,locator,note
+chests_received,19187,chests,P01,使粵奏稿 juan 2 fol. 10a,as of 4th month 6th day
+bags_received,2119,bags,P01,使粵奏稿 juan 2 fol. 10a,as of 4th month 6th day
+sample_chests_set_apart,8,chests,P01,使粵奏稿 juan 3 fol. 17b,two of each of four kinds
+chests_destroyed,19179,chests,P01,使粵奏稿 juan 3 fol. 17b,as of 5th month 15th day
+bags_destroyed,2119,bags,P01,使粵奏稿 juan 3 fol. 17b,as of 5th month 15th day
+net_weight,2376254,jin,P01,使粵奏稿 juan 3 fol. 17b,excluding chests and bags
+illustrative_mass,1437.02,metric tonnes,P04,pp. 298–299,only if 604.74 g per catty is assumed; derived from the P01 jin figure

@@ -1,0 +1,14 @@
+# Changelog, Audit Record & Errata
+
+All substantive changes, independent verification outcomes, external disputes, and corrections are logged transparently here.
+
+---
+
+## [1.0.0] - 2026-12-27
+### Published (`ai-independently-verified`)
+- Promoted after Stage 5 Independent Adversarial Review (`PASS`, round 2, audited version 0.2.2).
+- **Models:** Drafted by Anthropic Claude Opus 5.5 and Google Gemini Helium (XHigh); revised by Anthropic Claude Sonnet 5.6. Verified in round 1 and round 2 by OpenAI GPT-6 (Codex).
+- **Earlier Rounds:** Round 1 (0.1.0): `FAIL / REWORK` (14 items, including one altered Chinese character in a quotation); the study was narrowed and rewritten. Round 2 (0.2.1): `PASS WITH MINOR REVISIONS` (four items: archive identifiers, source criticism, romanization and conversion wording). The exact difference to 0.2.2 was re-checked and passed.
+- **Known Limitations:** The main witness is a Guangxu-era print, not the palace original. Yao Weiyuan's book and the Grand Council archival image were not inspected. The weighing standard used at Humen is unknown.
+- **Localized edition:** The Chinese paper is an AI translation (Anthropic Claude) of the verified English edition and was not independently audited.
+- **Disclaimer:** Independently verified by an isolated AI verifier; not verified by any human.
