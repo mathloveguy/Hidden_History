@@ -1,0 +1,179 @@
+claims:
+  - id: C01
+    core: true
+    statement: >
+      Section IV of 1819 c. 8 requires qualifying post-passage conduct and conviction,
+      a subsequent offence and a second conviction in a specified court. The court could
+      use existing high-misdemeanor punishment or order banishment from the UK and all
+      other parts of the King's dominions for a term of years it set. Failure to depart
+      the UK for banishment within thirty days from pronouncement permitted Crown removal
+      under V. Only a further conviction for being at large there or elsewhere in those
+      dominions without lawful cause after forty days from pronouncement and before the
+      banishment expired carried transportation for up to fourteen years under VI.
+      Section X preserved Scottish punishment law and practice in 1819. In 1825 a separate
+      Act allowed banishment on a second conviction for leasing-making, sedition or blasphemy
+      in Scotland and up to fourteen years’ transportation on conviction for being at large
+      in breach of banishment.
+    mainstream_contrast: >
+      M01 places the figure after a reference to authors. M02 discusses those accused
+      of publishing. Neither explains the additional conviction. Both give the correct
+      ceiling if read as describing possible eventual transportation.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: P05
+        locator: "pp. [61]–64, opening provision and III–VII, X"
+        note: >
+          The opening provision identifies the seditious libels in IV. Sections IV–V
+          distinguish the second conviction from failure to depart. The King directs
+          the destination under V with Privy Council advice. VI requires being at large
+          and a new conviction. VI and VII distinguish the prior facts to be certified.
+          The Scottish seizure provision in III is separate from punishment under X.
+      - source_id: P25
+        locator: "vol. VIII, pp. 16–17 (n65–66), especially IV–VII and X"
+        note: >
+          The combined session heading and the intact penalty clause appear here.
+          Section VI specifies venue, proof, Crown choice of destination and an inclusive ceiling.
+          This later printing transmits the same Act.
+      - source_id: P29
+        locator: "6 Geo. 4 c. 47, PDF 1–2, I–IV"
+        note: "IV requires being at large without lawful cause after forty days from sentence and before expiry of banishment."
+    counter_or_nuance_sources:
+      - source_id: M01
+        locator: "revision 1392522824, Background and passage, Details of the acts"
+        note: "The discussion of amendments recognises greater obstacles to transportation. The paragraph on authors gives no procedure."
+      - source_id: M02
+        locator: "Prior to 1819 and Whilst the Six Acts paragraphs"
+        note: "The post qualifies its account with a comment on infrequent use and expressly mentions repeal of banishment."
+      - source_id: S02
+        locator: "pp. 137–38, 153–54 and 289"
+        note: >
+          Wickwar separates the stages on p. 138 but joins the time limits disjunctively
+          and omits lawful cause. He considers poverty and on p. 153 raises the question of two convictions on the same day. His compressed
+          second-conviction description on p. 289 loses the separate trigger.
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
+  - id: C02
+    core: false
+    statement: >
+      A 6 December 1819 protest quoted transportation for up to seven years as an alternative to
+      banishment. The booksellers’ petition quoted the bill’s death penalty without benefit of
+      clergy for conviction for being at large. Enacted VI added a forty-day threshold and
+      prescribed up to fourteen years’ transportation for breach of banishment. Castlereagh
+      announced his intended alteration on 15 December and recalled it at second reading on
+      21 December. The 23 December committee report distinguishes a post-passage amendment
+      from discussion of a term of years and a suggested seven-year limit on banishment.
+    mainstream_contrast: >
+      M01 mentions a change in the difficulty of transporting press offenders. The reports
+      help distinguish the proposal from the enacted penalty. They establish no transmission
+      to the two modern accounts.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: P15
+        locator: "HL Deb, 6 December 1819, vol. 41, cols. 747–48"
+        note: "Opponents quote an alternative with a seven-year ceiling and fear deterrence after a first conviction."
+      - source_id: P16
+        locator: "HC Deb, 15 December 1819, vol. 41, cols. 1169–75"
+        note: "Smith gives the count of 52. The petition at 1171–74 invokes intermediary risk, transportation and death on return. Castlereagh speaks at 1174–75."
+      - source_id: P18
+        locator: "HC Deb, 21 December 1819, vol. 41, cols. 1414, 1425 and 1445"
+        note: "Second reading. The proposed change is still described in the future tense."
+      - source_id: P26
+        locator: "HC Deb, 23 December 1819, vol. 41, cols. 1516, 1524, 1567–68"
+        note: "Denman raises the danger of retrospective operation before committee. The Attorney General addresses retrospective effect and duration. Brougham suggests a limit. Mackintosh raises lifelong exclusion. The division concerns the amended clause."
+      - source_id: P05
+        locator: "pp. 62–63, IV–VI"
+        note: "The enacted wording specifies both post-passage events, a court-set banishment term and separate exposure to transportation."
+    counter_or_nuance_sources:
+      - source_id: S03
+        locator: "Title n4, publication notice n7 and pp. 75–77, especially p. 76 (n93)"
+        note: "The English account describes an unauthorised return. Its formulation parallels Castlereagh’s. The New York imprint differs from the location in M01."
+      - source_id: P24
+        locator: "col. 264 (n140)"
+        note: "Cobbett credits the petition with influencing the Commons. The reported ministerial response alone does not establish causation."
+      - source_id: M01
+        locator: "Background and passage and Bibliography"
+        note: "The background cites Halévy for changes in Parliament. The origin of the separate maximum sentence statement is unclear."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
+  - id: C10
+    core: true
+    statement: >
+      The February 1830 report attributes to Burdett a warning about possible transportation
+      after a second libel conviction. Cobbett disputed the timing of the first offence and
+      distinguished banishment from transportation. The address in the reported Westminster
+      electors case dates from August 1819 and fails the statutory conduct test even though
+      trial followed passage. The three-month sentence fits Cobbett’s account. The speech
+      alone does not identify the case.
+    mainstream_contrast: >
+      The modern summaries omit a sequencing problem which the contemporary dispute illustrates.
+      No direct line from that dispute to either account has been established.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: P23
+        locator: "HC Deb, 18 February 1830, vol. 22, cols. 708–10"
+        note: "Reported speech on reform. Burdett recalled a conviction and invoked Botany Bay as a possible destination."
+      - source_id: P24
+        locator: "n137 and cols. 261–62, 264, 267, 271 (n139–40, n142, n144)"
+        note: "The letter names Burdett, notes three months in prison and discusses the date of conduct versus verdict. It questions reporting and varies its own wording about the maximum."
+      - source_id: P27
+        locator: "vol. IV, pp. 95, 115–20, 314–15, 319–20, 328–29"
+        note: >
+          The first count dates the address 22 August 1819. Best J. reports publication
+          on 25 August and a spring trial ending in a guilty verdict before the November
+          1820 proceedings. Page 314 refers back to p. 115. Page 329 records a £2,000 fine
+          and three calendar months in prison.
+      - source_id: P05
+        locator: "title and IV, pp. [61]–63"
+        note: "The address predates 30 December 1819. Section IV repeats the timing qualification for the conduct."
+      - source_id: P26
+        locator: "cols. 1524 and 1567"
+        note: "The reported purpose of the timing amendment supports the plain reading."
+    counter_or_nuance_sources:
+      - source_id: P25
+        locator: "pp. 16–17, IV–VI"
+        note: "Cobbett omits the full conditions. The literal wording at col. 264 would exclude the upper limit permitted by VI."
+      - source_id: P11
+        locator: "p. [689], recital"
+        note: "The later recital compresses the timing language. It cannot replace the original text."
+      - source_id: P23
+        locator: "col. 709"
+        note: "Burdett speaks of a possibility. The underlying case is unnamed. He calls the statute ‘the new Law of Libel’."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
+  - id: C11
+    core: false
+    statement: >
+      Parliament repealed the parts of chapter eight relating to the sentence of banishment
+      for a second offence on 23 July 1830. The Attorney General had paired repeal with
+      recovery of damages in the Commons. The Act raises the amounts of new securities
+      and extends them to damages and costs. It leaves the Scottish Act of 1825 untouched.
+    mainstream_contrast: "M01 lists the amendment. M02 explicitly describes the repeal of banishment."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: P28
+        locator: "HC Deb, 18 May 1830, vol. 24, cols. 827–29"
+        note: "The Attorney General proposed additional security only for proprietors of newly established newspapers to facilitate payment of damages. He excluded existing newspapers. Morpeth objected but withdrew his motion. P11 supplies the enacted terms."
+      - source_id: P11
+        locator: "1830 c. 73, pp. [689]–691, recital, opening enactment and II–III"
+        note: "The operative language limits repeal to the parts concerning banishment. II raises new recognizances under c. 9 to £400 and new bonds to £300, with matching sums for sureties. For libel actions against a covered editor, conductor or proprietor, III allows Exchequer proceedings at the plaintiff’s expense on the stipulated affidavit after unsuccessful execution."
+      - source_id: P05
+        locator: "pp. 62–63, IV–VI"
+        note: "The later steps require a banishment order."
+      - source_id: P29
+        locator: "6 Geo. 4 c. 47, PDF 1–2, II–IV"
+        note: "The Scottish provisions rest on a separate enactment."
+    counter_or_nuance_sources:
+      - source_id: S02
+        locator: "pp. 137 and 289"
+        note: "Wickwar describes the provisions as unused. No independent enforcement survey is offered."
+      - source_id: S04
+        locator: "ch. 9, A Licentious Press? opening and notes 6–7"
+        note: "McKenzie highlights the continued political debate despite apparent non-use in England. Her account draws on Wickwar."
+      - source_id: M01
+        locator: "Criminal Libel Act 1819, amendments"
+        note: "Libels Act 1830 listed."
+      - source_id: M02
+        locator: "Whilst the Six Acts paragraph"
+        note: "Repeal and rare use both mentioned."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."

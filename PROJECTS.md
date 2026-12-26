@@ -29,6 +29,7 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 
 | Slug | Title | Region & Era | Papers (PDF) | Type | Verification Status | Confidence Tier | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [1819-six-acts-statutory-misstatements](projects/1819-six-acts-statutory-misstatements/) | When could a libel conviction lead to fourteen years’ transportation? | United Kingdom (1819–1830) | [en](projects/1819-six-acts-statutory-misstatements/manuscripts/1819-six-acts-statutory-misstatements-en.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1871-chicago-relief-report-arithmetic](projects/1871-chicago-relief-report-arithmetic/) | What Chicago’s Fire Relief Tables Counted | Chicago, United States (1871–1874) | [en](projects/1871-chicago-relief-report-arithmetic/manuscripts/1871-chicago-relief-report-arithmetic-en.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-27 |
 | [1904-general-slocum-casualty-mismatch](projects/1904-general-slocum-casualty-mismatch/) | Counting the dead and survivors of the 1904 *General Slocum* fire | New York, United States (1904) | [en](projects/1904-general-slocum-casualty-mismatch/manuscripts/1904-general-slocum-casualty-mismatch-en.pdf) · [de](projects/1904-general-slocum-casualty-mismatch/manuscripts/1904-general-slocum-casualty-mismatch-de.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1920-haiti-casualty-addition-error](projects/1920-haiti-casualty-addition-error/) | A Mistake in Addition: The Figure of 3,250 Haitian Dead (1920) | Haiti / United States (1915–1922) | [en](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-en.pdf) · [ht](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-ht.pdf) · [fr](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-fr.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
@@ -46,6 +47,11 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 ---
 
 ## Project Summaries
+
+### [1819-six-acts-statutory-misstatements](projects/1819-six-acts-statutory-misstatements/) — When could a libel conviction lead to fourteen years’ transportation?
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*
+
+Two English accounts give a fourteen-year maximum for transportation in discussing the 1819 libel law. The number belongs to a further conviction for being at large in breach of banishment. The enacted text, parliamentary reports, a publisher’s reply to Sir Francis Burdett and a report of his prosecution show why the date of the conduct and the sequence of convictions matter.
 
 ### [1871-chicago-relief-report-arithmetic](projects/1871-chicago-relief-report-arithmetic/) — What Chicago’s Fire Relief Tables Counted
 *`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-27)*
