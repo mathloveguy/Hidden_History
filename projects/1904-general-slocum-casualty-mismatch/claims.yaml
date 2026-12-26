@@ -1,0 +1,199 @@
+claims:
+  - id: "C01"
+    core: true
+    statement: >
+      The Commission table yields 957 losses and 431 survivors among 1,388
+      people. The English narratives imply 1,021 + 431 = 1,452 if deaths and
+      survivors exhaust the same population. This is 64 above the table and
+      110 above each English lead.
+    mainstream_contrast: >
+      The two related English entries give 1,342 aboard and an estimated
+      1,021 dead, implying 321 survivors. Both leads cite Luc Sante,
+      Low Life (2003), p. 16. This study did not inspect the book or trace
+      the origin of 1,342. In a pair of 2022 revisions of
+      PS General Slocum, the survivor count changed from 321 to 431 while
+      both lead figures and the table stayed the same.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "Title page, pp. 6, 23–24 (PDF pages 1, 13, 30–31)"
+        note: >
+          The retypeset copy attributes the figures to the final revised list
+          submitted by the New York Police Department. The 1,358 passengers
+          (745 children and 613 adults) exclude officers and crew.
+          Passenger losses are 893 identified dead plus 62 missing including
+          unidentified dead. Survivors total 175 + 228 = 403 passengers and
+          5 + 23 = 28 crew. With 2 crew dead the crew total is 30.
+          Both 1,358 + 30 and 957 + 431 equal 1,388.
+      - source_id: "P02"
+        locator: "Secretary’s account, p. 33 (n39)"
+        note: "The Secretary gives 957 lives lost in the June 15, 1904 East River fire."
+      - source_id: "P05"
+        locator: "p. 883 (n12), right column"
+        note: "The 955 refers to passengers who died."
+    counter_or_nuance_sources:
+      - source_id: "M01"
+        locator: "oldid=1388374404, lines 1, 24, 32, 74–98"
+        note: >
+          A cleanup notice identifies PS General Slocum as the parent article.
+          The text includes nearly 1,400 passengers, 1,358 passengers plus 30
+          officers and crew, fewer than 150 passengers estimated to be men over
+          21, 957 deaths and 180 injuries. Its sinking narrative pairs an
+          estimated 1,021 deaths including two crew with 431 survivors.
+          The table for 1,388 gives 175 + 5 injured and 228 + 23 uninjured.
+      - source_id: "M02"
+        locator: "oldid=1387333642, lines 55, 96, 108, 116"
+        note: >
+          Same lead values, approximate boarding figure and adjacent death
+          and survivor statements. The later summary in prose gives 1,358
+          passengers, 30 officers and crew, the estimate of fewer than 150
+          men over 21 among the passengers, 957 deaths and 180 injuries.
+      - source_id: "M05"
+        locator: "oldid=1089597406, lines 51, 124, 126–148"
+        note: "321 survivors, 1,342 aboard, 1,021 estimated dead and a separate table for 1,388."
+      - source_id: "M06"
+        locator: "oldid=1089598166, lines 51, 124, 126–148"
+        note: "The next revision replaces 321 survivors with 431. The rest of the wikitext is identical."
+      - source_id: "S05"
+        locator: "p. 103 and p. 112, note 5 (PDF pages 9 and 18)"
+        note: >
+          O’Donnell describes over 1,300 participants and 1,021 deaths.
+          His note calls the toll unknowable and attributes 1,331 aboard and
+          1,021 dead to the Department of Public Charities report for 1904.
+          That pair implies 310 survivors. The municipal original was not inspected.
+      - source_id: "S01"
+        locator: "OpenAlex W4385174123, abstract"
+        note: "Daniel’s abstract on victim identification uses approximately 1,021 deaths."
+      - source_id: "S02"
+        locator: "Open Library OL3563862M"
+        note: "Catalogue evidence only for the 2003 book, distinct from the 2004 article."
+      - source_id: "M07"
+        locator: "Paragraph on the city and federal counts under the passenger-list heading"
+        note: >
+          Daly assigns 1,331 passengers, 863 identified dead and 61 confirmed
+          missing to a 1905 city report. Those two categories sum to 924.
+          He compares these with 1,358 passengers, 893 dead and 62 missing in
+          the federal account. The identity of the city records is unresolved.
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-27)."
+
+  - id: "C02"
+    core: true
+    statement: >
+      The Commission total of 1,388 equals the lower bound in the German
+      account of the accident and exceeds the German lead’s 1,342 by 46.
+    mainstream_contrast: >
+      M03 gives 1,021 deaths among 1,342 aboard in the lead and at least
+      1,388 aboard in the accident section. The gap is at least 46.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "p. 23 (PDF page 30), final row"
+        note: "The total for passengers and crew is 1,388 in the retypeset copy."
+    counter_or_nuance_sources:
+      - source_id: "M03"
+        locator: "oldid=268654341, lines 66, 78, 88, 102"
+        note: >
+          The accident section sets a minimum for all people aboard and
+          describes 1,021 as official. Adding roughly 400 survivors to 1,021
+          gives about 1,421, compatible with the minimum.
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-27)."
+
+  - id: "C03"
+    core: true
+    statement: >
+      If the four police status rows count each person once, they account
+      for 1,446 people, 58 above the Commission table and six below the
+      conditional English sum. Neither comparison establishes a change
+      in any individual case.
+    mainstream_contrast: >
+      The police report printed in Northrop yields 415 injured or uninjured
+      against 431 survivors in each English narrative.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P03"
+        locator: "Copyright page (n9), pp. 337–340 (n388–391), especially pp. 338–339"
+        note: >
+          The September 26, 1904 receipt stamp predates the Commission’s
+          October 8 report. Schmittberger qualifies his findings by what could be verified to
+          date and describes name consolidation and individual inquiries.
+          He lists 938 dead without an identification breakdown, 93 missing,
+          179 injured and 236 uninjured, giving 1,446 if disjoint. Counting the missing as dead
+          yields his probable toll of 1,031. The two survivor rows sum to 415.
+          Separate figures cover 15 children orphaned, 33 people
+          alive and absent from the vessel, and 80 unidentified city burials
+          (42 drowned and 38 burned). Page 340 reports seven photographic
+          identifications while efforts continued. These figures are non-additive.
+      - source_id: "P01"
+        locator: "p. 23 (PDF page 30), introductory sentence and both sections"
+        note: >
+          Both accounts involve police work. Against the 957 losses, 180
+          injured and 251 uninjured derived from the Commission table, P03
+          gives 74 more probable losses, one fewer injured and 15 fewer
+          uninjured. Their net difference is 58.
+    counter_or_nuance_sources:
+      - source_id: "M01"
+        locator: "oldid=1388374404, line 74"
+        note: "1,021 estimated dead and 431 survivors imply 1,452."
+      - source_id: "M02"
+        locator: "oldid=1387333642, line 108"
+        note: "The same pairing gives the same conditional total."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-27)."
+
+  - id: "C04"
+    core: false
+    statement: >
+      The contemporary publications give different counts for different
+      groups, including excursionists, adults, and women and children.
+      The Eagle cites 913 deaths in a footnote and 958 elsewhere.
+      Other estimates describe nearly 1,000, nearly 1,200 or over 1,000 lives lost.
+    mainstream_contrast: >
+      The English accounts describe nearly 1,400 passengers boarding.
+      Counts of parties or particular groups require their own labels.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P04"
+        locator: "pp. 3, 9–10, 30, 43 (n22, n28–29, n49, n62)"
+        note: >
+          The opening describes nearly 1,000 deaths, almost all from St.
+          Mark’s parish, and 2,500 women and children boarding. Page 43 gives
+          2,500 as licensed capacity. The memorial transmits survivor
+          testimony and attributes 988 adults and an unknown number of
+          children and infants to Schulz.
+      - source_id: "P01"
+        locator: "p. 23 (PDF page 30)"
+        note: "The Commission total of 1,388 is below the German memorial’s figure for women and children alone."
+      - source_id: "P06"
+        locator: "p. 465 (n470), left, pp. 477 (n482), 598 (n603) and 614 (n619), right"
+        note: >
+          The June Bronx footnote attributes 913 deaths. The fire list and
+          disaster account give 958 lost and 175 injured. The chronology
+          counts 2,000 excursionists and the disaster account a Sunday school
+          party of 1,358, mostly women and children.
+      - source_id: "P07"
+        locator: "Title (n6), preface (n8), p. 5 (n10), pp. 46–47 (n51–52), 59–61 (n64–66)"
+        note: >
+          The title and preface estimate nearly 1,200 lives lost. Page 5
+          puts the deaths of women and children near 1,200, departures
+          between 1,400 and 1,500 as far as could be learned, and survivors
+          located so far at no more than 300 or 400, with more expected.
+          Chapter III describes shared tickets, over 1,500 excursionists,
+          23 crew, about 12 waiters, musicians and a further stop. Chapter IV
+          gives almost 1,500 people in all, mentioning some 300 young children
+          needing no tickets, 23 regular crew, about 15 catering employees,
+          10 band members and two police. Both refer to 982 tickets. The numbers in the
+          two accounts cannot be combined into one count.
+      - source_id: "P08"
+        locator: "p. 131 (n198), right column, June 15"
+        note: "The chronology describes a Sunday school picnic and reports over 1,000 lost, mainly women and children."
+    counter_or_nuance_sources:
+      - source_id: "M01"
+        locator: "oldid=1388374404, line 32"
+        note: "Nearly 1,400 passengers, mostly women and children."
+      - source_id: "M02"
+        locator: "oldid=1387333642, line 96"
+        note: "The corresponding boarding estimate in the related article."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-27)."

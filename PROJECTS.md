@@ -29,6 +29,7 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 
 | Slug | Title | Region & Era | Papers (PDF) | Type | Verification Status | Confidence Tier | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [1904-general-slocum-casualty-mismatch](projects/1904-general-slocum-casualty-mismatch/) | Counting the dead and survivors of the 1904 *General Slocum* fire | New York, United States (1904) | [en](projects/1904-general-slocum-casualty-mismatch/manuscripts/1904-general-slocum-casualty-mismatch-en.pdf) · [de](projects/1904-general-slocum-casualty-mismatch/manuscripts/1904-general-slocum-casualty-mismatch-de.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1920-haiti-casualty-addition-error](projects/1920-haiti-casualty-addition-error/) | A Mistake in Addition: The Figure of 3,250 Haitian Dead (1920) | Haiti / United States (1915–1922) | [en](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-en.pdf) · [ht](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-ht.pdf) · [fr](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-fr.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
 | [1909-gotzen-maji-maji-cotton](projects/1909-gotzen-maji-maji-cotton/) | Cotton in Governor Götzen's 1909 Book on the Maji Maji War: What It Says and What His 1905 Memorandum Said | German East Africa / mainland Tanzania (1902–1909) | [en](projects/1909-gotzen-maji-maji-cotton/manuscripts/1909-gotzen-maji-maji-cotton-en.pdf) · [sw](projects/1909-gotzen-maji-maji-cotton/manuscripts/1909-gotzen-maji-maji-cotton-sw.pdf) · [de](projects/1909-gotzen-maji-maji-cotton/manuscripts/1909-gotzen-maji-maji-cotton-de.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-24 |
 | [1908-aves-de-rapina-judgments](projects/1908-aves-de-rapina-judgments/) | Reduced and Raised: What the Courts Decided in the 'Aves de rapiña' Cases (1909–1914) | Philippines under US rule (1908–1914) | [en](projects/1908-aves-de-rapina-judgments/manuscripts/1908-aves-de-rapina-judgments-en.pdf) · [tl](projects/1908-aves-de-rapina-judgments/manuscripts/1908-aves-de-rapina-judgments-tl.pdf) · [es](projects/1908-aves-de-rapina-judgments/manuscripts/1908-aves-de-rapina-judgments-es.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-24 |
@@ -44,6 +45,11 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 ---
 
 ## Project Summaries
+
+### [1904-general-slocum-casualty-mismatch](projects/1904-general-slocum-casualty-mismatch/) — Counting the dead and survivors of the 1904 *General Slocum* fire
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*
+
+Two related English Wikipedia entries pair 1,021 estimated deaths with 431 survivors. Their sum of 1,452 exceeds the lead figure of people aboard by 110, the federal Commission's table by 64 and the sum of four police categories by six. The German entry gives boarding figures that differ by at least 46. Both contemporary counts draw on police work, and the comparison leaves the final death toll open.
 
 ### [1920-haiti-casualty-addition-error](projects/1920-haiti-casualty-addition-error/) — A Mistake in Addition: The Figure of 3,250 Haitian Dead (1920)
 *`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-24)*

@@ -1,0 +1,35 @@
+slug: "1904-general-slocum-casualty-mismatch"
+title: "Counting the dead and survivors of the 1904 General Slocum fire"
+subtitle: "Three English and German Wikipedia entries compared with eight publications from 1904–1905"
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+regions: ["North America"]
+countries_modern: ["United States"]
+time_period:
+  start_year: 1904
+  end_year: 1905
+  label: "General Slocum fire and contemporary accounts"
+languages:
+  manuscripts: ["en", "de"]
+  primary_sources: ["en", "de"]
+  secondary_sources: ["en"]
+tags: ["maritime-disaster", "general-slocum", "new-york-city", "casualty-accounting"]
+version: "1.0.0"
+published_date: "2026-12-27"
+last_verified: "2026-12-27"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.2, 2026-12-27) after one FAIL / REWORK round and one bounded revision. The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "Gemini Helium (XHigh), Google"
+    - "GPT-6 (Codex), OpenAI"
+    - "OpenAI Codex based on GPT-6"
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+summary: >
+  Two related English Wikipedia entries pair 1,021 estimated deaths with 431
+  survivors. Their sum of 1,452 exceeds the lead figure by 110, the Commission
+  table by 64 and the sum of four police categories by six. The German entry
+  gives boarding figures that differ by at least 46. Both contemporary counts
+  draw on police work. The comparison leaves the final toll open.

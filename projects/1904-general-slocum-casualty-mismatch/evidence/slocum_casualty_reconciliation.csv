@@ -1,0 +1,136 @@
+source_id,locator,scope,quantity,qualifier,value,calculation
+M01,line 24,lead,aboard,stated,1342,
+M01,line 24,lead,deaths,estimated,1021,
+M01,line 24,lead,survivors,implied,321,1342-1021
+M01,line 32,boarding,passengers mostly women and children,nearly,1400,
+M01,line 74,sinking,deaths including two crew,estimated,1021,
+M01,line 74,sinking,survivors,stated,431,
+M01,line 74,sinking,people accounted for,implied,1452,1021+431
+M01,lines 24 and 74,sinking versus lead,excess,implied,110,1452-1342
+M01,line 32,day of disaster,passengers,stated,1358,
+M01,line 32,day of disaster,officers and crew,stated,30,
+M01,line 32,day of disaster,passengers who were men over 21,estimated fewer than,150,
+M01,line 32,day of disaster,deaths,stated,957,
+M01,line 32,day of disaster,injured,stated,180,
+M01,line 76,table introduction,persons involved,estimated,1388,
+M01,lines 76 and 95–97,casualty table,survivors from injured and uninjured,calculated from estimates,431,175+5+228+23
+M01,lines 74 and 76,sinking versus table,excess,implied,64,1452-1388
+M02,line 55,lead,aboard,stated,1342,
+M02,line 55,lead,deaths,estimated,1021,
+M02,line 55,lead,survivors,implied,321,1342-1021
+M02,line 96,boarding,passengers mostly women and children,nearly,1400,
+M02,line 108,sinking,deaths including two crew,estimated,1021,
+M02,line 108,sinking,survivors,stated,431,
+M02,line 108,sinking,people accounted for,implied,1452,1021+431
+M02,lines 55 and 108,sinking versus lead,excess,implied,110,1452-1342
+M02,line 116,disaster summary,passengers,stated,1358,
+M02,line 116,disaster summary,officers and crew,stated,30,
+M02,line 116,disaster summary,passengers who were men over 21,estimated fewer than,150,
+M02,line 116,disaster summary,deaths,stated,957,
+M02,line 116,disaster summary,injured,stated,180,
+M02,line 116,disaster summary,aboard,implied,1388,1358+30
+M02,lines 108 and 116,sinking versus summary,excess,implied,64,1452-1388
+M03,line 66,lead,aboard,stated,1342,
+M03,line 66,lead,deaths,stated,1021,
+M03,line 78,accident,aboard,at least,1388,
+M03,line 88,accident,deaths,described as official,1021,
+M03,lines 66 and 78,accident versus lead,excess,at least,46,1388-1342
+M03,line 102,last-survivor notice,survivors,approximately,400,
+M03,lines 66 and 102,lead and last-survivor notice,people accounted for,illustrative approximation,1421,1021+400
+P01,p. 23 (PDF 30),passengers,aboard,stated,1358,
+P01,p. 23 (PDF 30),passengers,children,stated,745,
+P01,p. 23 (PDF 30),passengers,adults,stated,613,
+P01,p. 23 (PDF 30),passengers,identified dead,stated,893,
+P01,p. 23 (PDF 30),passengers,missing including unidentified dead,stated,62,
+P01,p. 23 (PDF 30),passengers,loss of life including missing,stated,955,
+P01,p. 23 (PDF 30),passengers,injured,stated,175,
+P01,p. 23 (PDF 30),passengers,uninjured,stated,228,
+P01,p. 23 (PDF 30),passengers,survivors,calculated,403,175+228
+P01,p. 23 (PDF 30),crew,aboard,stated,30,
+P01,p. 23 (PDF 30),crew,identified dead,stated,2,
+P01,p. 23 (PDF 30),crew,injured,stated,5,
+P01,p. 23 (PDF 30),crew,uninjured,stated,23,
+P01,p. 23 (PDF 30),crew,survivors,calculated,28,5+23
+P01,p. 23 (PDF 30),passengers and crew,aboard,stated,1388,
+P01,p. 23 (PDF 30),passengers and crew,identified dead,calculated,895,893+2
+P01,p. 23 (PDF 30),passengers and crew,loss of life including missing,calculated,957,955+2
+P01,p. 23 (PDF 30),passengers and crew,injured,calculated,180,175+5
+P01,p. 23 (PDF 30),passengers and crew,uninjured,calculated,251,228+23
+P01,p. 23 (PDF 30),passengers and crew,survivors,calculated,431,403+28
+P02,p. 33 (n39),disaster,lives lost,stated,957,
+P03,p. 339 (n390),police summary,dead,stated,938,
+P03,p. 339 (n390),police summary,missing,stated,93,
+P03,p. 339 (n390),police summary,injured,stated,179,
+P03,p. 339 (n390),police summary,uninjured,stated,236,
+P03,p. 339 (n390),police summary,injured or uninjured,calculated,415,179+236
+P03,p. 339 (n390),police summary,people in four status rows,conditional sum,1446,938+93+179+236
+P03,p. 339 (n390),separate inquiries,children orphaned,non-additive,15,
+P03,p. 339 (n390),separate inquiries,reported involved but alive and not aboard,non-additive,33,
+P03,p. 339 (n390),unidentified bodies buried by city,drowned,non-additive,42,
+P03,p. 339 (n390),unidentified bodies buried by city,burned,non-additive,38,
+P03,p. 339 (n390),separate inquiries,unidentified bodies buried by the city,stated non-additive,80,
+P03,p. 339 (n390),separate inquiries,unidentified burial subtotal check,calculated non-additive,80,42+38
+P03,p. 340 (n391),identification efforts,photographic identifications,non-additive,7,
+P03,p. 338 (n389),police estimate,deaths including missing,probable,1031,
+P03,pp. 338–339 and P01 p. 23,P03 minus P01,losses including missing,conditional comparison,74,1031-957
+P03,pp. 338–339 and P01 p. 23,P03 minus P01,injured,conditional comparison,-1,179-180
+P03,pp. 338–339 and P01 p. 23,P03 minus P01,uninjured,conditional comparison,-15,236-251
+P03,pp. 338–339 and P01 p. 23,P03 minus P01,injured or uninjured,conditional comparison,-16,415-431
+P03,pp. 338–339 and P01 p. 23,P03 minus P01,four rows versus aboard,conditional comparison,58,1446-1388
+P03,p. 339 and M01 line 74 or M02 line 108,either English sum minus P03,excess,conditional comparison,6,1452-1446
+P04,p. 3 (n22),opening narrative,lives lost,nearly,1000,
+P04,p. 3 (n22),opening narrative,women and children aboard,stated,2500,
+P04,p. 30 (n49),Schulz as reported,adults aboard,children and infants unknown,988,
+P04,p. 43 (n62),ship description,persons allowed,licensed capacity,2500,
+P05,p. 883 (n12),passengers,deaths,stated,955,
+P06,p. 465 (n470),June Bronx footnote,deaths attributed to disaster,stated,913,
+P06,p. 477 (n482),fire list,lives lost,stated,958,
+P06,p. 477 (n482),fire list,injured,stated,175,
+P06,p. 598 (n603),June 15 chronology,excursionists,stated,2000,
+P06,p. 614 (n619),disaster account,Sunday school party aboard,stated,1358,
+P06,p. 614 (n619),disaster account,lives lost,stated,958,
+P06,p. 614 (n619),disaster account,injured,stated,175,
+P07,title page (n6) and preface (n8),compilation,lives lost,nearly,1200,
+P07,p. 5 (n10),chapter I,women and children lost,near,1200,
+P07,p. 5 (n10),chapter I,people who started out,qualified range lower endpoint,1400,
+P07,p. 5 (n10),chapter I,people who started out,qualified range upper endpoint,1500,
+P07,p. 5 (n10),chapter I,survivors located so far,no more than 300 or 400 alternative A,300,
+P07,p. 5 (n10),chapter I,survivors located so far,no more than 300 or 400 alternative B,400,
+P07,pp. 46–47 (n51–52),chapter III,tickets taken up,stated with sharing,982,
+P07,pp. 46–47 (n51–52),chapter III,excursionists,more than,1500,
+P07,pp. 46–47 (n51–52),chapter III,crew,additional,23,
+P07,pp. 46–47 (n51–52),chapter III,waiters,about,12,
+P07,p. 60 (n65),chapter IV,tickets collected,stated,982,
+P07,p. 60 (n65),chapter IV,babies and young children without ticket requirement,about,300,
+P07,p. 60 (n65),chapter IV,regular crew,stated,23,
+P07,p. 60 (n65),chapter IV,catering employees,about,15,
+P07,p. 60 (n65),chapter IV,band members,stated,10,
+P07,p. 60 (n65),chapter IV,people aboard,almost,1500,
+P07,p. 61 (n66),chapter IV,policemen aboard,overlap unknown,2,
+P08,p. 131 (n198),June 15 entry,lives lost,over,1000,
+M05,line 51,lead,aboard,stated,1342,
+M05,line 51,lead,deaths,estimated,1021,
+M05,line 124,sinking,deaths including two crew,estimated,1021,
+M05,line 124,sinking,survivors,stated,321,
+M05,line 126,casualty table,persons involved,estimated,1388,
+M05,lines 145 and 147,casualty table,injured and uninjured,calculated from estimates,431,175+5+228+23
+M06,line 51,lead,aboard,stated,1342,
+M06,line 51,lead,deaths,estimated,1021,
+M06,line 124,sinking,deaths including two crew,estimated,1021,
+M06,line 124,sinking,survivors,stated,431,
+M06,line 126,casualty table,persons involved,estimated,1388,
+M06,lines 145 and 147,casualty table,injured and uninjured,calculated from estimates,431,175+5+228+23
+M06,line 124 in both revisions,M06 minus M05,survivor increase,calculated,110,431-321
+S01,abstract,identification study,deaths,approximately,1021,
+S05,p. 103,outing,participants,over,1300,
+S05,p. 103,narrative,deaths,stated with note 5,1021,
+S05,p. 112 note 5,city attribution,aboard,preferred estimate,1331,
+S05,p. 112 note 5,city attribution,dead,preferred estimate,1021,
+S05,p. 112 note 5,city attribution,survivors,implied,310,1331-1021
+M07,passenger-list section,city attribution,passengers,as reported by Daly,1331,
+M07,passenger-list section,city attribution,identified dead,as reported by Daly,863,
+M07,passenger-list section,city attribution,confirmed missing,as reported by Daly,61,
+M07,passenger-list section,federal attribution,passengers,as reported by Daly,1358,
+M07,passenger-list section,federal attribution,dead,as reported by Daly,893,
+M07,passenger-list section,federal attribution,missing,as reported by Daly,62,
+M07,passenger-list section,city attribution,identified dead plus confirmed missing,calculated from Daly,924,863+61
