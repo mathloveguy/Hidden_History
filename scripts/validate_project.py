@@ -835,15 +835,35 @@ def validate_markdown_files(
     for tex_path in manuscript_tex_files:
         tex_text = tex_path.read_text(encoding="utf-8")
         check_local_leaks(tex_path, tex_text, result)
+        # Ignore commented-out destinations. Consume escape pairs first so
+        # that a literal \% in the generated prose preserves the rest of its line.
+        tex_text = re.sub(r"(\\.)|%[^\n]*", r"\1", tex_text)
         if mode == "published" and r"\hypertarget{src:" not in tex_text and r"\begin{thebibliography}" not in tex_text:
             result.error(
                 f"{tex_path.relative_to(project_dir)} must include a self-contained scholarly bibliography "
                 "(build via scripts/build_manuscripts.py)"
             )
+        # Generated papers use one destination per registry entry, even for
+        # context sources that have no hyperlink in the main text.
+        if mode == "published" and r"\hypertarget{src:" in tex_text:
+            rel = tex_path.relative_to(project_dir)
+            targets = re.findall(r"\\hypertarget\{src:([^{}]+)\}", tex_text)
+            present = set(targets)
+            if len(targets) != len(present):
+                result.error(f"{rel} has duplicate bibliography destinations")
+            if missing := source_ids - present:
+                result.error(f"{rel} is missing bibliography entries: {sorted(missing)}")
+            links = set(re.findall(r"\\hyperlink\{src:([^{}]+)\}", tex_text))
+            if unknown := (links | present) - source_ids:
+                result.error(f"{rel} refers to unknown sources: {sorted(unknown)}")
     for pdf_path in manuscript_pdf_files:
-        header = pdf_path.read_bytes()[:5]
-        if header != b"%PDF-":
-            result.error(f"{pdf_path.relative_to(project_dir)} is not a valid PDF file")
+        # A partial copy can have a valid header while missing its trailer.
+        with pdf_path.open("rb") as pdf:
+            header = pdf.read(5)
+            pdf.seek(max(0, pdf_path.stat().st_size - 1024))
+            trailer = pdf.read()
+        if header != b"%PDF-" or not trailer.rstrip().endswith(b"%%EOF"):
+            result.error(f"{pdf_path.relative_to(project_dir)} has a missing PDF header or end marker")
 
     md_cited_sources: set[str] = set()
 

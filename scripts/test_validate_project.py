@@ -157,10 +157,10 @@ Strongest mainstream argument and archival limits.
 
     if published:
         (pkg / "manuscripts" / f"{slug}-en.tex").write_text(
-            "\\documentclass{article}\n\\begin{document}\nSample\\hypertarget{src:P01}{[P01]}\n\\end{document}\n",
+            "\\documentclass{article}\n\\begin{document}\nSample\\hypertarget{src:P01}{[P01]}\n\\hypertarget{src:M01}{[M01]}\n\\end{document}\n",
             encoding="utf-8",
         )
-        (pkg / "manuscripts" / f"{slug}-en.pdf").write_bytes(b"%PDF-1.4\n% minimal test pdf\n")
+        (pkg / "manuscripts" / f"{slug}-en.pdf").write_bytes(b"%PDF-1.4\n% minimal test pdf\n%%EOF\n")
         (pkg / "VERIFICATION_REPORT.md").write_text(
             f"# Report — `{slug}`\n\n- **Verifier Model:** Anthropic Claude Sonnet 4\n- **Final Verdict:** `PASS`\n",
             encoding="utf-8",
@@ -839,6 +839,34 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
             self.assertIn("single project_dir", err.getvalue())
 
 
+    def test_published_paper_requires_complete_registry(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=True)
+        tex = pkg / "manuscripts" / "1800-sample-study-en.tex"
+        original = tex.read_text(encoding="utf-8")
+        entry = r"\hypertarget{src:M01}{[M01]}"
+        for replacement, message in [
+            ("", "missing bibliography entries"),
+            ("%" + entry, "missing bibliography entries"),
+            (entry + entry, "duplicate bibliography destinations"),
+            (entry + r"\hyperlink{src:P99}{unknown}", "unknown sources"),
+            (entry + r"\hypertarget{src:P99}{unknown}", "unknown sources"),
+        ]:
+            with self.subTest(message=message):
+                tex.write_text(original.replace(entry, replacement), encoding="utf-8")
+                result = validate_project(pkg, mode="published")
+                self.assertTrue(any(message in e for e in result.errors), result.errors)
+
+        tex.write_text(original.replace(entry, r"50\% " + entry + " %" + entry), encoding="utf-8")
+        result = validate_project(pkg, mode="published")
+        self.assertTrue(result.ok, result.errors)
+
+    def test_published_paper_rejects_unfinished_pdf(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=True)
+        pdf = pkg / "manuscripts" / "1800-sample-study-en.pdf"
+        pdf.write_bytes(b"%PDF-1.7\npartial")
+        result = validate_project(pkg, mode="published")
+        self.assertTrue(any("end marker" in e for e in result.errors), result.errors)
+
     def test_published_requires_tex_and_pdf_and_accepts_localized_pairs(self) -> None:
         # Missing <slug>-en.pdf fails
         pkg = make_valid_package(self.tmpdir / "no-pdf", published=True)
@@ -853,16 +881,16 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
         meta["languages"]["manuscripts"] = ["en", "fr"]
         (pkg2 / "meta.yaml").write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")
         (pkg2 / "manuscripts" / "1800-sample-study-fr.tex").write_text(
-            "\\documentclass{article}\n\\begin{document}\n\\hypertarget{src:P01}{[P01]}\n\\end{document}\n",
+            "\\documentclass{article}\n\\begin{document}\n\\hypertarget{src:P01}{[P01]}\n\\hypertarget{src:M01}{[M01]}\n\\end{document}\n",
             encoding="utf-8",
         )
-        (pkg2 / "manuscripts" / "1800-sample-study-fr.pdf").write_bytes(b"%PDF-1.4\n")
+        (pkg2 / "manuscripts" / "1800-sample-study-fr.pdf").write_bytes(b"%PDF-1.4\n%%EOF\n")
         res2 = validate_project(pkg2, mode="published")
         self.assertTrue(res2.ok, res2.errors)
 
         # Bare 'fr.tex' without slug prefix fails
         (pkg2 / "manuscripts" / "fr.tex").write_text(
-            "\\documentclass{article}\n\\begin{document}\n\\hypertarget{src:P01}{[P01]}\n\\end{document}\n",
+            "\\documentclass{article}\n\\begin{document}\n\\hypertarget{src:P01}{[P01]}\n\\hypertarget{src:M01}{[M01]}\n\\end{document}\n",
             encoding="utf-8",
         )
         res_bad_name = validate_project(pkg2, mode="published")

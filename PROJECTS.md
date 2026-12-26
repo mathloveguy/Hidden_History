@@ -25,7 +25,9 @@ This catalog summarizes every verified study published in `projects/`.
 
 ## Project Index
 
-| Slug | Title | Region & Era | Papers (PDF / TeX) | Type | Verification Status | Confidence Tier | Published |
+The language links open PDFs. Each study’s README also links to the LaTeX source. Independent verification covers the English Markdown manuscript. Localized papers are AI translations.
+
+| Slug | Title | Region & Era | Papers (PDF) | Type | Verification Status | Confidence Tier | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [1920-haiti-casualty-addition-error](projects/1920-haiti-casualty-addition-error/) | A Mistake in Addition: The Figure of 3,250 Haitian Dead (1920) | Haiti / United States (1915–1922) | [en](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-en.pdf) · [ht](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-ht.pdf) · [fr](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-fr.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
 | [1909-gotzen-maji-maji-cotton](projects/1909-gotzen-maji-maji-cotton/) | Cotton in Governor Götzen's 1909 Book on the Maji Maji War: What It Says and What His 1905 Memorandum Said | German East Africa / mainland Tanzania (1902–1909) | [en](projects/1909-gotzen-maji-maji-cotton/manuscripts/1909-gotzen-maji-maji-cotton-en.pdf) · [sw](projects/1909-gotzen-maji-maji-cotton/manuscripts/1909-gotzen-maji-maji-cotton-sw.pdf) · [de](projects/1909-gotzen-maji-maji-cotton/manuscripts/1909-gotzen-maji-maji-cotton-de.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-24 |
