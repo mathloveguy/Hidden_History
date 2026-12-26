@@ -29,6 +29,7 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 
 | Slug | Title | Region & Era | Papers (PDF) | Type | Verification Status | Confidence Tier | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [1871-chicago-relief-report-arithmetic](projects/1871-chicago-relief-report-arithmetic/) | What Chicago’s Fire Relief Tables Counted | Chicago, United States (1871–1874) | [en](projects/1871-chicago-relief-report-arithmetic/manuscripts/1871-chicago-relief-report-arithmetic-en.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-27 |
 | [1904-general-slocum-casualty-mismatch](projects/1904-general-slocum-casualty-mismatch/) | Counting the dead and survivors of the 1904 *General Slocum* fire | New York, United States (1904) | [en](projects/1904-general-slocum-casualty-mismatch/manuscripts/1904-general-slocum-casualty-mismatch-en.pdf) · [de](projects/1904-general-slocum-casualty-mismatch/manuscripts/1904-general-slocum-casualty-mismatch-de.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1920-haiti-casualty-addition-error](projects/1920-haiti-casualty-addition-error/) | A Mistake in Addition: The Figure of 3,250 Haitian Dead (1920) | Haiti / United States (1915–1922) | [en](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-en.pdf) · [ht](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-ht.pdf) · [fr](projects/1920-haiti-casualty-addition-error/manuscripts/1920-haiti-casualty-addition-error-fr.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
 | [1909-gotzen-maji-maji-cotton](projects/1909-gotzen-maji-maji-cotton/) | Cotton in Governor Götzen's 1909 Book on the Maji Maji War: What It Says and What His 1905 Memorandum Said | German East Africa / mainland Tanzania (1902–1909) | [en](projects/1909-gotzen-maji-maji-cotton/manuscripts/1909-gotzen-maji-maji-cotton-en.pdf) · [sw](projects/1909-gotzen-maji-maji-cotton/manuscripts/1909-gotzen-maji-maji-cotton-sw.pdf) · [de](projects/1909-gotzen-maji-maji-cotton/manuscripts/1909-gotzen-maji-maji-cotton-de.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-24 |
@@ -45,6 +46,11 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 ---
 
 ## Project Summaries
+
+### [1871-chicago-relief-report-arithmetic](projects/1871-chicago-relief-report-arithmetic/) — What Chicago’s Fire Relief Tables Counted
+*`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-27)*
+
+The 1874 report and a signed 1872 account by Elias Colbert share two differences between printed totals and their components. Seven selected additions in the report give a different result from the printed figure. The closing account balances. The report's separate tables give 6,017 people transported on the October dates shown and an estimated 156,968 people aided across the relief effort.
 
 ### [1904-general-slocum-casualty-mismatch](projects/1904-general-slocum-casualty-mismatch/) — Counting the dead and survivors of the 1904 *General Slocum* fire
 *`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*

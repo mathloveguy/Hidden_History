@@ -1,0 +1,45 @@
+slug: 1871-chicago-relief-report-arithmetic
+title: What Chicago’s Fire Relief Tables Counted
+subtitle: Loss estimates, family accounts and rail passes in the Chicago Relief and Aid Society’s 1874 report
+finding_type: Type C
+narrative_target: popular_reference
+verification_status: "ai-independently-verified"
+confidence_tier: CORROBORATED-SYNTHESIS
+regions:
+- North America
+- United States — Midwest (Illinois)
+countries_modern:
+- United States
+time_period:
+  start_year: 1869
+  end_year: 1878
+  label: 1869 comparison account, 1871 fire and reception through 1878, with modern commentary
+languages:
+  manuscripts:
+  - en
+  primary_sources:
+  - en
+  secondary_sources:
+  - en
+tags:
+- great-chicago-fire
+- chicago-relief-and-aid-society
+- disaster-history
+- historical-statistics
+- relief
+version: "1.0.0"
+published_date: "2026-12-27"
+last_verified: "2026-12-27"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.4, 2026-12-27) after one FAIL / REWORK round and bounded revisions. The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+  - Gemini Helium (XHigh), Google
+  - OpenAI Codex (GPT-6), revision
+  - OpenAI gpt-6.1-terra, research assistance
+  - OpenAI gpt-6.3-astra (Codex CLI), revision
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+summary: The 1874 report and a signed 1872 account by Elias Colbert share two differences between printed totals
+  and their components. Seven selected additions in the report give a different result from the printed
+  figure. The closing account balances. The report's separate tables give 6,017 people transported on the October dates
+  shown and an estimated 156,968 people aided across the relief effort.

@@ -1,0 +1,275 @@
+sources:
+- id: P01
+  tier: Tier 1
+  type: official_report
+  title: Report of the Chicago Relief and Aid Society of Disbursement of Contributions for the Sufferers by the
+    Chicago Fire
+  author_or_issuer: Chicago Relief and Aid Society, printed for the Society at the Riverside Press
+  date: '1874'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Title n7. Printed pp. 9–13 (n27–30, n33), 129 (n151), 133–134 (n155–156), 146–147 (n168–169),
+    149–150 (n171–172), 180–182 (n206–208), 199–202 (n225–228), 282–283 (n308–309), 292–293 (n318–319), 439–440
+    (n465–466).
+  canonical_url: https://archive.org/details/reportchicagore01socigoog
+  persistent_id: ark:/13960/t21c25192
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: Public Domain
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: The administering body reports its work to the public. Its tabulations document how it counted. The loss
+    estimates are a separate evidentiary problem. Leaf numbers count from zero in the scanned PDF. Intervening
+    plates change the offset. This public statement can identify the figures the Society chose to present to readers.
+    The underlying vouchers would be needed to test the actual payments.
+  verified_excerpt_original: The following statistics of the destruction of property, and the actual losses by
+    the fire, seem to be approximately reliable.
+- id: P02
+  tier: Tier 2
+  type: chronicle
+  title: Chicago and the Great Conflagration
+  author_or_issuer: Elias Colbert and Everett Chamberlin, C. F. Vent
+  date: '1872'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Title n8. Printed pp. 298–299 (n319–320), 301 (n322).
+  canonical_url: https://archive.org/details/chicagogreatconf00colb
+  persistent_id: ark:/13960/t1td9qz47
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: Public Domain
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Contemporary history. The unit estimate on p. 299 comes with a reservation about undervaluation. Two
+    terminal digits remain uncertain. Compare P06 for legibility and P09 for an explicit attribution. The authors
+    present fire losses to an apparent general readership. They can explain their assumptions but the table alone
+    cannot establish individual valuations.
+- id: P03
+  tier: Tier 2
+  type: chronicle
+  title: 'The Great Conflagration. Chicago: Its Past, Present and Future'
+  author_or_issuer: James W. Sheahan and George P. Upton, Union Publishing Co.
+  date: '1871'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Title n12. Printed pp. 50–51 (n63–64), 318–319 (n335–336), 440 (n455), 444–445 (n459–460).
+  canonical_url: https://archive.org/details/greatconflagrat00shea
+  persistent_id: ark:/13960/t3zs3xb7d
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: Public Domain
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: A journalistic history. The ward figures are in the narrative. The municipal figures occur in an appendix
+    presenting Joseph Medill’s inaugural message. The journalists offer a history to an apparent public readership.
+    They excerpt a letter by Sidney Howard Gay. Their appendix relays estimates through the mayor’s message. Individual
+    board records would be needed to arbitrate the bridge figure.
+- id: P05
+  tier: Tier 2
+  type: reference
+  title: The Encyclopædia Britannica, ninth edition, vol. V, Chicago
+  author_or_issuer: Samuel L. Hall, New York
+  date: '1878'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Title n6. Chicago entry, printed p. 612 (n621), left column.
+  canonical_url: https://archive.org/details/encyclopaediabri0005vari_d7l9
+  persistent_id: ark:/13960/s2mjrsjwkg9
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: Public Domain
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Later reference work. Agreement with a printed total gives evidence of circulation only. An encyclopedia
+    summarizes the fire for general readers. The entry documents a published selection of estimates. Its compiler’s
+    underlying records remain unclear.
+- id: P06
+  tier: Tier 2
+  type: chronicle
+  title: Chicago and the Great Conflagration (second digitized copy)
+  author_or_issuer: Elias Colbert and Everett Chamberlin, C. F. Vent
+  date: 1871 (copyright)
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Copyright n11. Printed pp. 298–299 (n323–324), 301 (n326).
+  canonical_url: https://archive.org/details/chicagogreatcon00colb
+  persistent_id: ark:/13960/t9378jc1p
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: Public Domain
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Parallel copy used to check the right margin of P02. Both copies have weak terminal digits on p. 299.
+    The issue year of this copy is left open. For the apparent readership, purpose and limits of this history,
+    see P02. The second digitized copy documents legibility only.
+- id: P07
+  tier: Tier 1
+  type: official_report
+  title: Chicago Relief. First Special Report of the Chicago Relief and Aid Society
+  author_or_issuer: Chicago Relief and Aid Society, Culver, Page, Hoyne & Co.
+  date: '1871'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Title PDF 5. Printed pp. 18–21 (PDF 22–25).
+  canonical_url: https://archive.org/download/chicagorelieffir00chic/chicagorelieffir00chic.pdf
+  persistent_id: ark:/13960/t2m61f08m
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: Public Domain
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Preliminary institutional account. Its transport terms and reporting period do not align neatly with
+    the later tables. The Society describes ongoing relief to an apparent public readership. It can report its
+    own arrangements but acknowledges the preliminary nature of its accounts on p. 21.
+- id: P08
+  tier: Tier 2
+  type: chronicle
+  title: Fighting Fire. The Great Fires of History
+  author_or_issuer: Dustin, Gilman & Co., Hartford, and co-publishers
+  date: '1873'
+  language: en
+  repository: Wikimedia Commons, Internet Archive scan
+  call_number_or_locator: Title and verso PDF 11–12. Preface p. iv (PDF 14), Chicago pp. 187–190 (PDF 197–200,
+    n196–199).
+  canonical_url: https://upload.wikimedia.org/wikipedia/commons/e/e1/Fighting_fire_%28IA_fightingfire00fowl%29.pdf
+  persistent_id: ark:/13960/t9g523p5q
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: Public Domain
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Reference is to the Wikimedia PDF of the Internet Archive item. The catalog credits William Worthington
+    Fowler. The name on the title page is handwritten. The preface acknowledges Chicago accounts in Lakeside Magazine.
+    The attribution to the writer on p. 187 also occurs in substance in P09. Attribution of this particular passage
+    remains open. The printed compilation surveys major fires for an apparent general readership. It records versions
+    of the estimates without documenting a fresh assessment.
+- id: P09
+  tier: Tier 2
+  type: chronicle
+  title: Real and Personal Property, in The Lakeside Memorial of the Burning of Chicago, A.D. 1871
+  author_or_issuer: Elias Colbert, The University Publishing Company, Chicago
+  date: '1872'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Title PDF 9. Printed pp. 60, 63–64 (PDF 72, 75–76, n71, n74–75).
+  canonical_url: https://archive.org/download/lakesidememorial00chic/lakesidememorial00chic.pdf
+  persistent_id: ark:/13960/t2988476m
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: Public Domain
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: The valuation is attributed to the writer on p. 63. The essay is signed on p. 64. A related account by
+    a coauthor of P02, useful for comparison but dependent for the loss figures. See both columns on p. 63. The
+    essay explains loss estimates to readers of a memorial volume. The signature links the explanation to Colbert,
+    but its arithmetic cannot establish the value of the property.
+- id: P10
+  tier: Tier 2
+  type: memoir
+  title: Mary Kehoe
+  author_or_issuer: Mary Kehoe
+  date: '1942'
+  language: en
+  repository: The Great Chicago Fire & The Web of Memory, Anthology of Fire Narratives
+  call_number_or_locator: Memoir addressed to Gladys, editorial introduction, opening and closing paragraphs including
+    signature.
+  canonical_url: https://greatchicagofire.org/anthology-of-fire-narratives/mary-kehoe/
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20261010114108/https://greatchicagofire.org/anthology-of-fire-narratives/mary-kehoe/
+  accessed_date: '2026-12-26'
+  license_status: Rights undetermined, paraphrase only
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  notes: An eyewitness writing to her granddaughter about seventy years later, explicitly cautious about her memory.
+    The date comes from the editorial introduction. Original English web transcription read in full. No autograph
+    examined. Evidence for a recollection, with no identification of the ticket issuer or link to an account entry.
+- id: S02
+  tier: Tier 3
+  type: reference
+  title: Chicago Relief and Aid Society (Encyclopedia of Chicago)
+  author_or_issuer: Karen Sawislak
+  date: 2005 (electronic edition copyright)
+  language: en
+  repository: Encyclopedia of Chicago (archived via Wayback Machine)
+  call_number_or_locator: Entry 1054, article text and copyright footer.
+  canonical_url: http://www.encyclopedia.chicagohistory.org/pages/1054.html
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20191221125026/http://www.encyclopedia.chicagohistory.org/pages/1054.html
+  accessed_date: '2026-12-26'
+  license_status: Copyrighted (citation/fair-use only)
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  notes: Modern account of the Society’s approach and the complaints it provoked. No exact closing date is attached
+    to the unspent amount. The original URL did not load. Access was via the Wayback snapshot.
+- id: S06
+  tier: Tier 3
+  type: journal_article
+  title: Tragedy in the Chicago Fire and Triumph in the Architectural Response
+  author_or_issuer: Jo Ann Rayfield
+  date: '1997'
+  language: en
+  repository: Northern Illinois University Libraries (archived via Wayback Machine)
+  call_number_or_locator: Illinois History Teacher, opening historical narrative, p. 34.
+  canonical_url: https://www.lib.niu.edu/1997/iht419734.html
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20180926013643/http://www.lib.niu.edu:80/1997/iht419734.html
+  accessed_date: '2026-12-26'
+  license_status: Copyrighted (citation/fair-use only)
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Educational account. The date follows the archive path and the citation in M01. The comparison concerns
+    the figures in the opening narrative only. The original URL did not load. Access was via the Wayback snapshot.
+- id: S07
+  tier: Tier 3
+  type: journal_article
+  title: 'The Chicago Fire of 1871: a bottom-up approach to disaster relief'
+  author_or_issuer: Emily C. Skarbek
+  date: '2014'
+  language: en
+  repository: Public Choice, copy hosted by Mutual Aid Disaster Relief
+  call_number_or_locator: Public Choice 160, pp. 155–180, especially pp. 168–169 and note 16 (PDF 14–15).
+  canonical_url: https://mutualaiddisasterrelief.org/wp-content/uploads/2024/05/The-Chicago-Fire-of-1871.pdf
+  persistent_id: doi:10.1007/s11127-014-0175-1
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: Copyrighted (citation only)
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Study of decentralized relief. Distinguish the explicit p. 182 citation for transport from the following
+    paragraph on families. The machine figure is qualified as an upper estimate.
+- id: M01
+  tier: Tier 4
+  type: reference
+  title: Great Chicago Fire (English Wikipedia)
+  author_or_issuer: Wikipedia contributors
+  date: '2026-12-14'
+  language: en
+  repository: English Wikipedia
+  call_number_or_locator: Revision 1391491060, infobox, lead, Aftermath and citation title in Surviving structures.
+  canonical_url: https://en.wikipedia.org/w/index.php?title=Great_Chicago_Fire&oldid=1391491060
+  persistent_id: enwiki:oldid/1391491060
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: CC BY-SA 4.0
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  notes: Popular reference baseline. The reference title is a separate editorial layer. Numerical paraphrases
+    are based on the saved revision text.
+- id: M02
+  tier: Tier 4
+  type: reference
+  title: Chicago Relief and Aid Society (English Wikipedia)
+  author_or_issuer: Wikipedia contributors
+  date: '2025-02-26'
+  language: en
+  repository: English Wikipedia
+  call_number_or_locator: Revision 1277696065, The Great Chicago Fire and Post Fire.
+  canonical_url: https://en.wikipedia.org/w/index.php?title=Chicago_Relief_and_Aid_Society&oldid=1277696065
+  persistent_id: enwiki:oldid/1277696065
+  snapshot_url: null
+  accessed_date: '2026-12-26'
+  license_status: CC BY-SA 4.0
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  notes: Popular reference baseline. The unspent amount cites Sawislak. No separate note immediately follows the
+    sentence on machines.

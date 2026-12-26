@@ -1,0 +1,206 @@
+claims:
+- id: C01
+  core: true
+  statement: The eleven building entries in the Society report and Colbert’s signed essay both give $53,080,000
+    against $53 million printed. Other witnesses vary.
+  mainstream_contrast: M01 gives a property loss estimate. These figures concern a component in a different valuation.
+  verification_status: "ai-independently-verified"
+  confidence_tier: CORROBORATED-SYNTHESIS
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 9–11
+    note: Other taxable buildings $28,880,000.
+  - source_id: P09
+    locator: pp. 63–64
+    note: Same amounts and total, explicit relation to Colbert and Chamberlin, signature.
+  counter_or_nuance_sources:
+  - source_id: P02
+    locator: pp. 298–299
+    note: 16,000 at $1,800 gives $28,800,000. With two inferred digits the rows total $53,000,000. The authors call their $1,800 estimate very low.
+  - source_id: P06
+    locator: pp. 298–299
+    note: Further scan. Terminal digits still uncertain.
+  - source_id: P08
+    locator: preface iv, p. 187
+    note: Similar introduction but $2,880,000, leaving $25,920,000 between total and sum.
+  - source_id: M01
+    locator: Aftermath
+    note: Property loss baseline.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
+- id: C02
+  core: true
+  statement: The report’s six summary rows exceed $196 million by $50,500, as in two earlier printings. The redistribution
+    gives $196 million exactly.
+  mainstream_contrast: A property estimate in M01 cannot be tested without specifying what is included.
+  verification_status: "ai-independently-verified"
+  confidence_tier: CORROBORATED-SYNTHESIS
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 10–12
+    note: Printed component totals, redistribution and salvage.
+  - source_id: P09
+    locator: pp. 63–64
+    note: Miscellaneous $378,000, then depreciation and interruption included in wider figure.
+  - source_id: P08
+    locator: pp. 187–190
+    note: Same summary and wider estimate. The $58,700,000 personal effects subtotal on p. 188 differs from the
+      $58,710,000 in the summary on p. 189.
+  counter_or_nuance_sources:
+  - source_id: P02
+    locator: p. 301
+    note: Miscellaneous $328,000 gives a $500 gap.
+  - source_id: P06
+    locator: p. 301
+    note: Second view of that amount.
+  - source_id: M01
+    locator: Aftermath
+    note: Different property figure.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
+- id: C03
+  core: true
+  statement: The public works rows fall $94,000 short of their printed subtotal. The six municipal subtotals give
+    $2,509,180 exactly.
+  mainstream_contrast: The municipal schedule is a narrower object than M01’s overall property damage.
+  verification_status: "ai-independently-verified"
+  confidence_tier: CORROBORATED-SYNTHESIS
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 12–13
+    note: Bridges $71,000. Public works lines sum to $991,000.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: pp. 440, 444–445
+    note: Medill text gives $171,000 for bridges, $1,091,000 on addition, same printed subtotal and total.
+  - source_id: P09
+    locator: p. 60
+    note: Colbert values eight bridges at $200,000.
+  - source_id: M01
+    locator: Aftermath
+    note: Overall property damage.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
+- id: C04
+  core: true
+  statement: Two ten-ward tables sum to 99,080 against 98,860 printed. The latter number also occurs in the 1878
+    reference work.
+  mainstream_contrast: The ward calculation does not resolve the different homelessness estimates in M01.
+  verification_status: "ai-independently-verified"
+  confidence_tier: CORROBORATED-SYNTHESIS
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 146–147
+    note: Census-based method and ward entries.
+  - source_id: P03
+    locator: pp. 50–51
+    note: Same entries and near-identical narrative. The accounts are dependent.
+  - source_id: P05
+    locator: p. 612
+    note: 98,860 in a later text.
+  counter_or_nuance_sources:
+  - source_id: P09
+    locator: p. 60
+    note: 98,500 people associated with the homes.
+  - source_id: M01
+    locator: lead and Aftermath
+    note: Over 100,000 and 90,000.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
+- id: C05
+  core: true
+  statement: Seven of 37 selected additions in P01 disagree with the printed figure, including 1869 cash spending
+    and the Stewart recipient line. Final receipts and expenditure reconcile to $581,328.66.
+  mainstream_contrast: M02 cites an unspent $600,000. Its timing and accounting basis remain open.
+  verification_status: "ai-independently-verified"
+  confidence_tier: CORROBORATED-SYNTHESIS
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 9–13, 129, 133–134, 147, 149, 181–182, 201–202, 282–283, 292–293, 439–440
+    note: The comparison ledger lists the selected additions. The May 1 statement discusses obligations.
+  - source_id: S02
+    locator: closing paragraph
+    note: Surplus after the Society concluded that all “honest need” born of the fire had been addressed, later used for operations and a new headquarters.
+  counter_or_nuance_sources:
+  - source_id: M02
+    locator: Post Fire
+    note: Unspent figure.
+  - source_id: P05
+    locator: p. 612
+    note: Money contributions described in whole dollars.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
+- id: C07
+  core: true
+  statement: P01’s divisional counts give 17,450 buildings alongside a qualified prose estimate of 18,000. Rayfield
+    gives 18,000.
+  mainstream_contrast: M01 gives 17,501, 17,000 and 17,500 in three layers. The 17,450 figure is in a reference
+    title.
+  verification_status: "ai-independently-verified"
+  confidence_tier: CORROBORATED-SYNTHESIS
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 9–10
+    note: Divisional estimates and approximate aggregate.
+  - source_id: S06
+    locator: p. 34
+    note: 18,000 buildings and 100,000 homeless.
+  - source_id: P09
+    locator: p. 60
+    note: 2,124 acres and 17,450 buildings.
+  - source_id: P05
+    locator: p. 612
+    note: Division acreages, 17,450 buildings.
+  counter_or_nuance_sources:
+  - source_id: M01
+    locator: infobox, lead, Aftermath, Surviving structures
+    note: Scope of baseline and named reference.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
+- id: C09
+  core: true
+  statement: Transport tables count 6,017 persons on the October dates and 7,289 over the longer period. General
+    Relief estimates 156,968 people aided from family accounts.
+  mainstream_contrast: The general overview in M02 and Skarbek’s specific evacuation claims address different
+    scales of aid.
+  verification_status: "ai-independently-verified"
+  confidence_tier: CORROBORATED-SYNTHESIS
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 146, 149–150, 180–182, 292
+    note: Family accounts and average household size versus daily and monthly transport. The later 1,081 passes lack a person count and a fire relief breakdown.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: pp. 318–319
+    note: Gay estimates 20,000 departures within days. His 7,000 pass recipients exceed even the December cumulative count of 6,445 for reasons unknown.
+  - source_id: P10
+    locator: Closing recollection of travel
+    note: Tickets for Iowa and a change of plan, with no attribution of the tickets.
+  - source_id: P07
+    locator: pp. 20–21
+    note: Preliminary counts of passes, recommendations and half fares.
+  - source_id: S07
+    locator: p. 168 and n. 16
+    note: More than 7,000 in October, broader evacuation claim and earlier movements.
+  - source_id: M02
+    locator: The Great Chicago Fire
+    note: Overview of assistance.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
+- id: C10
+  core: true
+  statement: Three machine lines sum to 5,209 against 5,299 printed orders. Whether payments overlap is unresolved.
+  mainstream_contrast: M02 reports 5,000 machines. Skarbek qualifies 5,299 as an upper estimate.
+  verification_status: "ai-independently-verified"
+  confidence_tier: CORROBORATED-SYNTHESIS
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 199–202, 282–283
+    note: Payment arrangements, cases and parallel Stewart count.
+  - source_id: P07
+    locator: pp. 18–19
+    note: Early installment arrangement.
+  counter_or_nuance_sources:
+  - source_id: M02
+    locator: The Great Chicago Fire
+    note: Machine count.
+  - source_id: S07
+    locator: p. 169
+    note: Machine and approval figures.
+  - source_id: P10
+    locator: Paragraph after the Iowa episode
+    note: Kehoe recalled that anyone could get a new Singer machine merely by asking. She gives no payment details.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.4 (2026-12-27)."
