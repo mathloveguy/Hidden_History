@@ -1,0 +1,5 @@
+# Evidence and reuse
+
+The [comparison table](nango_three_way_clause_matrix.csv) is an original English summary of the preamble and sixteen articles in [P01, pp. 406–414], France, Ministère de la Marine et des Colonies, *Sénégal et Niger* (Paris, 1884), annex 1. The [Internet Archive copy](https://archive.org/details/sngaletnigerlaf00cologoog) is identified by `ark:/13960/t6h13463c`. The [Basel copy](https://play.google.com/books/reader?id=-wtqX2cXjJYC&hl=en_US) supplies the headings and clause endings on pp. 409 and 412. It is a second scan of the same publication. The middle column summarizes the French translation made at Saint-Louis. The table records proposed obligations. It does not document performance.
+
+The project dedicates its original table and translations to the public domain under CC0 1.0. The historical printed editions used here are more than 95 years old and in the US public domain. This assessment covers the printed texts. No archive images or modern full texts are included. Third-party material retains its own terms, listed in the [source registry](../sources.yaml). Sources were consulted on 22 December 2026.

@@ -1,0 +1,264 @@
+claims:
+  - id: "C01"
+    core: true
+    statement: >
+      Gallieni’s Article VI in the 1884 edition claims an exclusive French protectorate on stretches of
+      the Niger along lands subject to Ahmadu. The Saint-Louis translation permits trade subject to
+      a power to order a halt. It retains preference for French merchants, excludes other European
+      merchants from river navigation and allows shops. Both Nango texts condition the resident on delivery.
+    mainstream_contrast: >
+      [M02] leaves the scope of protection unspecified. [M03] stresses navigation.
+      [M01] stresses concessions to Segu. [M05] credits Nango and especially Gouri (1887)
+      with imposing a protectorate on Ahmadu. None compares these articles.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. 405–410, 413, annex 1, preambles, III–VII and XIV"
+        note: >
+          Compare both Nango columns. Future river conquests extend the French protection claim or
+          the trading right. The translated resident is an intermediary. The French resident represents
+          the protectorate and handles matters of trade.
+      - source_id: "P09"
+        locator: "p. 653"
+        note: "Rambaud reports the missing protectorate and the power to halt merchants."
+      - source_id: "S01"
+        locator: "p. 833 n. 70 and p. 843 nn. 121–122"
+        note: >
+          Fofana records discrepancies and refusal of the Arabic version. He identifies the draft at
+          ANOM 40 COL 616, 5b as the 1880 peace treaty between Ahmadu and the French nations.
+          Its heading concerns peace, truce and commerce. Its relation to the signed copies is unverified.
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "ch. V §1 opening and p. 246, pp. 380–382, especially the parallel Article VI and letter excerpt"
+        note: >
+          The Ministry stresses enforcement, alleges substitution and predicts obstruction. Its own wording varies from the annex.
+          The letter attributed to Ahmadu insists on territorial limits and removal of existing works.
+      - source_id: "P02"
+        locator: "pp. 402–407, 460–462 n. 1 and 500–502"
+        note: >
+          Gallieni reports acceptance, asserts priority for French and translates a letter opening expressing broad consent.
+          His quotation of VI on p. 460 omits the adjective specifying exclusivity.
+      - source_id: "P09"
+        locator: "p. 653, French Article 6 and the paragraph on the plenipotentiaries"
+        note: >
+          Rambaud also quotes VI without the adjective. He attributes to Gallieni an agreement with the
+          Sultan’s plenipotentiaries to treat French as the true text. He argues that both signed and sealed texts bound Ahmadu equally.
+      - source_id: "S08"
+        locator: "n. 65, quoting Gallieni’s report of 12 October 1881"
+        note: >
+          Gallieni expected a short-lived arrangement that would forestall British moves and allay the Sultan’s
+          suspicions until France controlled the Niger. This bears on French aims. The original report was not inspected.
+      - source_id: "P06"
+        locator: "p. 237"
+        note: "Piétri foregrounds navigation, giving some support to the emphasis in [M03]."
+      - source_id: "S04"
+        locator: "pp. 122–123"
+        note: "Wondji distinguishes territorial integrity in 1880 from nominal protection of the empire in 1887."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-26)."
+
+  - id: "C02"
+    core: true
+    statement: >
+      Gallieni reports that Seïdou offered the Niger up to Timbuktu, accepted the protectorate
+      condition, then all four demands and finally the articles. The printed columns nevertheless differ on duration, safeguards, routes
+      and recurring supplies. The first-year powder and ball totals match. Both dating formulas
+      fit November 1880, ahead of the reported March 1881 transcription and return of signed copies.
+    mainstream_contrast: >
+      [M01] mentions guns and ammunition without comparing timing or quantities.
+      [M03] links departure and consent without separating the stages of agreement.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P02"
+        locator: "pp. 398–407, especially pp. 401–406, and pp. 459–460"
+        note: >
+          The extracts from meeting minutes cover fugitives, settlement, canoes and steamboats, roads,
+          the resident and payment. Gallieni offers 5,000 francs and 30,000 gunflints. Seïdou approves
+          despite the annuity reduction and specifies three bilingual copies. Mustapha’s Arabic writing
+          on 1 November precedes the transcription on 6 March.
+      - source_id: "P01"
+        locator: "pp. 406–414, especially I, III–V, VIII–XI and XVI"
+        note: >
+          The 20 years are retrospective in French and prospective in translation. Count VIII and X
+          together for 400 barrels and 4,000 balls initially in each. XI has separate artillery items.
+          The closing date formulas are 3 November 1880 and the end of Diguy Tabaski 1297.
+      - source_id: "S05"
+        locator: "English translation, p. 17 n. 37"
+        note: "Wolof Diggi Tabaski is month 11, Dhū al-Qaʿda. The spelling in the treaty is interpreted by analogy."
+      - source_id: "S06"
+        locator: "pp. 909–911"
+        note: "Tabular days 29 and 30 give 2 and 3 November 1880. Observation can differ."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "pp. 125, 381–382, 405"
+        note: "Conflicting dates in the narrative. The Ministry alleges substitution after acceptance."
+      - source_id: "P03"
+        locator: "pp. 49–50, 56"
+        note: "The report dates the end of talks to 4 November, distinguishes the king’s signature and reports a promise of no change."
+      - source_id: "P02"
+        locator: "pp. 356, 398, 461–462 n. 1, 620–621"
+        note: "Gallieni commissioned an earlier Arabic letter but leaves the writer unnamed. He singles out the arms gift and later attributes signature to November."
+      - source_id: "S02"
+        locator: "PDF pp. 2–3, 13–16"
+        note: "Context for interpretation and training during the earlier Mage period only."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-26)."
+
+  - id: "C03"
+    core: false
+    statement: >
+      The Arabic line above the seal in Gallieni’s engraving appears to style Aḥmad al-Kabīr
+      Commander of the Faithful. The French protectorate texts also use this title.
+      The title cannot settle which river provisions Ahmadu accepted.
+    mainstream_contrast: "The reference summaries [M01] and [M02] do not address the wording of the engraving."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P02"
+        locator: "p. 460, 10 March entry, and p. 461, middle of the line above the impression in both copies"
+        note: >
+          Gallieni places the seal below Ahmadu’s signature. This limited reading of printed script
+          does not authenticate it. The circular impression and lower lines are excluded.
+      - source_id: "P01"
+        locator: "p. 406, columns 1 and 3, and pp. 409–410"
+        note: "Both French preambles recognize the title alongside a claim to a protectorate over the river."
+      - source_id: "S01"
+        locator: "p. 833 n. 70 and p. 843 nn. 121–122"
+        note: >
+          Fofana identifies the heading at ANOM 40 COL 616, 5b as that of the 1880 Franco-Umarian
+          peace treaty. Its relationship to the signed copies remains unverified.
+    counter_or_nuance_sources:
+      - source_id: "P08"
+        locator: "no. 189, p. 640, entry 287"
+        note: "An analogous title for Samory is classified under a French protectorate. This concerns another ruler."
+      - source_id: "P01"
+        locator: "p. 414, middle column"
+        note: "The patronymic may attach to Boubakar alone. A comparison with the uncertain witness lines proves no error."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-26)."
+
+  - id: "C04"
+    core: true
+    statement: >
+      Neither printed Nango text expressly authorizes the retention of Bafoulabé. Both apply the
+      construction restriction to Toucouleur territory without defining the boundary.
+      Gallieni reports that the negotiators set the matter aside. The letter attributed to
+      Ahmadu calls for demolition there and at Kita. Authority over the sites was contested.
+    mainstream_contrast: "[M01] includes permission to keep the post among the French gains."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. 381–382, 406–414, especially XII on p. 412, Basel copy PA412"
+        note: "The full clause has a plural in the French text and a singular in the translation. The place names occur in the letter and rebuttal, outside the articles."
+      - source_id: "P02"
+        locator: "pp. 399–400, 402–403"
+        note: "Conflicting claims about notice, an objection to the existing post and referral to the governor."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "pp. 382, 387, 408–410, 412"
+        note: "French editors dispute control and say Ahmadu did no more than protest. Shops and military posts raise different questions."
+      - source_id: "P02"
+        locator: "pp. 500–502"
+        note: "The translated letter opening asserts general consent. It names no clause. Its relationship to the Ministry’s excerpt is uncertain."
+      - source_id: "P05"
+        locator: "Guillot’s preface, p. 13, final paragraph, continued on p. 14, and signature on p. 18"
+        note: >
+          Guillot says Ahmadu agreed to sign a treaty approving French actions and granting exclusive
+          Upper Niger trade. He calls it a dead letter. The approval specifies no right to retain the post.
+          Guillot advocates expansion, shows no independent eyewitness access and places Bayol’s departure before the talks.
+      - source_id: "P04"
+        locator: "pp. 444–445, Bafing agreement of 14 December 1882, VI"
+        note: "A separate later instrument mentions French posts at Kita and Bafoulabé. It cannot establish permission at Nango."
+      - source_id: "P02"
+        locator: "pp. 403, 620"
+        note: "Gallieni calls Bafoulabé a trading establishment and later describes occupied sites and a policy of fortified posts."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-26)."
+
+  - id: "C05"
+    core: true
+    statement: >
+      French authorities declined to ratify the Nango agreement. Gallieni reports objections to the
+      promised arms and to discrepancies between the texts. Canard’s 30 October 1881
+      counterproposal retained the river protectorate, changed the payments, omitted arms and the
+      construction prohibition, and dropped the delivery condition for a resident.
+      Umarian authorities did not accept this proposal.
+    mainstream_contrast: "[M01] notes non-ratification. [M06] attributes refusal to Ahmadu. [M02] and [M03] leave the counterproposal unexamined."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. 151, 380, 405–414, third column especially VIII–XII, XIV and XVI"
+        note: "The refusal, dismissal of the earlier Mage instrument, Boubakar Saada’s mission and revised terms."
+      - source_id: "P04"
+        locator: "p. 363"
+        note: "The compilers report Canard’s rejection and no reply from Ahmadu."
+      - source_id: "P07"
+        locator: "p. 405"
+        note: "Ancelle attributes non-ratification to Ahmadu’s apparently excessive demands relative to the gains for France."
+      - source_id: "P02"
+        locator: "pp. 461–462 n. 1, opening list on p. 461"
+        note: >
+          Gallieni disputes two objections. Critics deemed terms such as delivery of cannon and guns unacceptable
+          and said the Arabic text partly reversed political and commercial concessions.
+      - source_id: "S01"
+        locator: "p. 833 n. 70 and p. 840"
+        note: "Fofana distinguishes French rejection of Nango and Umarian non-acceptance of the Saint-Louis proposal."
+    counter_or_nuance_sources:
+      - source_id: "P09"
+        locator: "p. 653"
+        note: "Rambaud reports seals on both texts, a request for conformity and a preference for acceptance with reservations."
+      - source_id: "S07"
+        locator: "Nango paragraph ending at n. 9"
+        note: "Matthew sees arms as decisive and divergence as the stated reason. Gallieni’s list does not establish that ranking."
+      - source_id: "P05"
+        locator: "pp. 13–14, 18 and table of contents"
+        note: "Guillot’s preface judges the agreement ineffective. Its source independence is unknown."
+      - source_id: "S01"
+        locator: "pp. 827–828, 833 n. 69, 839–840"
+        note: "Disputed 1860 instrument, contested meaning of non-ratification and the contrasting 1866 practice."
+      - source_id: "P04"
+        locator: "preface pp. V and IX and appendix pp. 395–479, especially pp. 443–445"
+        note: "Nango not located in the appendix. Inclusion of the 1860 instrument cautions against inferring bilateral acceptance."
+      - source_id: "P08"
+        locator: "title verso and no. 189, pp. 634–641, entries 68, 122–123, 127 and 294"
+        note: "No Nango entry located. An unofficial compilation with an 1887 Segu entry. De Clercq was not inspected."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-26)."
+
+  - id: "C06"
+    core: false
+    statement: >
+      The 1881 report defends a November commitment and describes a subsequent crisis over
+      Kita and Goubanko. It presents the returned text as unchanged. Gallieni’s 1885 memoir
+      discusses objections about divergent versions. Accounts disagree on the timing and effects of the news.
+    mainstream_contrast: "[M03] links departure to consent. [M04] has no named Nango episode."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P03"
+        locator: "title, pp. 49–50, 52–56 and p. 58 n. 1"
+        note: >
+          Third-person report using Gallieni’s notes. It distinguishes a November commitment from a
+          February crisis, gives 10 March for return and 21 March for departure, and predates Canard’s draft.
+      - source_id: "P02"
+        locator: "pp. 449–450, 455–463, 620–621"
+        note: >
+          The memoir distinguishes a warning on 12 February and news of military action in the entry for 28 February.
+          Reported willingness to sign on 5 March, transcription on 6 March, governor’s letter on 7 March,
+          copies received on 10 March and retrospective defense. The Kaarta plan on 17 March mentions secrecy.
+      - source_id: "P07"
+        locator: "pp. 405–407"
+        note: "News at Segu on 28 February, threats, pressure, consent on 5 March and departure on 21 March."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "pp. 125 and 151"
+        note: "Initial alarm and faster departure in one passage. The other links release to the governor’s letter and signature."
+      - source_id: "P04"
+        locator: "p. 363"
+        note: "Fear reportedly accelerated departure preparations."
+      - source_id: "P06"
+        locator: "pp. 235–238"
+        note: "Preparations were underway before the news. Piétri puts signing on 10 March."
+      - source_id: "S03"
+        locator: "pp. 32–33"
+        note: "Kane’s critique of military writers cautions against treating their judgments of opponents as direct evidence of motives."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.2 (2026-12-26)."

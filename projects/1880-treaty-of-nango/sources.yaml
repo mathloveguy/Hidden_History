@@ -1,0 +1,535 @@
+sources:
+
+  - id: P01
+    tier: Tier 1
+    type: treaty
+    title: Sénégal et Niger. La France dans l’Afrique occidentale, 1879–1883, Texte
+    author_or_issuer: France, Ministère de la Marine et des Colonies
+    date: '1884'
+    language: fr
+    repository: Paris, Challamel aîné · Internet Archive / Google Books
+    call_number_or_locator: Title and preface, pp. 125, 151, ch. V §1 opening and p. 246, pp. 380–382, 387,
+      405 and Annexe no. 1, pp. 406–414
+    canonical_url: https://archive.org/details/sngaletnigerlaf00cologoog
+    persistent_id: ark:/13960/t6h13463c
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: US public domain, printed more than 95 years ago. No scan reproduced.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: The Ministry compiled reports and letters for readers assessing French expansion. The chapter on
+      forts evaluates treaties in terms of the power to enforce them. It prints a passage attributed to Ahmadu
+      on pp. 381–382, disputes his territorial claims and discounts his protests on p. 387. It sets out to
+      show bad faith. Its second column is the Saint-Louis office’s French rendering of an Arabic text. The
+      letter’s original and the Arabic treaty body remain unchecked. The November 1881 dates on p. 125 conflict
+      with the dated endings on p. 414 and the sequence on p. 405. The Michigan scan cuts the headings of
+      IV and the end of XII. The Basel scan supplies both. The last signature block has disordered type.
+    additional_copy:
+      repository: Universitätsbibliothek Basel copy · Google Play Books
+      canonical_url: https://play.google.com/books/reader?id=-wtqX2cXjJYC&hl=en_US
+      persistent_id: Google Books volume -wtqX2cXjJYC
+      accessed_date: '2026-12-22'
+      locator: Title leaf PP11, printed pp. 405–414, image identifiers PA405–PA414. For printed pp. 409 and
+        412 use reader labels 411 and 414 respectively
+      notes: Same edition. The title leaf bears the Basel library stamp. The three headings of IV and both
+        endings of XII are complete. The printed pagination and the reader labels diverge. No image reproduced.
+
+  - id: P02
+    tier: Tier 2
+    type: memoir
+    title: Voyage au Soudan français (Haut-Niger et pays de Ségou), 1879-1881
+    author_or_issuer: Joseph-Simon Gallieni
+    date: '1885'
+    language: fr, ar
+    repository: Paris, Hachette · Internet Archive
+    call_number_or_locator: Title, pp. 356, 398–407, 449–450, 455–463 (woodcut on p. 461, n. 1 on pp. 461–462),
+      500–502 and 620–622
+    canonical_url: https://archive.org/details/voyageausoudanfr00gall
+    persistent_id: ark:/13960/t7kp9jb9r
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: US public domain, printed more than 95 years ago. No scan reproduced.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: The mission commander’s illustrated account for French readers combines reported dialogue, dated
+      entries and policy recommendations. He witnessed the talks but defended his conduct and preferred the
+      French text. He presents extracts of meeting minutes and names Vallière as secretary. The 28 February
+      entry relays a report through Alpha Séga. Page 502 gives only the translated opening of a letter attributed
+      to Ahmadu. No separate minutes or letter original were available for comparison. The engraving cannot
+      be linked securely to a particular manuscript. The BnF copy permits a second check of the same print.
+    additional_copy:
+      repository: Bibliothèque nationale de France, 4-Lk11-308
+      canonical_url: https://openapi.bnf.fr/presentation/iiif/gallica/1.0.0/presentation/v3/ark:/12148/bpt6k104085x/manifest.json
+      persistent_id: ark:/12148/bpt6k104085x
+      accessed_date: '2026-12-22'
+      locator: pp. 398, 402–403, 405–406, 455, 457, 461 and 502, IIIF views 401, 405–406, 408–409, 458, 460,
+        464 and 505
+      notes: Same edition. Scan marked NoC-NC. No image reproduced.
+
+  - id: P03
+    tier: Tier 1
+    type: journal_article
+    title: Mission dans le Haut-Niger et à Ségou, 1880-1881
+    author_or_issuer: Unsigned report. Title leaf lists Gallieni, Bayol, Piétri, Vallière and Tautain
+    date: '1881'
+    language: fr
+    repository: Bulletin de la Société de Géographie de Rochefort, III, no. 1, July–September 1881, offprint,
+      Imprimerie Ch. Thèze · Internet Archive
+    call_number_or_locator: Title leaf, pp. 38, 45 and 49–58, especially pp. 50, 54–56 and p. 58 n. 1
+    canonical_url: https://archive.org/details/missiondanslehau00gall
+    persistent_id: ark:/13960/t0ft9kb3g
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: US public domain, printed more than 95 years ago. No scan reproduced.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: A geographical society’s report on the mission, with extracts from Gallieni. Five participants
+      follow PAR on the title leaf. No separate signature identifies the third-person narrator. Internet Archive
+      catalogues the work under Gallieni, whose own fuller account is announced on p. 58. The issue date precedes
+      Canard’s draft. The report defends the timing of the initial agreement and describes later alarm.
+
+  - id: P04
+    tier: Tier 2
+    type: chronicle
+    title: 'Annales sénégalaises de 1854 à 1885 : suivies des traités passés avec les indigènes'
+    author_or_issuer: Unnamed compilers, published with the authorization of the French Minister of Marine
+    date: '1885'
+    language: fr
+    repository: Paris, Maisonneuve frères et Ch. Leclerc · Internet Archive / Google Books
+    call_number_or_locator: Title, preface pp. V and IX, p. 363, treaty appendix pp. 395–479 (especially §4,
+      pp. 437–450, and pp. 443–445)
+    canonical_url: https://archive.org/details/annalessngalais00treagoog
+    persistent_id: ark:/13960/t5cc12b5g
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: US public domain, printed more than 95 years ago. No scan reproduced.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: The compilers address colonial officials, soldiers and traders. For 1866–1885 they summarize official
+      reports. Their account of the refusal may depend on the same files as [P01]. Appendix checked by OCR
+      and headings, with selected pages read in scan. It includes an 1860 agreement disputed by the Umarian
+      side and a separate 1882 Bafing text naming two French posts.
+
+  - id: P05
+    tier: Tier 2
+    type: book_preface
+    title: Préface, in Jean Bayol, Voyage en Sénégambie. Haut-Niger, Bambouck, Fouta-Djallon et Grand-Bélédougou,
+      1880–1885
+    author_or_issuer: E. Guillot
+    date: '1888'
+    language: fr
+    repository: Paris, L. Baudoin et Cie · Internet Archive
+    call_number_or_locator: Title, preface pp. 13–14, signature p. 18 and first page of contents
+    canonical_url: https://archive.org/details/voyageensngambie00bayo
+    persistent_id: ark:/13960/t43r2jb84
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: US public domain, printed more than 95 years ago. No scan reproduced.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: Guillot, a history teacher, signed the preface in Paris in 1885. It argues the value of French
+      expansion for readers of Bayol’s travel account. The dismissive judgment of Nango is evidence of reception.
+      No separate eyewitness access to the negotiations is shown.
+
+  - id: P06
+    tier: Tier 2
+    type: memoir
+    title: 'Les Français au Niger : voyages et combats'
+    author_or_issuer: Camille Piétri
+    date: '1885'
+    language: fr
+    repository: Paris, Hachette · Internet Archive
+    call_number_or_locator: Title, opening of introduction, pp. 235–238
+    canonical_url: https://archive.org/details/lesfranaisaunige00piet
+    persistent_id: ark:/13960/t13n3gs2r
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: US public domain, printed more than 95 years ago. No scan reproduced.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: Piétri, listed as a witness in [P01] p. 414, describes French expansion for a French readership.
+      He quotes Gallieni and highlights navigation. His account qualifies the effect of the news from Kita
+      on preparations for departure. Sharing a mission and sources limits independence.
+
+  - id: P07
+    tier: Tier 2
+    type: monograph
+    title: Les explorations au Sénégal et dans les contrées voisines, depuis l'antiquité jusqu'à nos jours
+    author_or_issuer: J. Ancelle
+    date: '1886'
+    language: fr
+    repository: Paris, Maisonneuve frères et Ch. Leclerc · Internet Archive / Google Books
+    call_number_or_locator: Title and pp. 405–407
+    canonical_url: https://archive.org/details/lesexplorations00faidgoog
+    persistent_id: ark:/13960/t73t9p63r
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: US public domain, printed more than 95 years ago. No scan reproduced.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: Ancelle summarizes expeditions for readers of a regional survey. General Faidherbe contributed
+      an introductory ethnographic account. Ancelle describes agitation at Segu, an earlier date for consent
+      and a refusal of ratification. He directs readers to Gallieni, so agreement need not be independent.
+
+  - id: P08
+    tier: Tier 2
+    type: reference
+    title: The Map of Africa by Treaty, 3rd ed., Vol. II (Nos. 95 to 259)
+    author_or_issuer: Sir Edward Hertslet (revised by R. W. Brant and H. L. Sherwood)
+    date: '1909'
+    language: en
+    repository: London, HMSO · Internet Archive / Smithsonian Libraries
+    call_number_or_locator: Title and notice on verso, no. 189, pp. 634–641 (entries 68, 122–123, 127, 287,
+      294)
+    canonical_url: https://archive.org/details/mapofafricabytre02hert
+    persistent_id: ark:/13960/t0ps3qw2c
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: US public domain, printed more than 95 years ago. No scan reproduced.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: A reference for readers tracing treaties. Its editors explicitly disclaim official status despite
+      public funding. The table lists selected evidence on sovereignty and protection and gives references
+      to other collections. The 1887 Segu entry is distinct from Nango. The De Clercq volumes cited in the
+      table were not consulted.
+
+  - id: P09
+    tier: Tier 2
+    type: journal_article
+    title: Sénégal et Soudan français
+    author_or_issuer: Alfred Rambaud
+    date: '1885'
+    language: fr
+    repository: Revue des Deux Mondes, 3rd series, vol. 71, pp. 633–674 · French Wikisource and Wikimedia
+      Commons
+    call_number_or_locator: pp. 633 and 653 (p. 653 is DjVu image 659)
+    canonical_url: https://fr.wikisource.org/w/index.php?title=S%C3%A9n%C3%A9gal_et_Soudan_fran%C3%A7ais&oldid=14462881
+    persistent_id: frwikisource:oldid=14462881
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: US public domain, printed more than 95 years ago. No scan reproduced.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: Rambaud reviewed published colonial and expedition accounts for French readers. He attributes
+      to Gallieni an agreement with the Sultan’s plenipotentiaries on French priority. His quotation of
+      Article VI omits the adjective specifying exclusivity. He reports Ahmadu’s signature and seal on
+      both versions, advocates acceptance with reservations and describes a demand to align the Arabic
+      with the French. The location in his account of the envoy differs from [P01]. No direct inspection
+      of the copies by Rambaud is assumed.
+
+  - id: S01
+    tier: Tier 3
+    type: journal_article
+    title: 'The two faces of Franco-Sudanian Treaties: The peripheral practice of ratification as evidence
+      of transregional international law in the nineteenth century'
+    author_or_issuer: Idriss Paul-Armand Fofana
+    date: '2024'
+    language: en
+    repository: Cambridge University Press / Leiden Journal of International Law (Vol. 37, No. 4, pp. 819-846)
+    call_number_or_locator: p. 826 n. 30, pp. 827–828, 833 nn. 69–70, 839–840, 843 nn. 121–122
+    canonical_url: https://doi.org/10.1017/S092215652300033X
+    persistent_id: doi:10.1017/S092215652300033X
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: CC BY-NC 4.0
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: Fofana distinguishes approval by the governor from presidential ratification, describes the
+      French and Umarian responses to successive proposals and identifies the Umarian draft as the 1880
+      peace treaty between Ahmadu and the French nations. He transcribes its heading in Latin script from
+      ANOM 40 COL 616, 5b. He cites both 40 COL 344 and 616 for Nango. The draft’s relation to the signed
+      copies remains unverified. His discussion of Saint-Martin is used at second hand. The archive
+      originals were unavailable here.
+
+  - id: S02
+    tier: Tier 3
+    type: journal_article
+    title: Intérpretes africanos e domínio colonial francês no Sudão Ocidental (1863-1898)
+    author_or_issuer: Rafaél Antônio Nascimento Cruz
+    date: '2022'
+    language: pt
+    repository: Revista de História da UFBA, 10(2), proceedings issue, pp. 1–18
+    call_number_or_locator: PDF pp. 2–3, 13–16
+    canonical_url: https://periodicos.ufba.br/index.php/rhufba/article/view/52421
+    persistent_id: doi:10.9771/rhufba.v10i2.52421
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: Reproduction licence unconfirmed. Citation only.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: Cruz discusses interpreters as mediators. The later pages cited concern Mage’s 1863–1866 expedition
+      and the colonial school for intermediaries. They supply earlier context only.
+
+  - id: S03
+    tier: Tier 3
+    type: journal_article
+    title: 'Le discours des officiers soudanais sur les peuples du Soudan occidental de 1850 aux années 1900
+      : l''africanisme français à l''époque de l''expansion militaire'
+    author_or_issuer: Mamadou Moustapha Kane
+    date: '1993'
+    language: fr
+    repository: CODESRIA / Africa Development (Vol. 18, No. 1, pp. 27-52)
+    call_number_or_locator: pp. 32–33
+    canonical_url: https://journals.codesria.org/index.php/ad/article/view/2648
+    persistent_id: doi:10.57054/ad.v18i1.2648
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: Reproduction licence unconfirmed. Citation only.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: Kane compares portrayals of Ahmadu and other rulers by French military writers and considers their
+      roles as opponents. A guide to evaluating motives attributed in colonial reports.
+
+  - id: S04
+    tier: Tier 3
+    type: journal_article
+    title: Les résistances à la colonisation française en Afrique noire (1871-1914)
+    author_or_issuer: Christophe Wondji
+    date: '1993'
+    language: fr
+    repository: CODESRIA / Africa Development (Vol. 18, No. 4, pp. 119-132)
+    call_number_or_locator: pp. 122–123
+    canonical_url: https://journals.codesria.org/index.php/ad/article/view/2622
+    persistent_id: doi:10.57054/ad.v18i4.2622
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: Reproduction licence unconfirmed. Citation only.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: Wondji stresses Ahmadu’s pursuit of alliances, access to supplies and territorial integrity. He
+      distinguishes the 1880 agreement from an 1887 nominal protectorate. His synthesis supplies a broader
+      interpretation without comparing the clauses.
+
+  - id: S05
+    tier: Tier 3
+    type: annotated_translation
+    title: Poem of the Mosque of Touba
+    author_or_issuer: Fallou Ngom (PI), Elhadji Djibril Diagne, Cheikh Mouhamadou S. Diop, Daivi Rodima-Taylor,
+      Martin Aucoin and other contributors
+    date: '2022'
+    language: en
+    repository: Boston University, NEH Ajami project
+    call_number_or_locator: Citation on p. 1, English translation notes, p. 13 n. 31 and p. 17 n. 37
+    canonical_url: https://sites.bu.edu/nehajami/files/2021/08/Wolofalu-Jumaa-ji_English-translation.pdf
+    persistent_id: null
+    snapshot_url: https://web.archive.org/web/20240411172646/https://sites.bu.edu/nehajami/files/2021/08/Wolofalu-Jumaa-ji_English-translation.pdf
+    accessed_date: '2026-12-22'
+    license_status: CC BY-NC 4.0. Cited for terminology.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: The editors identify the Wolof month Diggi Tabaski with the eleventh Islamic month. A modern lexical
+      parallel for the spelling in [P01], independent of the diplomatic episode. The preserved PDF matches
+      the accessible copy.
+
+  - id: S06
+    tier: Tier 3
+    type: journal_article
+    title: Calendrical calculations
+    author_or_issuer: Nachum Dershowitz and Edward M. Reingold
+    date: '1990'
+    language: en
+    repository: 'Software: Practice and Experience, 20(9), pp. 899–928 · author-hosted PDF'
+    call_number_or_locator: pp. 909–911, Islamic calendar calculation
+    canonical_url: https://emr.reingold.co/cc-paper.pdf
+    persistent_id: doi:10.1002/spe.4380200905
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: Copyrighted. Method cited only.
+    inspection_level: excerpt
+    ocr_or_scan_checked: true
+    notes: Arithmetic model for converting a possible month end. Local lunar observation can differ. The calculation
+      cannot establish the date of a signature.
+
+  - id: S07
+    tier: Tier 3
+    type: book_chapter
+    title: Joseph Simon Gallieni (1849-1916)
+    author_or_issuer: Virgil L. Matthew, Jr.
+    date: '1978'
+    language: en
+    repository: L. H. Gann and Peter Duignan (eds.), African Proconsuls. European Governors in Africa · Free
+      Press · webAfriqa transcription
+    call_number_or_locator: Nango discussion ending at n. 9 and nn. 7, 9
+    canonical_url: https://www.webafriqa.site/library/african_proconsuls/gallieni.html
+    persistent_id: ISBN 0029111900
+    snapshot_url: https://web.archive.org/web/20150503150857/http://www.webafriqa.net/library/african_proconsuls/gallieni.html
+    accessed_date: '2026-12-26'
+    license_status: Copyrighted. Citation only.
+    inspection_level: excerpt
+    ocr_or_scan_checked: false
+    notes: Matthew treats the arms commitment as decisive and textual divergence as the stated ground for refusal.
+      The ISBN identifies the volume. Only the online transcription was consulted. The works cited in the notes
+      remain unread here.
+
+  - id: S08
+    tier: Tier 3
+    type: journal_article
+    title: French Policy and the Origins of the Scramble for West Africa
+    author_or_issuer: C. W. Newbury and A. S. Kanya-Forstner
+    date: '1969'
+    language: en
+    repository: The Journal of African History 10(2), pp. 253–276 · Cambridge Core
+    call_number_or_locator: References, n. 65, Gallieni, Rapport, 12 October 1881, ANSOM Missions 16, Gallieni
+      1880
+    canonical_url: https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/french-policy-and-the-origins-of-the-scramble-for-west-africa/0AA2B6414FD1ED92D34AF5D76D41967E
+    persistent_id: doi:10.1017/S0021853700009518
+    snapshot_url: null
+    accessed_date: '2026-12-26'
+    license_status: Copyrighted. Citation only.
+    inspection_level: excerpt
+    ocr_or_scan_checked: false
+    notes: The public note quotes Gallieni on the intended duration and strategic use of Nango. We paraphrase
+      that passage. The file reference is the authors’ own. The archival report and the full article were not
+      consulted.
+
+  - id: S09
+    tier: Tier 3
+    type: journal_article
+    title: Le colonel de cavalerie Henri-Philibert Canard (1824-1894), spahi et gouverneur du Sénégal
+    author_or_issuer: Léonce Jore and Yves J. Saint-Martin
+    date: '1974'
+    language: fr
+    repository: Revue française d’histoire d’outre-mer 61(223) · Persée
+    call_number_or_locator: Bibliographic record, pp. 284–310
+    canonical_url: https://www.persee.fr/doc/outre_0300-9513_1974_num_61_223_1758
+    persistent_id: doi:10.3406/outre.1974.1758
+    snapshot_url: null
+    accessed_date: '2026-12-26'
+    license_status: Copyrighted. Citation only.
+    inspection_level: metadata_only
+    ocr_or_scan_checked: false
+    notes: Bibliography only. The article remains unread. No account of Canard’s negotiations is drawn from
+      it.
+
+  - id: S10
+    tier: Tier 3
+    type: book_chapter
+    title: Les forts français et le contrôle de l’espace dans le Haut-Sénégal-Niger (1855-1898)
+    author_or_issuer: Thierno Mouctar Bah
+    date: '1981'
+    language: fr
+    repository: 2000 ans d’histoire africaine. Le sol, la parole et l’écrit. Mélanges en hommage à Raymond
+      Mauny, II · Persée
+    call_number_or_locator: Bibliographic record, pp. 977–995
+    canonical_url: https://www.persee.fr/doc/sfhom_1768-7144_1981_mel_5_2_989
+    persistent_id: Persée sfhom_1768-7144_1981_mel_5_2_989
+    snapshot_url: null
+    accessed_date: '2026-12-26'
+    license_status: Copyrighted. Citation only.
+    inspection_level: metadata_only
+    ocr_or_scan_checked: false
+    notes: Bibliography only. The chapter remains unread. No claim about occupation is drawn from it.
+
+  - id: M01
+    tier: Tier 4
+    type: reference
+    title: Ahmadu Tall (English Wikipedia)
+    author_or_issuer: Wikipedia contributors
+    date: '2026-07-28'
+    language: en
+    repository: English Wikipedia
+    call_number_or_locator: First Conflict with the French, especially notes 18–20
+    canonical_url: https://en.wikipedia.org/w/index.php?title=Ahmadu_Tall&oldid=1366449387
+    persistent_id: enwiki:oldid=1366449387
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: CC BY-SA 4.0
+    inspection_level: excerpt
+    ocr_or_scan_checked: false
+    notes: Labels Nango a diplomatic victory, includes permission to keep Bafoulabé and reports non-ratification.
+      Notes 19–20 point to Kanya-Forstner, pp. 65–66. That chapter was not inspected.
+
+  - id: M02
+    tier: Tier 4
+    type: reference
+    title: Ahmadou Tall (French Wikipedia)
+    author_or_issuer: Wikipedia contributors
+    date: '2026-11-11'
+    language: fr
+    repository: French Wikipedia
+    call_number_or_locator: Biographical passage on the Gallieni mission
+    canonical_url: https://fr.wikipedia.org/w/index.php?title=Ahmadou_Tall&oldid=241238516
+    persistent_id: frwiki:oldid=241238516
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: CC BY-SA 4.0
+    inspection_level: excerpt
+    ocr_or_scan_checked: false
+    notes: Says Gallieni failed to obtain recognition of a French protectorate. No inline note is attached
+      to that sentence. The object of protection is unspecified.
+
+  - id: M03
+    tier: Tier 4
+    type: reference
+    title: Joseph Gallieni (French Wikipedia)
+    author_or_issuer: Wikipedia contributors
+    date: '2026-11-17'
+    language: fr
+    repository: French Wikipedia
+    call_number_or_locator: Expéditions en Afrique subsaharienne (1877-1881), notes 6–7
+    canonical_url: https://fr.wikipedia.org/w/index.php?title=Joseph_Gallieni&oldid=241431676
+    persistent_id: frwiki:oldid=241431676
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: CC BY-SA 4.0
+    inspection_level: excerpt
+    ocr_or_scan_checked: false
+    notes: Links departure on 21 March to agreement on French navigation. The underlying works cited there
+      were not used.
+
+  - id: M04
+    tier: Tier 4
+    type: reference
+    title: Tukulor Empire (English Wikipedia)
+    author_or_issuer: Wikipedia contributors
+    date: '2026-12-19'
+    language: en
+    repository: English Wikipedia
+    call_number_or_locator: Revision-wide text search and treaty passage
+    canonical_url: https://en.wikipedia.org/w/index.php?title=Tukulor_Empire&oldid=1392372286
+    persistent_id: enwiki:oldid=1392372286
+    snapshot_url: null
+    accessed_date: '2026-12-22'
+    license_status: CC BY-SA 4.0
+    inspection_level: excerpt
+    ocr_or_scan_checked: false
+    notes: A search of this revision found no Nango, Gallieni, Bafoulabé or 1880. Its treaty reference concerns
+      1860. A control on coverage, with no inference about historical events.
+
+  - id: M05
+    tier: Tier 4
+    type: reference
+    title: Amadou ou Ahmadou Tall
+    author_or_issuer: Larousse
+    date: undated
+    language: fr
+    repository: Encyclopédie Larousse
+    call_number_or_locator: Entry 105069, sentence on Nango and Gouri
+    canonical_url: https://www.larousse.fr/encyclopedie/personnage/Amadou/105069
+    persistent_id: Larousse idc 105069
+    snapshot_url: https://web.archive.org/web/20251019091710/https://www.larousse.fr/encyclopedie/personnage/Amadou/105069
+    accessed_date: '2026-12-26'
+    license_status: Copyrighted. Citation only.
+    inspection_level: full_text
+    ocr_or_scan_checked: false
+    notes: Credits Nango (1880) and especially Gouri (1887) with imposing a real protectorate on Ahmadu. The
+      entry does not distinguish the language versions.
+
+  - id: M06
+    tier: Tier 4
+    type: reference
+    title: 1880 (French Wikipedia)
+    author_or_issuer: Wikipedia contributors
+    date: '2026-12-07'
+    language: fr
+    repository: French Wikipedia
+    call_number_or_locator: Afrique, 3 novembre, and n. 15
+    canonical_url: https://fr.wikipedia.org/w/index.php?title=1880&oldid=242031268
+    persistent_id: frwiki:oldid=242031268
+    snapshot_url: null
+    accessed_date: '2026-12-26'
+    license_status: CC BY-SA 4.0
+    inspection_level: excerpt
+    ocr_or_scan_checked: false
+    notes: The chronology attributes refusal to Ahmadu. Its note links to p. 103 of Samba Lamine Traoré, La
+      saga de la ville historique de Ségou (2012). That page was not inspected.

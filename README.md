@@ -60,7 +60,7 @@ Every published project is also classified by **Finding Type** (`Type A: Archiva
 
 ## Featured Projects
 
-*No projects published yet — foundational workflow, rubric, and verification architecture are in place. See [PROJECTS.md](PROJECTS.md) for the live catalog as verified studies are published.*
+Verified studies are listed, with summaries, in [PROJECTS.md](PROJECTS.md), the live catalog.
 
 ---
 

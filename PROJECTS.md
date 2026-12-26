@@ -33,6 +33,7 @@ This catalog summarizes every verified study published in `projects/`.
 | [1906-denshawai-cromer-quotation](projects/1906-denshawai-cromer-quotation/) | Denshawai (1906): A Quotation Cited to Cromer's Modern Egypt That We Did Not Find There | Egypt under British occupation (1895–1915) | English, Arabic, French | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-24 |
 | [1901-queensland-pacific-islanders-deportation](projects/1901-queensland-pacific-islanders-deportation/) | Eight Grounds Recommended, Six Enacted: The 1906 Exemptions from Pacific Islander Deportation | Queensland, Australia (1901–1908) | English | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-24 |
 | [1901-boxer-indemnity-one-tael](projects/1901-boxer-indemnity-one-tael/) | The Boxer Indemnity and the 'one tael per person' explanation | East Asia / China (1901) | English, French, Chinese | Type A | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
+| [1880-treaty-of-nango](projects/1880-treaty-of-nango/) | What the Nango texts promised on the Niger, 1880–1881 | Western Sudan, today Mali and Senegal (1880–1881) | French, Arabic, English | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-26 |
 | [1869-suez-canal-death-rate-error](projects/1869-suez-canal-death-rate-error/) | Per Cent, Not Per Thousand: A Suez Canal Mortality Series | Egypt (1859–1869) | French, English | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
 | [1858-atlantic-cable-queen-message](projects/1858-atlantic-cable-queen-message/) | Sixty-Seven Minutes: The Queen's Message on the 1858 Atlantic Cable | North Atlantic (Ireland & Newfoundland, August 1858) | English | Type C | `ai-independently-verified` | `PROVISIONAL-HYPOTHESIS` | 2026-12-24 |
 | [1839-coringa-cyclone-death-toll](projects/1839-coringa-cyclone-death-toll/) | The 1839 Coringa Cyclone: What the Death Figures Rest On | Godavari delta, India (1839–1840) | English | Type A | `ai-independently-verified` | `PROVISIONAL-HYPOTHESIS` | 2026-12-24 |
@@ -71,6 +72,11 @@ In June 1906 a Queensland Royal Commission recommended eight grounds for exempti
 *`Type A` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-24)*
 
 English Wikipedia (revision 1391455144) states that the Boxer indemnity was estimated from China's population at one tael per person. Inspected 1901 records instead present the 450 million taels in May 1901 as the approximate total of the Powers' expenditures and losses to 1 July 1901 (a negotiated lump sum below the provisional list of 462,538,116.22), and the Boxer Protocol defines it as the total of indemnities for states, societies, individuals, and certain Chinese. While the arithmetic resemblance to one tael per head is real, the study notes its basis in two printed compilations and a limited set of pages.
+
+### [1880-treaty-of-nango](projects/1880-treaty-of-nango/) — What the Nango texts promised on the Niger, 1880–1881
+*`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-26)*
+
+The 1884 French edition prints the Nango texts in parallel: Gallieni's French text claims an exclusive protectorate along stretches of the Niger, while the Saint-Louis translation of the text attributed to Ahmadu's Arabic allows French trade subject to an order to halt. Neither printed version expressly permits France to keep its post at Bafoulabé, and neither the Nango bargain nor the later Saint-Louis counterproposal was approved by both sides. Reference accounts examined differ from one another; the signed Arabic manuscript was not available.
 
 ### [1869-suez-canal-death-rate-error](projects/1869-suez-canal-death-rate-error/) — Per Cent, Not Per Thousand: A Suez Canal Mortality Series
 *`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-24)*

@@ -1,0 +1,51 @@
+slug: "1880-treaty-of-nango"
+title: "What the Nango texts promised on the Niger, 1880–1881"
+subtitle: "Gallieni’s French text, the Saint-Louis translation of Ahmadu’s Arabic text and Canard’s counterproposal"
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "CORROBORATED-SYNTHESIS"
+regions:
+  - "West Africa"
+  - "Western Sudan"
+countries_modern:
+  - "Mali"
+  - "Senegal"
+time_period:
+  start_year: 1880
+  end_year: 1881
+  label: "Nango negotiations and Saint-Louis counterproposal (1880–1881)"
+languages:
+  manuscripts: ["en"]
+  primary_sources: ["fr", "ar", "en"]
+  secondary_sources: ["en", "fr", "pt"]
+tags:
+  - "treaty-of-nango"
+  - "umarian-empire"
+  - "tukulor-empire"
+  - "ahmadu-tall"
+  - "joseph-gallieni"
+  - "niger-river"
+  - "bafoulabe"
+  - "bilingual-treaties"
+  - "colonial-diplomacy"
+version: "1.0.0"
+published_date: "2026-12-26"
+last_verified: "2026-12-26"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.2, 2026-12-26) after one FAIL / REWORK round. The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "Google Gemini Neon"
+    - "OpenAI GPT-6 (Codex)"
+    - "OpenAI gpt-6.1-terra"
+    - "OpenAI gpt-6.3-astra (Codex CLI, v0.2.1 rework)"
+  verifier_models:
+    - "Anthropic Claude Opus 5.6 (claude-opus-5-6)"
+    - "Anthropic Claude Sonnet 5.6 (claude-sonnet-5-6)"
+summary: >
+  The accounts examined differ. Wikipedia biographies describe a diplomatic victory for Segu, a failed
+  protectorate bid or a navigation agreement. Larousse credits Nango and especially Gouri (1887)
+  with imposing a protectorate on Ahmadu.
+  The 1884 French edition prints an exclusive river protectorate in Gallieni’s text and conditional trading
+  access in the Saint-Louis translation. Neither printed version expressly permits keeping Bafoulabé.
+  Neither the Nango bargain nor the later Saint-Louis proposal secured approval from both sides.
