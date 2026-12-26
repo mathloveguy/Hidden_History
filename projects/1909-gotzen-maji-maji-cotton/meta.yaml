@@ -24,6 +24,8 @@ time_period:
 languages:
   manuscripts:
     - "en"
+    - "sw"
+    - "de"
   primary_sources:
     - "de"
     - "en"
@@ -40,7 +42,7 @@ tags:
   - "historiography"
 
 # Audit & Provenance
-version: "1.0.0"
+version: "1.1.0"
 published_date: "2026-12-24"
 last_verified: "2026-12-24"
 verification_summary: "Independent cross-company AI verification: Round 1 FAIL / REWORK (2026-12-23, OpenAI Codex based on GPT-6); Round 2 on 0.2.0 PASS WITH MINOR REVISIONS (2026-12-24, Gemini Helium XHigh, Google); Round 3 on 0.2.1 PASS (2026-12-24, Gemini Helium Medium, Google)."

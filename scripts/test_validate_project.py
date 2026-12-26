@@ -156,6 +156,11 @@ Strongest mainstream argument and archival limits.
     )
 
     if published:
+        (pkg / "manuscripts" / f"{slug}-en.tex").write_text(
+            "\\documentclass{article}\n\\begin{document}\nSample\\hypertarget{src:P01}{[P01]}\n\\end{document}\n",
+            encoding="utf-8",
+        )
+        (pkg / "manuscripts" / f"{slug}-en.pdf").write_bytes(b"%PDF-1.4\n% minimal test pdf\n")
         (pkg / "VERIFICATION_REPORT.md").write_text(
             f"# Report — `{slug}`\n\n- **Verifier Model:** Anthropic Claude Sonnet 4\n- **Final Verdict:** `PASS`\n",
             encoding="utf-8",
@@ -248,6 +253,32 @@ class ValidateProjectTests(unittest.TestCase):
         res2 = validate_project(pub_pkg, mode="published", compare_draft=draft_pkg)
         self.assertFalse(res2.ok)
         self.assertTrue(any("Post-PASS disallowed edit" in e for e in res2.errors))
+
+    def test_edition_links_do_not_exempt_unreviewed_claims(self) -> None:
+        draft = make_valid_package(self.tmpdir / "workspace", published=False)
+        pub = make_valid_package(self.tmpdir / "projects", published=True)
+        link = (
+            "- **English (`en`):** [manuscripts/1800-sample-study-en.pdf](manuscripts/1800-sample-study-en.pdf) · "
+            "[manuscripts/1800-sample-study-en.tex](manuscripts/1800-sample-study-en.tex) *(canonical verified edition)*"
+        )
+        readme = pub / "README.md"
+        with readme.open("a", encoding="utf-8") as out:
+            out.write(f"\n{link}\n")
+        result = validate_project(pub, mode="published", compare_draft=draft)
+        self.assertTrue(result.ok, result.errors)
+        for filename, extra in [
+            ("README.md", link + " New claim."),
+            ("README.md", link.replace("-en.", "-it.").replace("`en`", "`it`")),
+            ("manuscripts/en.md", "New claim [see paper](manuscripts/1800-sample-study-en.pdf)."),
+            ("manuscripts/en.md", link),
+        ]:
+            with self.subTest(filename=filename, extra=extra):
+                path = pub / filename
+                before = path.read_text(encoding="utf-8")
+                path.write_text(f"{before}\n{extra}\n", encoding="utf-8")
+                result = validate_project(pub, mode="published", compare_draft=draft)
+                path.write_text(before, encoding="utf-8")
+                self.assertTrue(any("Post-PASS disallowed edit" in e for e in result.errors), result.errors)
 
     def test_local_path_leak_fails(self) -> None:
         pkg = make_valid_package(self.tmpdir, published=False)
@@ -806,6 +837,51 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
             self.assertNotEqual(rc, 0)
             self.assertIn(expected_flag, err.getvalue())
             self.assertIn("single project_dir", err.getvalue())
+
+
+    def test_published_requires_tex_and_pdf_and_accepts_localized_pairs(self) -> None:
+        # Missing <slug>-en.pdf fails
+        pkg = make_valid_package(self.tmpdir / "no-pdf", published=True)
+        (pkg / "manuscripts" / "1800-sample-study-en.pdf").unlink()
+        res = validate_project(pkg, mode="published")
+        self.assertFalse(res.ok)
+        self.assertTrue(any("1800-sample-study-en.pdf" in e for e in res.errors), res.errors)
+
+        # Localized <slug>-fr.tex + <slug>-fr.pdf (without fr.md) declared in meta.yaml passes
+        pkg2 = make_valid_package(self.tmpdir / "loc-ok", published=True)
+        meta = yaml.safe_load((pkg2 / "meta.yaml").read_text(encoding="utf-8"))
+        meta["languages"]["manuscripts"] = ["en", "fr"]
+        (pkg2 / "meta.yaml").write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")
+        (pkg2 / "manuscripts" / "1800-sample-study-fr.tex").write_text(
+            "\\documentclass{article}\n\\begin{document}\n\\hypertarget{src:P01}{[P01]}\n\\end{document}\n",
+            encoding="utf-8",
+        )
+        (pkg2 / "manuscripts" / "1800-sample-study-fr.pdf").write_bytes(b"%PDF-1.4\n")
+        res2 = validate_project(pkg2, mode="published")
+        self.assertTrue(res2.ok, res2.errors)
+
+        # Bare 'fr.tex' without slug prefix fails
+        (pkg2 / "manuscripts" / "fr.tex").write_text(
+            "\\documentclass{article}\n\\begin{document}\n\\hypertarget{src:P01}{[P01]}\n\\end{document}\n",
+            encoding="utf-8",
+        )
+        res_bad_name = validate_project(pkg2, mode="published")
+        self.assertFalse(res_bad_name.ok)
+        self.assertTrue(any("<slug>-<lang>.tex" in e for e in res_bad_name.errors), res_bad_name.errors)
+        (pkg2 / "manuscripts" / "fr.tex").unlink()
+
+        # Unmatched localized .tex without .pdf fails
+        (pkg2 / "manuscripts" / "1800-sample-study-fr.pdf").unlink()
+        res3 = validate_project(pkg2, mode="published")
+        self.assertFalse(res3.ok)
+        self.assertTrue(any("1800-sample-study-fr.pdf" in e for e in res3.errors), res3.errors)
+
+        # Stray LaTeX auxiliary file fails
+        pkg3 = make_valid_package(self.tmpdir / "aux-fail", published=True)
+        (pkg3 / "manuscripts" / "1800-sample-study-en.aux").write_text("aux", encoding="utf-8")
+        res4 = validate_project(pkg3, mode="published")
+        self.assertFalse(res4.ok)
+        self.assertTrue(any("Unexpected file" in e for e in res4.errors), res4.errors)
 
 
 if __name__ == "__main__":

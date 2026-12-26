@@ -63,4 +63,4 @@
 
 ## 7. References
 
-See [../sources.md](../sources.md) and [../sources.yaml](../sources.yaml) for full bibliographic entries, persistent URLs, archival snapshots, and license metadata.
+*(In published human-readable `.tex` and `.pdf` papers, `scripts/build_manuscripts.py` automatically renders a complete, self-contained scholarly bibliography grouped into Primary Sources, Secondary Scholarship, and Reference Accounts directly from `sources.yaml`. For AI consumption, full structured provenance metadata lives in `../sources.yaml` and `../sources.md`.)*

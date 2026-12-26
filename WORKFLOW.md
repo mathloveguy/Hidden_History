@@ -77,7 +77,7 @@ Return to Stage 2–4                        [projects/<slug>/]
   3. Download/save working copies locally to `workspace/<slug>/raw/` (gitignored).
   4. Record canonical URLs, persistent identifiers (ARK, DOI, IIIF, handle), archival call numbers/folios, and Wayback Machine / Perma.cc snapshot URLs.
   5. Record **unambiguous locator units and copy/edition** whenever numbering systems diverge (e.g., `printed p.`, `PDF p.`, `IIIF canvas`, `fol.`, `viewer label`, plus edition/copy—such as two-page spreads per canvas or viewer labels shifted relative to printed page numbers).
-  6. Record **initial `raw/` SHA-256 hashes** before Stage 5 verification. If additional files arrive later, log them in a separate addendum with date and SHA-256 hash rather than overwriting the baseline manifest.
+  6. Record **initial `raw/` SHA-256 hashes** before Stage 5 verification. If additional files arrive later, log them in a separate addendum with date and SHA-256 hash rather than overwriting the baseline manifest. The coordinator can use the [review inventory commands](README.md#review-inputs) to capture both `raw/` and `drafts/`.
   7. If a decisive primary source is blocked behind a paywall, login/CAPTCHA, or physical archive, **never guess its contents**—log an actionable entry in `human_action_requests.md`.
 - **Exit Gate:** Sufficient verifiable primary texts or legible scans are collected to answer the research question rigorously.
 
@@ -97,8 +97,9 @@ Return to Stage 2–4                        [projects/<slug>/]
 - **Workspace outputs:** Complete candidate release package inside `workspace/<slug>/drafts/`:
   - `meta.yaml` (initialized with `verification_status: "author-claimed"`)
   - `README.md` (1-page executive brief, Mainstream vs. Primary Evidence table, AI-research disclaimer banner, verification badge)
-  - `manuscripts/en.md` (canonical English manuscript with required sections, inline citations `[P01]`, and a mandatory **Steelman, Counter-Arguments & Limits** section)
-  - `manuscripts/<local-lang>.md` *(optional — only when relevant to source/region communities; Korean editions are not added by default)*
+  - `manuscripts/en.md` (canonical English manuscript for AI consumption & verification, with required sections, inline citations `[P01]`, and a mandatory **Steelman, Counter-Arguments & Limits** section)
+  - `manuscripts/<slug>-en.tex` & `manuscripts/<slug>-en.pdf` *(generated at Stage 6 via `scripts/build_manuscripts.py`: publication-grade academic paper with a concise Declaration of Use of AI and a complete, self-contained References section built from `sources.yaml`—never a stub pointing to `sources.md`)*
+  - `manuscripts/<slug>-<local-lang>.tex` & `manuscripts/<slug>-<local-lang>.pdf` *(generated at Stage 6 for relevant non-English countries and source languages: faithful human-readable translations of the verified `en.md`, preserving verbatim original-language quotations and clearly disclosing that the independent AI review audited the English edition; Korean editions are not added by default unless the study centers on Korean sources)*
   - `sources.md` and `sources.yaml` (complete human- and machine-readable bibliography with provenance and license tags)
   - `claims.yaml` (every substantive claim mapped to supporting sources, counter-sources, confidence tier, and `verification_status: "author-claimed"`)
   - `translations/` and `evidence/` (with `evidence/ATTRIBUTION.md` documenting licenses for every asset)
@@ -144,12 +145,13 @@ Return to Stage 2–4                        [projects/<slug>/]
   1. Update the status from `author-claimed` to `ai-independently-verified` in `meta.yaml`, `claims.yaml`, `README.md`, and every `manuscripts/*.md` (recording `last_verified` date and verifier audit summary). Change only status fields, dates, and audit notes; any other edit after `PASS` goes back to the verifier as a diff. Claims that could not be fully verified must already have been removed, or reframed as open questions labeled `PROVISIONAL-HYPOTHESIS`, before `PASS` was issued.
   2. Copy the sanitized release package from `workspace/<slug>/drafts/` to `projects/<slug>/`.
   3. Copy the final `VERIFICATION_REPORT.md` to `projects/<slug>/` without changing its findings.
-  4. Create `projects/<slug>/CHANGELOG.md` (`v1.0.0`) summarizing the independent adversarial audit outcome, date, known archival limits, and the number of earlier `FAIL` rounds with their reasons.
-  5. Update root [PROJECTS.md](PROJECTS.md) (and [README.md](README.md) Featured Projects when appropriate).
-  6. Run pre-commit safety checks:
-     - Run `python3 scripts/validate_project.py projects/<slug> --mode published --compare-draft workspace/<slug>/drafts --check-git` and confirm zero errors (verifies YAML syntax, citation resolution, report gate, cross-company provenance, post-`PASS` parity, and git isolation).
+  4. Build human-readable academic papers (`manuscripts/<slug>-en.tex`, `manuscripts/<slug>-en.pdf`) with a complete self-contained bibliography via `python3 scripts/build_manuscripts.py projects/<slug>`. For studies involving non-English countries or source languages, prepare faithful localized editions (`manuscripts/<slug>-<iso-code>.tex`, `manuscripts/<slug>-<iso-code>.pdf`) preserving original-language quotations and disclosing that independent AI review audited the English edition, and update `meta.yaml` `languages.manuscripts` and `README.md` edition links accordingly. Keep `manuscripts/*.md` in English for AI consumption.
+  5. Create `projects/<slug>/CHANGELOG.md` (`v1.0.0`) summarizing the independent adversarial audit outcome, date, known archival limits, and the number of earlier `FAIL` rounds with their reasons.
+  6. Update root [PROJECTS.md](PROJECTS.md) (and [README.md](README.md) Featured Projects when appropriate).
+  7. Run pre-commit safety checks:
+     - Run `python3 scripts/validate_project.py projects/<slug> --mode published --compare-draft workspace/<slug>/drafts --check-git` and confirm zero errors (verifies YAML syntax, citation resolution, report gate, cross-company provenance, post-`PASS` parity, `.tex`/`.pdf` paper builds, and git isolation).
      - Verify `git status` shows **zero** files from `workspace/` or `plans/`, and not `human_action_requests.md`.
-  7. Commit and push without asking for approval when the verdict is `PASS`, every check above succeeds, and no `BLOCKING` human action request is open for the project. Otherwise, do not push. (Then report the promotion summary + any non-blocking follow-ups logged in `human_action_requests.md`).
+  8. Commit and push without asking for approval when the verdict is `PASS`, every check above succeeds, and no `BLOCKING` human action request is open for the project. Otherwise, do not push. (Then report the promotion summary + any non-blocking follow-ups logged in `human_action_requests.md`).
 
 ### Stage 7 — Maintenance & Errata
 - External historians, archivists, and readers may audit published studies via GitHub Issues/PRs (see [CONTRIBUTING.md](CONTRIBUTING.md)).

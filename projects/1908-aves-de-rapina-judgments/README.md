@@ -52,3 +52,11 @@ This is a correction of reference accounts, not a discovery: the judgments are p
 - **Structured Evidence & Attribution:** [evidence/](evidence/ATTRIBUTION.md)
 - **Verification Report:** [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md)
 - **Revision & Audit History:** [CHANGELOG.md](CHANGELOG.md)
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1908-aves-de-rapina-judgments-en.pdf](manuscripts/1908-aves-de-rapina-judgments-en.pdf) · [manuscripts/1908-aves-de-rapina-judgments-en.tex](manuscripts/1908-aves-de-rapina-judgments-en.tex) *(canonical verified edition)*
+- **Filipino (Tagalog) (`tl`):** [manuscripts/1908-aves-de-rapina-judgments-tl.pdf](manuscripts/1908-aves-de-rapina-judgments-tl.pdf) · [manuscripts/1908-aves-de-rapina-judgments-tl.tex](manuscripts/1908-aves-de-rapina-judgments-tl.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*
+- **Español (`es`):** [manuscripts/1908-aves-de-rapina-judgments-es.pdf](manuscripts/1908-aves-de-rapina-judgments-es.pdf) · [manuscripts/1908-aves-de-rapina-judgments-es.tex](manuscripts/1908-aves-de-rapina-judgments-es.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*

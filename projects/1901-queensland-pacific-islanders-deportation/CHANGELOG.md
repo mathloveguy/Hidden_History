@@ -4,6 +4,12 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## [1.1.0] - 2026-12-26
+### Publication Format & Multilingual Editions
+- Added human-readable academic-paper editions (`manuscripts/1901-queensland-pacific-islanders-deportation-en.tex` and `manuscripts/1901-queensland-pacific-islanders-deportation-en.pdf`) built via `scripts/build_manuscripts.py` with a complete, self-contained scholarly References section and a concise Declaration of Use of AI.
+- Added localized human-readable academic papers (`.tex` and `.pdf`) in Français (`fr`), faithfully translated by AI from the independently verified `manuscripts/en.md` while preserving all primary-source quotations verbatim in their original languages (independent Stage 5 adversarial verification audited `en.md`).
+- No changes were made to the verified historical claims, `claims.yaml`, `sources.yaml`, or `manuscripts/en.md`.
+
 ## [1.0.0] - 2026-12-24
 ### Published (`ai-independently-verified`)
 - Promoted from draft `0.2.1` after passing Stage 5 Independent Adversarial Review (**`PASS`**, Round 3).

@@ -44,3 +44,10 @@ Limits: the diary is a later certified compilation with an unstated clock basis;
 - **Claim-to-evidence graph:** [claims.yaml](claims.yaml)
 - **Structured metadata:** [meta.yaml](meta.yaml)
 - **Transcription of the diary entries:** [translations/P02.md](translations/P02.md)
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1858-atlantic-cable-queen-message-en.pdf](manuscripts/1858-atlantic-cable-queen-message-en.pdf) · [manuscripts/1858-atlantic-cable-queen-message-en.tex](manuscripts/1858-atlantic-cable-queen-message-en.tex) *(canonical verified edition)*
+- **Français (`fr`):** [manuscripts/1858-atlantic-cable-queen-message-fr.pdf](manuscripts/1858-atlantic-cable-queen-message-fr.pdf) · [manuscripts/1858-atlantic-cable-queen-message-fr.tex](manuscripts/1858-atlantic-cable-queen-message-fr.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*

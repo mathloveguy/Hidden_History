@@ -27,3 +27,11 @@
 ## Executive Summary
 
 The reference article estimates "fewer than 3,000" deaths from a rate it reads as per thousand. The five figures in the series it relies on appear in company publications as per cent. They are also not a mortality record of the contingent labourers. No new death toll is offered. Read [the manuscript](manuscripts/en.md) including its limits, and [the sources](sources.md).
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1869-suez-canal-death-rate-error-en.pdf](manuscripts/1869-suez-canal-death-rate-error-en.pdf) · [manuscripts/1869-suez-canal-death-rate-error-en.tex](manuscripts/1869-suez-canal-death-rate-error-en.tex) *(canonical verified edition)*
+- **العربية (`ar`):** [manuscripts/1869-suez-canal-death-rate-error-ar.pdf](manuscripts/1869-suez-canal-death-rate-error-ar.pdf) · [manuscripts/1869-suez-canal-death-rate-error-ar.tex](manuscripts/1869-suez-canal-death-rate-error-ar.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*
+- **Français (`fr`):** [manuscripts/1869-suez-canal-death-rate-error-fr.pdf](manuscripts/1869-suez-canal-death-rate-error-fr.pdf) · [manuscripts/1869-suez-canal-death-rate-error-fr.tex](manuscripts/1869-suez-canal-death-rate-error-fr.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*

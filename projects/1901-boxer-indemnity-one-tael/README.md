@@ -42,3 +42,11 @@ The arithmetic resemblance to one tael per head is real, and the final sum was a
 - **Claim-to-Evidence Graph:** [claims.yaml](claims.yaml)
 - **Structured Metadata:** [meta.yaml](meta.yaml)
 - **Parallel Texts:** [translations/P02.md](translations/P02.md)
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1901-boxer-indemnity-one-tael-en.pdf](manuscripts/1901-boxer-indemnity-one-tael-en.pdf) · [manuscripts/1901-boxer-indemnity-one-tael-en.tex](manuscripts/1901-boxer-indemnity-one-tael-en.tex) *(canonical verified edition)*
+- **中文 (`zh`):** [manuscripts/1901-boxer-indemnity-one-tael-zh.pdf](manuscripts/1901-boxer-indemnity-one-tael-zh.pdf) · [manuscripts/1901-boxer-indemnity-one-tael-zh.tex](manuscripts/1901-boxer-indemnity-one-tael-zh.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*
+- **Français (`fr`):** [manuscripts/1901-boxer-indemnity-one-tael-fr.pdf](manuscripts/1901-boxer-indemnity-one-tael-fr.pdf) · [manuscripts/1901-boxer-indemnity-one-tael-fr.tex](manuscripts/1901-boxer-indemnity-one-tael-fr.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*

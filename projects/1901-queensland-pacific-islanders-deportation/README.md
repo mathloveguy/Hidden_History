@@ -48,3 +48,10 @@ This corrects popular and short reference accounts and is not a new discovery: P
 - **Structured Evidence & Attribution:** [evidence/](evidence/ATTRIBUTION.md)
 - **Verification Report:** [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md)
 - **Revision & Audit History:** [CHANGELOG.md](CHANGELOG.md)
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1901-queensland-pacific-islanders-deportation-en.pdf](manuscripts/1901-queensland-pacific-islanders-deportation-en.pdf) · [manuscripts/1901-queensland-pacific-islanders-deportation-en.tex](manuscripts/1901-queensland-pacific-islanders-deportation-en.tex) *(canonical verified edition)*
+- **Français (`fr`):** [manuscripts/1901-queensland-pacific-islanders-deportation-fr.pdf](manuscripts/1901-queensland-pacific-islanders-deportation-fr.pdf) · [manuscripts/1901-queensland-pacific-islanders-deportation-fr.tex](manuscripts/1901-queensland-pacific-islanders-deportation-fr.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*

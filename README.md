@@ -41,7 +41,7 @@ Every published project is also classified by **Finding Type** (`Type A: Archiva
 | [AGENTS.md](AGENTS.md) | Operating manual for AI agents working in this repository. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Guide for historians, archivists, and readers to challenge claims, report errors, or suggest sources. |
 | `projects/` | **Published outputs**: polished manuscripts, annotated bibliographies, parallel translations, verification reports, and machine-readable `meta.yaml`, `sources.yaml`, and `claims.yaml`. |
-| `scripts/` | Automated validation and quotation-checking suite: [`validate_project.py`](scripts/validate_project.py) (draft/published package validator with multi-path support, `--compare-draft` post-`PASS` parity check, and `--check-git` private-file isolation check), [`check_quotes.py`](scripts/check_quotes.py) (draft-vs-`raw/` quotation matcher with historical-text folding and fuzzy diff hints), [`test_validate_project.py`](scripts/test_validate_project.py), and [`test_check_quotes.py`](scripts/test_check_quotes.py). |
+| `scripts/` | Automated build, validation, and quotation-checking suite: [`build_manuscripts.py`](scripts/build_manuscripts.py) (builds self-contained academic-paper `.tex` and `.pdf` manuscripts with full hyperlinked bibliographies from `sources.yaml`), [`validate_project.py`](scripts/validate_project.py) (draft/published package validator with multi-path support, `--compare-draft` post-`PASS` parity check, and `--check-git` private-file isolation check), [`check_quotes.py`](scripts/check_quotes.py) (draft-vs-`raw/` quotation matcher with historical-text folding and fuzzy diff hints), [`review_inputs.py`](scripts/review_inputs.py), and unit tests. |
 | `templates/` | Standard directory and file templates for new projects and local workspaces. |
 
 **Validation commands:** Run `python3 scripts/validate_project.py <project_dir> [...] [--mode draft|published] [--compare-draft <draft_dir>] [--check-git]` to validate one or more project packages, `python3 scripts/check_quotes.py <draft_dir> [...] [--raw <raw_dir>] [--raw-subdir <subdir>] [--max-file-mb <mb>] [--min-len <n>] [--threshold <ratio>] [--json <out.json>] [--strict]` to audit draft quotations against `raw/` text files, and `python3 -m unittest discover -s scripts -v` to run the full test suite.
@@ -50,11 +50,26 @@ Every published project is also classified by **Finding Type** (`Type A: Archiva
 
 ---
 
+## Review inputs
+
+Replace `<slug>` with the study directory name. Save a private inventory at the start of the review. Compare it when the review closes, before changing audit notes.
+
+```sh
+study="workspace/<slug>"
+# Before review
+python3 scripts/review_inputs.py "$study" --save "$study/inputs.r1.sha256"
+# After review
+python3 scripts/review_inputs.py "$study" --compare "$study/inputs.r1.sha256"
+```
+
+The tool sorts paths relative to the study and hashes every file in `drafts/` and `raw/`. Keep each round's manifest private. Record its SHA-256 in the report. Use `--expect-sha256 HEX` to compare a study with a recorded digest. A mismatch or an added, changed or missing file returns exit code 1. Invalid inputs return 2. Matching files alone cannot establish historical accuracy.
+
 ## Language Policy
 
-- **English** is the default language for global documentation, structured metadata, and canonical manuscripts (`manuscripts/en.md`).
-- Primary source quotations are always anchored in their **original language and script** alongside annotated English translations.
-- Selected projects may include additional manuscript editions in the **relevant local or source-region language** (`manuscripts/<iso-code>.md`).
+- **English** is the default language for global documentation, structured metadata, and canonical Markdown manuscripts (`manuscripts/en.md`, optimized for AI agents and verification).
+- **Human-readable academic papers:** Every published project provides typeset LaTeX and PDF manuscripts (`manuscripts/<slug>-en.tex`, `manuscripts/<slug>-en.pdf`) with a concise Declaration of Use of AI and a complete, self-contained scholarly bibliography inside the paper.
+- Primary source quotations are always anchored in their **original language and script** alongside annotated translations.
+- Studies involving non-English countries or source languages include localized human-readable papers (`manuscripts/<slug>-<iso-code>.tex`, `manuscripts/<slug>-<iso-code>.pdf`) in the relevant national, regional, and source languages.
 
 ---
 

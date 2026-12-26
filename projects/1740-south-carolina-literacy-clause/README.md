@@ -38,3 +38,9 @@ It does not follow that enslaved people were free to learn to read before 1835. 
 - [claims.yaml](claims.yaml)
 - [meta.yaml](meta.yaml)
 - [translations/P01.md](translations/P01.md)
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1740-south-carolina-literacy-clause-en.pdf](manuscripts/1740-south-carolina-literacy-clause-en.pdf) · [manuscripts/1740-south-carolina-literacy-clause-en.tex](manuscripts/1740-south-carolina-literacy-clause-en.tex) *(canonical verified edition)*

@@ -100,6 +100,7 @@ PUBLISHED_ROOT_FILES = {
     "CHANGELOG.md",
 }
 PUBLISHED_MARKDOWN_DIRS = {"manuscripts", "translations"}
+MANUSCRIPT_ALLOWED_SUFFIXES = {".md", ".tex", ".pdf"}
 
 VERDICT_LINE_RE = re.compile(r"\*\*Final Verdict:\*\*[ \t]*(.*)")
 VERIFIER_MODEL_LINE_RE = re.compile(r"\*\*Verifier Model(?:\(s\))?:\*\*[ \t]*(.*)")
@@ -769,13 +770,80 @@ def validate_markdown_files(
             result.error(f"Missing required file: {req_file.relative_to(project_dir)}")
 
     manuscript_files = sorted(manuscripts_dir.glob("*.md")) if manuscripts_dir.exists() else []
+    manuscript_tex_files = sorted(manuscripts_dir.glob("*.tex")) if manuscripts_dir.exists() else []
+    manuscript_pdf_files = sorted(manuscripts_dir.glob("*.pdf")) if manuscripts_dir.exists() else []
+
+    proj_slug = str(meta.get("slug") or "") if isinstance(meta, dict) else ""
+
+    def _paper_lang(path: Path) -> str | None:
+        """Extract language code from manuscripts/<slug>-<lang>.{tex,pdf}."""
+        stem = path.stem
+        if proj_slug and stem.startswith(f"{proj_slug}-"):
+            lang_part = stem[len(proj_slug) + 1 :]
+            if re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]+)?", lang_part):
+                return lang_part
+        return None
+
+    tex_langs: set[str] = set()
+    for tex_path in manuscript_tex_files:
+        lang_code = _paper_lang(tex_path)
+        if lang_code is None:
+            result.error(
+                f"{tex_path.relative_to(project_dir)} must follow '<slug>-<lang>.tex' naming "
+                f"(expected prefix '{proj_slug}-')"
+            )
+        else:
+            tex_langs.add(lang_code)
+
+    pdf_langs: set[str] = set()
+    for pdf_path in manuscript_pdf_files:
+        lang_code = _paper_lang(pdf_path)
+        if lang_code is None:
+            result.error(
+                f"{pdf_path.relative_to(project_dir)} must follow '<slug>-<lang>.pdf' naming "
+                f"(expected prefix '{proj_slug}-')"
+            )
+        else:
+            pdf_langs.add(lang_code)
+
     if meta and isinstance(meta.get("languages"), dict):
         declared_ms = set(meta["languages"].get("manuscripts") or [])
-        actual_ms = {p.stem for p in manuscript_files}
+        actual_ms = {p.stem for p in manuscript_files} | tex_langs | pdf_langs
         if declared_ms and declared_ms != actual_ms:
             result.error(
-                f"meta.yaml languages.manuscripts {sorted(declared_ms)} does not match manuscripts/*.md files {sorted(actual_ms)}"
+                f"meta.yaml languages.manuscripts {sorted(declared_ms)} does not match manuscripts/ languages {sorted(actual_ms)}"
             )
+
+    # Validate human-readable LaTeX (.tex) and PDF (.pdf) manuscripts
+    if mode == "published":
+        if "en" not in tex_langs:
+            result.error(
+                f"Published project is missing human-readable English LaTeX manuscript: manuscripts/{proj_slug}-en.tex"
+            )
+        if "en" not in pdf_langs:
+            result.error(
+                f"Published project is missing human-readable English PDF manuscript: manuscripts/{proj_slug}-en.pdf"
+            )
+    for lang_code in sorted(tex_langs - pdf_langs):
+        result.error(
+            f"manuscripts/{proj_slug}-{lang_code}.tex has no matching compiled manuscripts/{proj_slug}-{lang_code}.pdf"
+        )
+    for lang_code in sorted(pdf_langs - tex_langs):
+        result.error(
+            f"manuscripts/{proj_slug}-{lang_code}.pdf has no matching source manuscripts/{proj_slug}-{lang_code}.tex"
+        )
+    for tex_path in manuscript_tex_files:
+        tex_text = tex_path.read_text(encoding="utf-8")
+        check_local_leaks(tex_path, tex_text, result)
+        if mode == "published" and r"\hypertarget{src:" not in tex_text and r"\begin{thebibliography}" not in tex_text:
+            result.error(
+                f"{tex_path.relative_to(project_dir)} must include a self-contained scholarly bibliography "
+                "(build via scripts/build_manuscripts.py)"
+            )
+    for pdf_path in manuscript_pdf_files:
+        header = pdf_path.read_bytes()[:5]
+        if header != b"%PDF-":
+            result.error(f"{pdf_path.relative_to(project_dir)} is not a valid PDF file")
 
     md_cited_sources: set[str] = set()
 
@@ -935,7 +1003,8 @@ def validate_markdown_files(
             allowed = (
                 rel.as_posix() in PUBLISHED_ROOT_FILES
                 or (len(rel.parts) > 1 and top == "evidence")
-                or (len(rel.parts) > 1 and top in PUBLISHED_MARKDOWN_DIRS and path.suffix == ".md")
+                or (len(rel.parts) == 2 and top == "manuscripts" and path.suffix in MANUSCRIPT_ALLOWED_SUFFIXES)
+                or (len(rel.parts) > 1 and top == "translations" and path.suffix == ".md")
             )
             if not allowed:
                 result.error(f"Unexpected file in published project: {rel.as_posix()}")
@@ -985,6 +1054,15 @@ def compare_published_against_draft(
         for k in sorted(all_keys):
             if k in ALLOWED_META_POST_PASS_KEYS:
                 continue
+            if k == "languages":
+                p_langs = pub_meta.get("languages") or {}
+                d_langs = drf_meta.get("languages") or {}
+                if (
+                    p_langs.get("primary_sources") != d_langs.get("primary_sources")
+                    or p_langs.get("secondary_sources") != d_langs.get("secondary_sources")
+                ):
+                    result.error("Post-PASS modification disallowed in meta.yaml languages (primary/secondary sources)")
+                continue
             if pub_meta.get(k) != drf_meta.get(k):
                 result.error(f"Post-PASS modification disallowed in meta.yaml key '{k}'")
         # Also verify ai_provenance.drafting_models unchanged
@@ -1029,7 +1107,7 @@ def compare_published_against_draft(
         elif p_file.exists() and p_file.read_bytes() != d_file.read_bytes():
             result.error(f"Post-PASS content modification disallowed in {rel}")
 
-    # 4. README.md and manuscripts/*.md may only differ on status/date/audit-note lines
+    # 4. README.md and manuscripts/*.md may only differ on status/date/audit-note/edition-link lines
     allowed_line_re = re.compile(
         r"(Verification Status|Last Verified|AI-Based Research Notice|author-claimed"
         r"|ai-independently-verified|VERIFICATION_REPORT\.md|CHANGELOG\.md)",
@@ -1041,6 +1119,20 @@ def compare_published_against_draft(
         r"|AI-based research;\s*independently verified by an AI verifier,\s*not by a human author\."
         r")$",
         re.IGNORECASE,
+    )
+    allowed_readme_paper_line_re = re.compile(
+        r"^(?:"
+        r"##\s+Academic Paper Editions \(PDF & LaTeX\)"
+        r"|Human-readable typeset papers with a complete self-contained References section \(canonical English Markdown for AI consumption remains in \[manuscripts/en\.md\]\(manuscripts/en\.md\)\):"
+        r")$"
+    )
+    # A paper link in running prose must not exempt a new historical claim.
+    edition_link_re = re.compile(
+        r"- \*\*[^*\n]+ \(`(?P<lang>[a-z-]+)`\):\*\* "
+        r"\[manuscripts/(?P<stem>[a-z0-9-]+-(?P=lang))\.pdf\]\(manuscripts/(?P=stem)\.pdf\) · "
+        r"\[manuscripts/(?P=stem)\.tex\]\(manuscripts/(?P=stem)\.tex\) "
+        r"\*\((?:canonical verified edition|AI translation of the verified English edition; "
+        r"primary-source quotes preserved verbatim)\)\*"
     )
     md_rel_paths = [Path("README.md")]
     if (published_dir / "manuscripts").exists():
@@ -1059,8 +1151,17 @@ def compare_published_against_draft(
             if line.startswith(("+++", "---", "@@", " ")):
                 continue
             body = line[1:]
+            if rel == Path("README.md") and line.startswith("+"):
+                link = edition_link_re.fullmatch(body.strip())
+                if link and all(
+                    (published_dir / "manuscripts" / f"{link['stem']}.{ext}").is_file()
+                    for ext in ("pdf", "tex")
+                ):
+                    continue
             if body.strip() and not (
-                allowed_line_re.search(body) or allowed_disclaimer_line_re.fullmatch(body.strip())
+                allowed_line_re.search(body)
+                or allowed_disclaimer_line_re.fullmatch(body.strip())
+                or (rel == Path("README.md") and allowed_readme_paper_line_re.fullmatch(body.strip()))
             ):
                 result.error(f"Post-PASS disallowed edit in {rel}: {body[:100]!r}")
 

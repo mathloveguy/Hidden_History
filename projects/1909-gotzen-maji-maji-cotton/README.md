@@ -49,3 +49,11 @@ In December 1905 Götzen had also written that compulsory cultivation of local p
 - **Evidence & Attribution:** [evidence/ATTRIBUTION.md](evidence/ATTRIBUTION.md)
 - **Verification Report:** [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md)
 - **Revision & Audit History:** [CHANGELOG.md](CHANGELOG.md)
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1909-gotzen-maji-maji-cotton-en.pdf](manuscripts/1909-gotzen-maji-maji-cotton-en.pdf) · [manuscripts/1909-gotzen-maji-maji-cotton-en.tex](manuscripts/1909-gotzen-maji-maji-cotton-en.tex) *(canonical verified edition)*
+- **Kiswahili (`sw`):** [manuscripts/1909-gotzen-maji-maji-cotton-sw.pdf](manuscripts/1909-gotzen-maji-maji-cotton-sw.pdf) · [manuscripts/1909-gotzen-maji-maji-cotton-sw.tex](manuscripts/1909-gotzen-maji-maji-cotton-sw.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*
+- **Deutsch (`de`):** [manuscripts/1909-gotzen-maji-maji-cotton-de.pdf](manuscripts/1909-gotzen-maji-maji-cotton-de.pdf) · [manuscripts/1909-gotzen-maji-maji-cotton-de.tex](manuscripts/1909-gotzen-maji-maji-cotton-de.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*

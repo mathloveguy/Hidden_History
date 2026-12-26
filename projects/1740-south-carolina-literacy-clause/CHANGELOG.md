@@ -4,6 +4,11 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## [1.1.0] - 2026-12-26
+### Publication Format & Multilingual Editions
+- Added human-readable academic-paper editions (`manuscripts/1740-south-carolina-literacy-clause-en.tex` and `manuscripts/1740-south-carolina-literacy-clause-en.pdf`) built via `scripts/build_manuscripts.py` with a complete, self-contained scholarly References section and a concise Declaration of Use of AI.
+- No changes were made to the verified historical claims, `claims.yaml`, `sources.yaml`, or `manuscripts/en.md`.
+
 ## [1.0.0] - 2026-12-24
 ### Published (`ai-independently-verified`)
 - Promoted from `workspace/1740-south-carolina-literacy-clause/` after passing Stage 5 Independent Adversarial Review (`PASS`, Round 2).

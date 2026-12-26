@@ -1,0 +1,1381 @@
+#!/usr/bin/env python3
+"""Build publication-grade LaTeX (.tex) and PDF (.pdf) academic papers from Markdown.
+
+Generates clean, journal-style historical research papers with:
+- Classic academic typography (no internal repository metadata tables or claim IDs)
+- A concise, journal-style Declaration of Use of AI in the paper's language
+- Hyperlinked inline citations [P01], [S01], [M01] resolving to a complete,
+  self-contained scholarly References section generated from sources.yaml
+- Full multilingual XeLaTeX support (Latin, Arabic RTL, Chinese, Telugu, Hindi)
+
+Usage:
+    python3 scripts/build_manuscripts.py projects/1880-treaty-of-nango
+    python3 scripts/build_manuscripts.py projects/* --jobs 4
+    python3 scripts/build_manuscripts.py projects/<slug> --source-md path/to/fr.md --source-lang fr
+"""
+
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+# Localized academic paper strings (clean scholarly style; no internal repo jargon)
+LANG_META: dict[str, dict[str, str]] = {
+    "en": {
+        "decl_title": "Declaration of Use of AI.",
+        "decl_body": (
+            "From topic selection and archival investigation to analysis, drafting, and revision, "
+            "this study was conducted entirely by AI agents without intervention by a human author. "
+            "Prior to publication, it passed an independent adversarial review by an AI model from a "
+            "different company; however, it has not been verified by a human researcher, and readers "
+            "should independently verify the cited primary sources."
+        ),
+        "decl_trans": "",
+        "refs_heading": "References",
+        "refs_primary": "Primary Sources",
+        "refs_secondary": "Secondary Scholarship",
+        "refs_baseline": "Reference Accounts Examined",
+        "refs_locator": "Locator",
+        "refs_pid": "Persistent ID",
+        "refs_accessed": "accessed",
+        "refs_snapshot": "Archive snapshot",
+        "rtl": "false",
+    },
+    "fr": {
+        "decl_title": "Déclaration relative à l'usage de l'IA.",
+        "decl_body": (
+            "Du choix du sujet et de la recherche archivistique jusqu'à l'analyse, la rédaction et la "
+            "révision, cette étude a été entièrement réalisée par des agents d'intelligence artificielle "
+            "sans intervention d'un auteur humain. Avant sa publication, elle a satisfait à une évaluation "
+            "contradictoire indépendante menée par un modèle d'IA d'une autre entreprise ; elle n'a toutefois "
+            "pas été vérifiée par un chercheur humain, et les lecteurs sont invités à consulter directement "
+            "les sources primaires citées."
+        ),
+        "decl_trans": (
+            "Cette édition française est une traduction réalisée par IA à partir du manuscrit anglais, "
+            "conservant à l'identique toutes les citations de sources primaires dans leur langue d'origine ; "
+            "l'évaluation contradictoire indépendante par IA a porté sur l'édition anglaise."
+        ),
+        "refs_heading": "Références bibliographiques",
+        "refs_primary": "Sources primaires",
+        "refs_secondary": "Travaux universitaires et littérature secondaire",
+        "refs_baseline": "Ouvrages de référence examinés",
+        "refs_locator": "Cote / localisation",
+        "refs_pid": "Identifiant pérenne",
+        "refs_accessed": "consulté le",
+        "refs_snapshot": "Archive web",
+        "rtl": "false",
+    },
+    "es": {
+        "decl_title": "Declaración sobre el uso de IA.",
+        "decl_body": (
+            "Desde la selección del tema y la investigación archivística hasta el análisis, la redacción "
+            "y la revisión, este estudio fue realizado íntegramente por agentes de inteligencia artificial "
+            "sin intervención de un autor humano. Antes de su publicación, superó una revisión adversarial "
+            "independiente a cargo de un modelo de IA de otra compañía; no obstante, no ha sido verificado "
+            "por un investigador humano y se recomienda a los lectores comprobar directamente las fuentes "
+            "primarias citadas."
+        ),
+        "decl_trans": (
+            "Esta edición en español es una traducción realizada por IA a partir del manuscrito inglés, "
+            "manteniendo literales todas las citas de fuentes primarias en su idioma original; la revisión "
+            "adversarial independiente por IA se efectuó sobre la edición en inglés."
+        ),
+        "refs_heading": "Referencias bibliográficas",
+        "refs_primary": "Fuentes primarias",
+        "refs_secondary": "Estudios académicos y bibliografía secundaria",
+        "refs_baseline": "Obras de referencia examinadas",
+        "refs_locator": "Localización",
+        "refs_pid": "Identificador persistente",
+        "refs_accessed": "consultado el",
+        "refs_snapshot": "Copia archivada",
+        "rtl": "false",
+    },
+    "de": {
+        "decl_title": "Erklärung zum Einsatz von KI.",
+        "decl_body": (
+            "Von der Themenwahl und Quellenrecherche über die Analyse bis zur Abfassung und Überarbeitung "
+            "wurde diese Studie vollständig von KI-Agenten ohne Mitwirkung eines menschlichen Autors erstellt. "
+            "Vor der Veröffentlichung durchlief sie eine unabhängige kritische Prüfung durch ein KI-Modell "
+            "eines anderen Anbieters; eine Überprüfung durch menschliche Forschende fand jedoch nicht statt, "
+            "sodass die zitierten Primärquellen eigenständig geprüft werden sollten."
+        ),
+        "decl_trans": (
+            "Diese deutsche Ausgabe ist eine KI-Übersetzung des englischen Manuskripts, die alle "
+            "Primärquellenzitate wortgetreu in ihrer Originalsprache bewahrt; die unabhängige kritische "
+            "KI-Prüfung erfolgte an der englischen Fassung."
+        ),
+        "refs_heading": "Quellen- und Literaturverzeichnis",
+        "refs_primary": "Primärquellen",
+        "refs_secondary": "Forschungsliteratur",
+        "refs_baseline": "Untersuchte Referenzdarstellungen",
+        "refs_locator": "Fundstelle",
+        "refs_pid": "Persistente Kennung",
+        "refs_accessed": "abgerufen am",
+        "refs_snapshot": "Webarchiv",
+        "rtl": "false",
+    },
+    "sw": {
+        "decl_title": "Tamko la Matumizi ya AI.",
+        "decl_body": (
+            "Kuanzia uteuzi wa mada na utafutaji wa nyaraka za kihistoria hadi uchambuzi, uandishi, na "
+            "uhariri, utafiti huu wote ulifanywa na mawakala wa akili bandia (AI) bila ushiriki wa mwandishi "
+            "binadamu. Kabla ya kuchapishwa, ulipitia ukaguzi huru wa kina uliofanywa na muundo wa AI kutoka "
+            "kampuni tofauti; hata hivyo, haujahakikiwa na mtafiti binadamu, na wasomaji wanashauriwa "
+            "kuhakiki wenyewe vyanzo vya msingi vilivyonukuliwa."
+        ),
+        "decl_trans": (
+            "Toleo hili la Kiswahili ni tafsiri ya AI kutoka muswada wa Kiingereza, likihifadhi nukuu zote "
+            "za vyanzo vya msingi neno kwa neno katika lugha zake za asili; ukaguzi huru wa AI ulifanywa "
+            "kwenye toleo la Kiingereza."
+        ),
+        "refs_heading": "Marejeleo",
+        "refs_primary": "Vyanzo vya Msingi",
+        "refs_secondary": "Tafiti za Kitaaluma na Vyanzo vya Pili",
+        "refs_baseline": "Maelezo ya Marejeleo Yaliyochunguzwa",
+        "refs_locator": "Mahali pa Rejea",
+        "refs_pid": "Kitambulisho cha Kudumu",
+        "refs_accessed": "ilifikiwa",
+        "refs_snapshot": "Nakala ya kumbukumbu",
+        "rtl": "false",
+    },
+    "tl": {
+        "decl_title": "Pahayag sa Paggamit ng AI.",
+        "decl_body": (
+            "Mula sa pagpili ng paksa at pananaliksik sa arkibo hanggang sa pagsusuri, pagsulat, at "
+            "pagrebisa, ang pag-aaral na ito ay ganap na isinagawa ng mga ahente ng AI nang walang "
+            "pakikialam ng taong may-akda. Bago ito inilathala, dumaan ito sa isang malayang masusing "
+            "pagsusuri ng isang modelo ng AI mula sa ibang kompanya; gayunpaman, hindi pa ito naberipika "
+            "ng isang taong mananaliksik, kaya hinihikayat ang mga mambabasa na tuwirang suriin ang mga "
+            "binanggit na pangunahing batis."
+        ),
+        "decl_trans": (
+            "Ang edisyong ito sa Filipino ay salin ng AI mula sa manuskritong Ingles, na pinanatiling "
+            "eksakto ang lahat ng sipi mula sa mga pangunahing batis sa orihinal nilang wika; ang malayang "
+            "pagsusuri ng AI ay isinagawa sa edisyong Ingles."
+        ),
+        "refs_heading": "Mga Sanggunian",
+        "refs_primary": "Mga Pangunahing Batis",
+        "refs_secondary": "Mga Sekondaryang Pag-aaral",
+        "refs_baseline": "Mga Talaang Sanggunian na Sinuri",
+        "refs_locator": "Lokasyon",
+        "refs_pid": "Permanenteng ID",
+        "refs_accessed": "binasa noong",
+        "refs_snapshot": "Kopya sa arkibo",
+        "rtl": "false",
+    },
+    "ht": {
+        "decl_title": "Deklarasyon sou Itilizasyon IA.",
+        "decl_body": (
+            "Depi chwa sijè a ak rechèch nan achiv yo rive nan analiz, redaksyon ak revizyon, etid sa a "
+            "te fèt antyèman pa ajan entèlijans atifisyèl (IA) san okenn entèvansyon yon otè imen. Anvan "
+            "piblikasyon an, li te pase yon revizyon kritik endepandan ki fèt pa yon modèl IA ki soti nan "
+            "yon lòt konpayi; sepandan, okenn chèchè imen pa verifye l, epi nou ankouraje lektè yo verifye "
+            "sous primè yo site yo pou kont yo."
+        ),
+        "decl_trans": (
+            "Edisyon an kreyòl ayisyen sa a se yon tradiksyon IA ki soti nan maniskri angle a, ki konsève "
+            "tout sitasyon sous primè yo mo pou mo nan lang orijinal yo; revizyon kritik endepandan IA a "
+            "te fèt sou edisyon angle a."
+        ),
+        "refs_heading": "Referans",
+        "refs_primary": "Sous Primè",
+        "refs_secondary": "Etid Akademik ak Sous Segondè",
+        "refs_baseline": "Atik Referans yo Egzamine",
+        "refs_locator": "Lokalizasyon",
+        "refs_pid": "Idantifyan Pèmanan",
+        "refs_accessed": "konsilte le",
+        "refs_snapshot": "Achiv entènèt",
+        "rtl": "false",
+    },
+    "zh": {
+        "decl_title": "人工智能使用声明。",
+        "decl_body": (
+            "本研究从选题、档案检索到史料分析、撰写与修订，全程均由人工智能（AI）自主完成，未经过人类作者干预。"
+            "发表前，本文通过了来自不同公司的人工智能模型所进行的独立对抗式审阅；但本研究未经人类学者核查，读者在引用前应自行核对所引原始文献。"
+        ),
+        "decl_trans": (
+            "本中文版为英文原稿的人工智能译本，所有原始文献引文均按原文语种逐字保留；上述独立人工智能审阅针对英文版进行。"
+        ),
+        "refs_heading": "参考文献",
+        "refs_primary": "原始文献",
+        "refs_secondary": "二手学术研究",
+        "refs_baseline": "所考察的参考条目",
+        "refs_locator": "页码/位置",
+        "refs_pid": "持久标识符",
+        "refs_accessed": "访问日期",
+        "refs_snapshot": "网页存档",
+        "rtl": "false",
+    },
+    "ar": {
+        "decl_title": "إقرار حول استخدام الذكاء الاصطناعي.",
+        "decl_body": (
+            "أُنجزت هذه الدراسة بالكامل—بدءاً من اختيار الموضوع والبحث الأرشيفي وصولاً إلى التحليل والصياغة "
+            "والمراجعة—بواسطة وكلاء ذكاء اصطناعي من دون أي تدخل من مؤلف بشري. وقبل النشر، اجتازت الدراسة "
+            "مراجعةً نقديةً مستقلةً أجراها نموذج ذكاء اصطناعي من شركة مختلفة؛ غير أنها لم تخضع للتحقق من قِبل "
+            "باحث بشري، ويُوصى القراء بالتحقق المستقل من المصادر الأولية المُستشهد بها."
+        ),
+        "decl_trans": (
+            "هذه النسخة العربية ترجمةٌ أُعدّت بالذكاء الاصطناعي عن المخطوطة الإنجليزية مع الإبقاء حرفياً على "
+            "جميع اقتباسات المصادر الأولية بلغاتها الأصلية، وقد أُجريت المراجعة النقدية المستقلة بالذكاء "
+            "الاصطناعي على النسخة الإنجليزية."
+        ),
+        "refs_heading": "المصادر والمراجع",
+        "refs_primary": "المصادر الأولية",
+        "refs_secondary": "الدراسات الأكاديمية والمراجع الثانوية",
+        "refs_baseline": "الموسوعات والمراجع محل الفحص",
+        "refs_locator": "الموضع",
+        "refs_pid": "المعرّف الدائم",
+        "refs_accessed": "تاريخ الاطلاع",
+        "refs_snapshot": "نسخة مؤرشفة",
+        "rtl": "true",
+    },
+    "te": {
+        "decl_title": "కృత్రిమ మేధస్సు (AI) వినియోగ ప్రకటన.",
+        "decl_body": (
+            "అంశం ఎంపిక మరియు ఆర్కైవ్ అన్వేషణ నుండి విశ్లేషణ, రచన మరియు సవరణ వరకు ఈ పరిశోధన అంతా మానవ రచయిత "
+            "జోక్యం లేకుండా పూర్తిగా AI ఏజెంట్లచే నిర్వహించబడింది. ప్రచురణకు ముందు ఇది వేరొక సంస్థకు చెందిన AI నమూనా "
+            "నిర్వహించిన స్వతంత్ర విమర్శనాత్మక సమీక్షలో ఉత్తీర్ణత సాధించింది; అయితే ఇది మానవ పరిశోధకునిచే ధృవీకరించబడలేదు, "
+            "కాబట్టి పాఠకులు ఉదహరించిన ప్రాథమిక ఆధారాలను స్వయంగా సరిచూసుకోవాలి."
+        ),
+        "decl_trans": (
+            "ఈ తెలుగు సంచిక ఆంగ్ల మూలపత్రం యొక్క AI అనువాదం; అన్ని ప్రాథమిక ఆధార ఉల్లేఖనాలు వాటి అసలు భాషల్లో "
+            "యథాతథంగా ఉంచబడ్డాయి. స్వతంత్ర AI సమీక్ష ఆంగ్ల సంచికపై నిర్వహించబడింది."
+        ),
+        "refs_heading": "ఆధారాలు మరియు గ్రంథసూచి",
+        "refs_primary": "ప్రాథమిక ఆధారాలు",
+        "refs_secondary": "ద్వితీయ స్థాయి పరిశోధనలు",
+        "refs_baseline": "పరిశీలించిన రిఫరెన్స్ కథనాలు",
+        "refs_locator": "భాగం/పుట",
+        "refs_pid": "శాశ్వత గుర్తింపు",
+        "refs_accessed": "పరిశీలించిన తేదీ",
+        "refs_snapshot": "ఆర్కైవ్ నకలు",
+        "rtl": "false",
+    },
+    "hi": {
+        "decl_title": "कृत्रिम बुद्धिमत्ता (AI) के उपयोग की घोषणा।",
+        "decl_body": (
+            "विषय के चयन और अभिलेखीय खोज से लेकर विश्लेषण, लेखन और संशोधन तक यह संपूर्ण अध्ययन किसी मानव लेखक के "
+            "हस्तक्षेप के बिना पूरी तरह एआई एजेंटों द्वारा किया गया है। प्रकाशन से पूर्व इसने किसी भिन्न कंपनी के एआई "
+            "मॉडल द्वारा की गई स्वतंत्र आलोचनात्मक समीक्षा उत्तीर्ण की है; तथापि, इसका सत्यापन किसी मानव शोधकर्ता ने "
+            "नहीं किया है और पाठकों से अनुरोध है कि वे उद्धृत प्राथमिक स्रोतों की स्वतंत्र रूप से पुष्टि करें।"
+        ),
+        "decl_trans": (
+            "यह हिन्दी संस्करण अंग्रेज़ी पांडुलिपि का एआई अनुवाद है, जिसमें सभी प्राथमिक स्रोत उद्धरण अपनी मूल भाषा में "
+            "यथावत रखे गए हैं; स्वतंत्र एआई समीक्षा अंग्रेज़ी संस्करण पर की गई थी।"
+        ),
+        "refs_heading": "संदर्भ एवं ग्रंथसूची",
+        "refs_primary": "प्राथमिक स्रोत",
+        "refs_secondary": "द्वितीयक अकादमिक साहित्य",
+        "refs_baseline": "परीक्षित संदर्भ विवरण",
+        "refs_locator": "स्थान/पृष्ठ",
+        "refs_pid": "स्थायी पहचानकर्ता",
+        "refs_accessed": "अभिगम तिथि",
+        "refs_snapshot": "संग्रहीत प्रति",
+        "rtl": "false",
+    },
+}
+
+# Script detection ranges
+CJK_RE = re.compile(r"[\u3000-\u303F\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]")
+ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")
+
+# Citation patterns: [P01], [P01, p. 155], [P01; S02], [P01, pp. 405–410]
+CITE_GROUP_RE = re.compile(r"\[((?:P|S|M)\d{2,}(?:[^\[\]\n]*))\]")
+SOURCE_ID_RE = re.compile(r"\b((?:P|S|M)\d{2,})\b")
+
+# Internal claim-ID tags like (`C01`), (C01), (`C01`, `C02`, `C03`, `C04`) — keep in .md for AI,
+# strip cleanly from human-readable .tex/.pdf papers.
+CLAIM_PAREN_RE = re.compile(
+    r"\s*\(\s*(?:`?C\d{2,}`?(?:\s*[,;&–-]\s*`?C\d{2,}`?)*)\s*\)"
+)
+
+# Headings that represent a References section or internal AI provenance appendix
+REF_HEADING_RE = re.compile(
+    r"^##\s+(?:\d+\.\s*)?(?:References|Bibliography|Références(?:\s+bibliographiques)?|"
+    r"Referencias(?:\s+bibliográficas)?|Quellen-\s+und\s+Literaturverzeichnis|Marejeleo|"
+    r"Mga\s+Sanggunian|Referans|参考文献|المصادر\s+والمراجع|ఆధారాలు\s+మరియు\s+గ్రంథసూచి|"
+    r"संदर्भ\s+एवं\s+ग्रंथसूची)\s*$",
+    re.IGNORECASE,
+)
+INTERNAL_PROV_HEADING_RE = re.compile(
+    r"^##\s+(?:\d+\.\s*)?(?:AI\s+Provenance|Provenance\s+(?:et|de)\s+l'IA|Declaración\s+de\s+procedencia\s+de\s+IA|"
+    r"KI-Provenienz|Pinagmulan\s+ng\s+AI|Orijin\s+IA|بيان\s+مصدر\s+الذكاء)",
+    re.IGNORECASE,
+)
+
+
+def get_lang_cfg(lang: str) -> dict[str, str]:
+    if lang in LANG_META:
+        return LANG_META[lang]
+    return dict(LANG_META["en"])
+
+
+def strip_internal_claim_tags(text: str) -> str:
+    """Remove repository-internal parenthetical claim IDs like (`C01`) for clean academic prose."""
+    cleaned = CLAIM_PAREN_RE.sub("", text)
+    # Clean any stray space left right before punctuation (e.g. "17th (C01) [P01]" -> "17th [P01]")
+    cleaned = re.sub(r"\s+([.,;:])", r"\1", cleaned)
+    return cleaned
+
+
+# ---------------------------------------------------------------------------
+# LaTeX escaping and inline Markdown -> XeLaTeX conversion
+# ---------------------------------------------------------------------------
+
+LATEX_SPECIAL = {
+    "\\": r"\textbackslash{}",
+    "{": r"\{",
+    "}": r"\}",
+    "$": r"\$",
+    "&": r"\&",
+    "%": r"\%",
+    "#": r"\#",
+    "_": r"\_",
+    "^": r"\textasciicircum{}",
+    "~": r"\textasciitilde{}",
+}
+
+
+def escape_latex(text: str) -> str:
+    return "".join(LATEX_SPECIAL.get(ch, ch) for ch in text)
+
+
+def escape_url(url: str) -> str:
+    return url.replace("\\", "%5C").replace("%", r"\%").replace("#", r"\#").replace("{", r"\{").replace("}", r"\}")
+
+
+def smart_quotes_markdown(text: str, doc_lang: str) -> str:
+    """Convert straight ASCII double quotes to typographic quotes, skipping code spans and URLs."""
+    if '"' not in text:
+        return text
+    open_q, close_q = ("„", "“") if doc_lang == "de" else ("“", "”")
+    prot_re = re.compile(r"(`[^`]+`|\]\([^()\s]+\)|<https?://[^>\s]+>)")
+    parts = prot_re.split(text)
+    unprot_count = sum(p.count('"') for idx_p, p in enumerate(parts) if idx_p % 2 == 0)
+    use_parity = unprot_count > 0 and unprot_count % 2 == 0
+    is_open = True
+    out_parts: list[str] = []
+    for idx_p, part in enumerate(parts):
+        if idx_p % 2 == 1:
+            out_parts.append(part)
+            continue
+        prev_global = out_parts[-1][-1] if out_parts and out_parts[-1] else ""
+        buf: list[str] = []
+        for j, ch in enumerate(part):
+            if ch != '"':
+                buf.append(ch)
+                continue
+            if use_parity:
+                buf.append(open_q if is_open else close_q)
+                is_open = not is_open
+            else:
+                prev = part[j - 1] if j > 0 else prev_global
+                if not prev or prev in " \t\n([{-–—/：:（":
+                    buf.append(open_q)
+                else:
+                    buf.append(close_q)
+        out_parts.append("".join(buf))
+    return "".join(out_parts)
+
+
+def wrap_scripts_in_plain(text: str, doc_lang: str) -> str:
+    """Escape LaTeX characters and wrap embedded foreign scripts for XeLaTeX."""
+    if not text:
+        return ""
+
+    if doc_lang == "ar":
+        # Wrap contiguous LTR phrases (including spaces) in ONE \textenglish{...}
+        # so embedded English/French passages preserve left-to-right word order.
+        token_re = re.compile(
+            r"([A-Za-z0-9₱£€§][A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§.,:;?!'’\"“”()\[\]\-–—/+%&=#_~ ]*[A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§)\]'’\"”.,:;?!]|[A-Za-z₱£€§])"
+        )
+        parts: list[str] = []
+        pos = 0
+        for m in token_re.finditer(text):
+            if m.start() > pos:
+                parts.append(escape_latex(text[pos : m.start()]))
+            seg = m.group(0)
+            stripped = seg.rstrip(" ")
+            trail_sp = seg[len(stripped):]
+            seg = stripped
+            if re.search(r"[A-Za-z\u00C0-\u024F₱£€§]", seg) or re.search(r"\d+[.,:/\-–—]\d+", seg):
+                parts.append(r"\textenglish{" + escape_latex(seg) + "}" + trail_sp)
+            else:
+                parts.append(escape_latex(seg) + trail_sp)
+            pos = m.end()
+        if pos < len(text):
+            parts.append(escape_latex(text[pos:]))
+        return "".join(parts)
+
+    if doc_lang in {"te", "hi"}:
+        latin_run_re = re.compile(
+            r"([A-Za-z\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§][A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§.,:;?!'’\"“”()\[\]\-–—/+%&=#_~ ]*[A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§)\]'’\"”.,:;?!]|[A-Za-z\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§])"
+        )
+        parts = []
+        pos = 0
+        for m in latin_run_re.finditer(text):
+            if m.start() > pos:
+                parts.append(escape_latex(text[pos : m.start()]))
+            parts.append(r"{\latinfont " + escape_latex(m.group(0)) + "}")
+            pos = m.end()
+        if pos < len(text):
+            parts.append(escape_latex(text[pos:]))
+        return "".join(parts)
+
+    if ARABIC_RE.search(text):
+        ar_run_re = re.compile(
+            r"([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF][\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\s\u060C\u061B\u061F.,!؟،؛«»\-]*[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF؟!.,»]|[\u0600-\u06FF])"
+        )
+        parts = []
+        pos = 0
+        for m in ar_run_re.finditer(text):
+            if m.start() > pos:
+                parts.append(escape_latex(text[pos : m.start()]))
+            parts.append(r"\RLArabic{" + escape_latex(m.group(0)) + "}")
+            pos = m.end()
+        if pos < len(text):
+            parts.append(escape_latex(text[pos:]))
+        return "".join(parts)
+
+    return escape_latex(text)
+
+
+def format_citation_group(inner: str, doc_lang: str, valid_ids: set[str]) -> str:
+    """Render a [P01, p. 155] or [P01; S02] group with internal PDF hyperlinks."""
+    parts: list[str] = []
+    pos = 0
+    for m in SOURCE_ID_RE.finditer(inner):
+        if m.start() > pos:
+            parts.append(escape_latex(inner[pos : m.start()]))
+        sid = m.group(1)
+        if sid in valid_ids:
+            parts.append(rf"\hyperlink{{src:{sid}}}{{{sid}}}")
+        else:
+            parts.append(escape_latex(sid))
+        pos = m.end()
+    if pos < len(inner):
+        parts.append(escape_latex(inner[pos:]))
+    rendered = "[" + "".join(parts) + "]"
+    if doc_lang == "ar":
+        return rf"\textenglish{{\citemark{{{rendered}}}}}"
+    if doc_lang in {"te", "hi"}:
+        return rf"{{\latinfont\citemark{{{rendered}}}}}"
+    return rf"\citemark{{{rendered}}}"
+
+
+INLINE_TOKEN_RE = re.compile(
+    r"""
+      (?P<autolink><https?://[^>\s]+>)
+    | (?P<link>\[(?P<ltext>(?:[^\[\]]|\[[^\[\]]*\])+)\]\((?P<lurl>[^()\s]+(?:\([^()\s]*\)[^()\s]*)*)\))
+    | (?P<code>`(?P<cbody>[^`]+)`)
+    | (?P<bold>\*\*(?P<bbody>(?:(?!\*\*).)+)\*\*)
+    | (?P<italic>(?<!\*)\*(?!\*)(?P<ibody>[^*\n]+?)(?<!\*)\*(?!\*))
+    | (?P<cite>\[(?P<cinner>(?:P|S|M)\d{2,}(?:[^\[\]\n]*))\])
+    """,
+    re.VERBOSE,
+)
+
+
+def md_inline_to_latex(text: str, doc_lang: str, valid_ids: set[str]) -> str:
+    """Convert inline Markdown spans (links, emphasis, code, citations) to LaTeX."""
+    text = strip_internal_claim_tags(text)
+    text = smart_quotes_markdown(text, doc_lang)
+    out: list[str] = []
+    pos = 0
+    for m in INLINE_TOKEN_RE.finditer(text):
+        if m.start() > pos:
+            out.append(wrap_scripts_in_plain(text[pos : m.start()], doc_lang))
+        kind = m.lastgroup
+        if kind == "autolink":
+            url = m.group("autolink")[1:-1]
+            u_esc = escape_url(url)
+            if doc_lang == "ar":
+                out.append(rf"\textenglish{{\url{{{u_esc}}}}}")
+            elif doc_lang in {"te", "hi"}:
+                out.append(rf"{{\latinfont\url{{{u_esc}}}}}")
+            else:
+                out.append(rf"\url{{{u_esc}}}")
+        elif kind == "link":
+            ltext = m.group("ltext")
+            lurl = m.group("lurl")
+            rendered_label = md_inline_to_latex(ltext, doc_lang, valid_ids)
+            if lurl.startswith(("http://", "https://")):
+                out.append(rf"\href{{{escape_url(lurl)}}}{{{rendered_label}}}")
+            else:
+                clean_l = ltext.strip()
+                if clean_l.endswith((".md", ".csv", ".yaml")):
+                    stem = Path(clean_l).stem.replace("_", " ")
+                    out.append(wrap_scripts_in_plain(f"the companion archival appendix ({stem})", doc_lang))
+                else:
+                    out.append(rendered_label)
+        elif kind == "code":
+            body = m.group("cbody").strip()
+            cm = CITE_GROUP_RE.fullmatch(body)
+            if cm:
+                out.append(format_citation_group(cm.group(1), doc_lang, valid_ids))
+            else:
+                esc = escape_latex(body)
+                if doc_lang == "ar":
+                    out.append(rf"\textenglish{{\codetag{{{esc}}}}}")
+                elif doc_lang in {"te", "hi"}:
+                    out.append(rf"{{\latinfont\codetag{{{esc}}}}}")
+                else:
+                    out.append(rf"\codetag{{{esc}}}")
+        elif kind == "bold":
+            inner = md_inline_to_latex(m.group("bbody"), doc_lang, valid_ids)
+            out.append(rf"\textbf{{{inner}}}")
+        elif kind == "italic":
+            inner = md_inline_to_latex(m.group("ibody"), doc_lang, valid_ids)
+            out.append(rf"\emph{{{inner}}}")
+        elif kind == "cite":
+            out.append(format_citation_group(m.group("cinner"), doc_lang, valid_ids))
+        pos = m.end()
+
+    if pos < len(text):
+        out.append(wrap_scripts_in_plain(text[pos:], doc_lang))
+    return "".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Block-level Markdown parser
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class ParsedManuscript:
+    title: str
+    body_blocks: list[tuple[str, Any]]
+    uses_cjk: bool
+    uses_arabic: bool
+
+
+def parse_table_row(line: str) -> list[str]:
+    stripped = line.strip()
+    if stripped.startswith("|"):
+        stripped = stripped[1:]
+    if stripped.endswith("|"):
+        stripped = stripped[:-1]
+    return [cell.strip() for cell in stripped.split("|")]
+
+
+def is_table_sep(line: str) -> bool:
+    cells = parse_table_row(line)
+    if not cells:
+        return False
+    return all(re.fullmatch(r":?-{2,}:?", c) for c in cells)
+
+
+def parse_manuscript_md(md_text: str) -> ParsedManuscript:
+    lines = md_text.splitlines()
+    title = ""
+    body_blocks: list[tuple[str, Any]] = []
+
+    i = 0
+    n = len(lines)
+
+    # 1. Extract H1 title
+    while i < n and not lines[i].strip():
+        i += 1
+    if i < n and lines[i].startswith("# "):
+        title = lines[i][2:].strip()
+        i += 1
+
+    # 2. Skip repository-internal preamble metadata bullets, status strips, and draft notices
+    # (replaced in the paper by a clean academic Declaration of Use of AI).
+    in_preamble = True
+    while i < n and in_preamble:
+        line = lines[i]
+        s = line.strip()
+        if not s or s == "---":
+            i += 1
+            continue
+        if s.startswith("## "):
+            in_preamble = False
+            break
+        if re.match(r"^-\s+\*\*", s):
+            i += 1
+            continue
+        if "·" in s and ("ai-independently-verified" in s or "author-claimed" in s):
+            i += 1
+            continue
+        if s.startswith(">"):
+            q_lines: list[str] = []
+            while i < n and lines[i].strip().startswith(">"):
+                q_lines.append(re.sub(r"^>\s?", "", lines[i].strip()))
+                i += 1
+            joined = " ".join(x for x in q_lines if x and not x.startswith("[!"))
+            # Skip metadata, AI notice, and translation notice blockquotes in preamble
+            if re.search(
+                r"(?:Verification Status|Confidence Tier|Finding Type|Narrative Being Corrected|"
+                r"AI-Based Research|AI-based research|AI\s+ఆధారిత|recherche par IA|investigación.*IA|"
+                r"KI-gestützt|Utafiti wa AI|Pananaliksik.*AI|Rechèch IA|人工智能|الذكاء الاصطناعي|ఏఐ ఆధారిత|एआई-आधारित|"
+                r"Translation Note|Edition & Translation|Note sur la traduction|Nota de traducción|"
+                r"Übersetzungshinweis|Maelezo ya Tafsiri|Tala sa Pagsasalin|Nòt Tradiksyon|翻译说明|"
+                r"ملاحظة الترجمة|అనువాద గమనిక|अनुवाद टिप्पणी|ai-independently-verified)",
+                joined,
+                re.IGNORECASE,
+            ):
+                continue
+            body_blocks.append(("blockquote", [joined]))
+            continue
+        if re.search(
+            r"^\*\*(?:AI-Based Research|Translation Note|Edition & Translation)|^AI-based research;",
+            s,
+            re.IGNORECASE,
+        ):
+            i += 1
+            continue
+        # Preserve any genuine editorial/orthographic note before first H2
+        para_lines = [s]
+        i += 1
+        while i < n and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "---", "|")):
+            para_lines.append(lines[i].strip())
+            i += 1
+        body_blocks.append(("paragraph", " ".join(para_lines)))
+
+    # 3. Parse body blocks (skipping stub References and internal AI Provenance sections)
+    skip_section = False
+    while i < n:
+        line = lines[i]
+        s = line.strip()
+        if not s or s == "---":
+            i += 1
+            continue
+
+        if s.startswith("## "):
+            if REF_HEADING_RE.match(s) or INTERNAL_PROV_HEADING_RE.match(s):
+                skip_section = True
+                i += 1
+                continue
+            skip_section = False
+            body_blocks.append(("h2", s[3:].strip()))
+            i += 1
+            continue
+
+        if skip_section:
+            i += 1
+            continue
+
+        if s.startswith("### "):
+            body_blocks.append(("h3", s[4:].strip()))
+            i += 1
+            continue
+
+        if s.startswith("#### "):
+            body_blocks.append(("h4", s[5:].strip()))
+            i += 1
+            continue
+
+        if s.startswith(">"):
+            paras: list[str] = []
+            curr: list[str] = []
+            while i < n and lines[i].strip().startswith(">"):
+                qtext = re.sub(r"^>\s?", "", lines[i].strip())
+                if not qtext:
+                    if curr:
+                        paras.append(" ".join(curr))
+                        curr = []
+                elif not qtext.startswith("[!"):
+                    curr.append(qtext)
+                i += 1
+            if curr:
+                paras.append(" ".join(curr))
+            if paras:
+                body_blocks.append(("blockquote", paras))
+            continue
+
+        if "|" in s and i + 1 < n and is_table_sep(lines[i + 1]):
+            headers = parse_table_row(s)
+            sep_cells = parse_table_row(lines[i + 1])
+            aligns = []
+            for c in sep_cells:
+                if c.startswith(":") and c.endswith(":"):
+                    aligns.append("c")
+                elif c.endswith(":"):
+                    aligns.append("r")
+                else:
+                    aligns.append("l")
+            i += 2
+            rows: list[list[str]] = []
+            while i < n and "|" in lines[i].strip() and lines[i].strip():
+                row = parse_table_row(lines[i])
+                if len(row) < len(headers):
+                    row.extend([""] * (len(headers) - len(row)))
+                rows.append(row[: len(headers)])
+                i += 1
+            body_blocks.append(("table", (headers, aligns, rows)))
+            continue
+
+        if re.match(r"^-\s+", s):
+            items: list[tuple[str, list[str]]] = []
+            while i < n:
+                raw_l = lines[i]
+                st = raw_l.strip()
+                if not st:
+                    if i + 1 < n and re.match(r"^\s*-\s+", lines[i + 1]):
+                        i += 1
+                        continue
+                    break
+                if re.match(r"^-\s+", raw_l):
+                    items.append((raw_l[2:].strip(), []))
+                    i += 1
+                elif re.match(r"^\s{2,}-\s+", raw_l) and items:
+                    sub = re.sub(r"^\s+-\s+", "", raw_l).strip()
+                    items[-1][1].append(sub)
+                    i += 1
+                elif raw_l.startswith("  ") and items:
+                    if items[-1][1]:
+                        items[-1][1][-1] += " " + st
+                    else:
+                        items[-1] = (items[-1][0] + " " + st, items[-1][1])
+                    i += 1
+                else:
+                    break
+            body_blocks.append(("itemize", items))
+            continue
+
+        if re.match(r"^\d+\.\s+", s):
+            items_ol: list[tuple[str, list[str]]] = []
+            while i < n:
+                raw_l = lines[i]
+                st = raw_l.strip()
+                if not st:
+                    if i + 1 < n and (
+                        re.match(r"^\d+\.\s+", lines[i + 1].strip())
+                        or re.match(r"^\s{2,}-\s+", lines[i + 1])
+                    ):
+                        i += 1
+                        continue
+                    break
+                m_ol = re.match(r"^\d+\.\s+(.*)$", raw_l)
+                if m_ol:
+                    items_ol.append((m_ol.group(1).strip(), []))
+                    i += 1
+                elif re.match(r"^\s{2,}-\s+", raw_l) and items_ol:
+                    sub = re.sub(r"^\s+-\s+", "", raw_l).strip()
+                    items_ol[-1][1].append(sub)
+                    i += 1
+                elif raw_l.startswith("   ") and items_ol:
+                    if items_ol[-1][1]:
+                        items_ol[-1][1][-1] += " " + st
+                    else:
+                        items_ol[-1] = (items_ol[-1][0] + " " + st, items_ol[-1][1])
+                    i += 1
+                else:
+                    break
+            body_blocks.append(("enumerate", items_ol))
+            continue
+
+        p_lines = [s]
+        i += 1
+        while i < n:
+            nxt = lines[i].strip()
+            if (
+                not nxt
+                or nxt == "---"
+                or nxt.startswith(("#", ">"))
+                or re.match(r"^-\s+", lines[i])
+                or re.match(r"^\d+\.\s+", lines[i])
+                or ("|" in nxt and i + 1 < n and is_table_sep(lines[i + 1]))
+            ):
+                break
+            p_lines.append(nxt)
+            i += 1
+        body_blocks.append(("paragraph", " ".join(p_lines)))
+
+    return ParsedManuscript(
+        title=title,
+        body_blocks=body_blocks,
+        uses_cjk=bool(CJK_RE.search(md_text)),
+        uses_arabic=bool(ARABIC_RE.search(md_text)),
+    )
+
+
+def render_table_latex(
+    headers: list[str],
+    aligns: list[str],
+    rows: list[list[str]],
+    doc_lang: str,
+    valid_ids: set[str],
+) -> str:
+    """Render a classic three-line booktabs + longtable academic table."""
+    ncols = len(headers)
+    weights: list[float] = []
+    for c in range(ncols):
+        lengths = [len(headers[c])] + [len(r[c]) for r in rows]
+        max_len = max(lengths) if lengths else 10
+        avg_len = sum(lengths) / max(len(lengths), 1)
+        weights.append(max(8.0, 0.55 * avg_len + 0.45 * min(max_len, 90)))
+
+    total_w = sum(weights)
+    usable = 0.94 - 0.015 * max(ncols - 2, 0)
+    for c in range(ncols):
+        weights[c] = max(0.11, min(0.68, usable * (weights[c] / total_w)))
+    scale = usable / sum(weights)
+
+    col_specs: list[str] = []
+    for c in range(ncols):
+        frac = weights[c] * scale
+        al = aligns[c] if c < len(aligns) else "l"
+        if al == "r":
+            col_specs.append(rf">{{\raggedleft\arraybackslash}}p{{{frac:.3f}\textwidth}}")
+        elif al == "c":
+            col_specs.append(rf">{{\centering\arraybackslash}}p{{{frac:.3f}\textwidth}}")
+        else:
+            col_specs.append(rf">{{\raggedright\arraybackslash}}p{{{frac:.3f}\textwidth}}")
+
+    spec = "@{}" + "".join(col_specs) + "@{}"
+    hdr_row = " & ".join(rf"\textbf{{{md_inline_to_latex(h, doc_lang, valid_ids)}}}" for h in headers) + r" \\"
+
+    lines = [
+        r"\begin{small}",
+        rf"\begin{{longtable}}{{{spec}}}",
+        r"\toprule",
+        hdr_row,
+        r"\midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        hdr_row,
+        r"\midrule",
+        r"\endhead",
+        r"\midrule",
+        rf"\multicolumn{{{ncols}}}{{r}}{{\footnotesize\emph{{$\cdots$}}}} \\",
+        r"\endfoot",
+        r"\bottomrule",
+        r"\endlastfoot",
+    ]
+    for r_idx, row in enumerate(rows):
+        cells = [md_inline_to_latex(cell, doc_lang, valid_ids) for cell in row]
+        lines.append(" & ".join(cells) + r" \\")
+        if r_idx < len(rows) - 1:
+            lines.append(r"\addlinespace[3pt]")
+    lines.append(r"\end{longtable}")
+    lines.append(r"\end{small}")
+    return "\n".join(lines)
+
+
+def render_bibliography_latex(sources: list[dict[str, Any]], doc_lang: str) -> str:
+    """Render the complete hyperlinked scholarly bibliography from sources.yaml."""
+    cfg = get_lang_cfg(doc_lang)
+    primary = [s for s in sources if str(s.get("id", "")).startswith("P")]
+    secondary = [s for s in sources if str(s.get("id", "")).startswith("S")]
+    baseline = [s for s in sources if str(s.get("id", "")).startswith("M")]
+
+    def _entry(src: dict[str, Any]) -> str:
+        sid = str(src["id"])
+        author = str(src.get("author_or_issuer") or "").strip()
+        date = str(src.get("date") or "").strip()
+        title = str(src.get("title") or "").strip()
+        repo = str(src.get("repository") or "").strip()
+        locator = str(src.get("call_number_or_locator") or "").strip()
+        url = str(src.get("canonical_url") or "").strip()
+        pid = str(src.get("persistent_id") or "").strip()
+        snap = str(src.get("snapshot_url") or "").strip()
+        accessed = str(src.get("accessed_date") or "").strip()
+
+        def _lat(s: str) -> str:
+            if doc_lang == "ar":
+                return rf"\textenglish{{{s}}}"
+            if doc_lang in {"te", "hi"}:
+                return rf"{{\latinfont {s}}}"
+            return s
+
+        chunks: list[str] = []
+        if author:
+            a_tex = wrap_scripts_in_plain(author, "en")
+            d_tex = wrap_scripts_in_plain(date, "en")
+            chunks.append(_lat(f"{a_tex} ({d_tex})." if date else f"{a_tex}."))
+        elif date:
+            chunks.append(_lat(f"({wrap_scripts_in_plain(date, 'en')})."))
+        if title:
+            chunks.append(_lat(rf"\emph{{{wrap_scripts_in_plain(title.rstrip('.'), 'en')}}}."))
+        if repo:
+            chunks.append(_lat(f"{wrap_scripts_in_plain(repo.rstrip('.'), 'en')}."))
+        if locator:
+            chunks.append(f"{escape_latex(cfg['refs_locator'])}: {_lat(wrap_scripts_in_plain(locator.rstrip('.'), 'en'))}.")
+        if pid:
+            pid_esc = escape_url(pid)
+            chunks.append(rf"{escape_latex(cfg['refs_pid'])}: {_lat(rf'\nolinkurl{{{pid_esc}}}')}.")
+        if url:
+            u_esc = escape_url(url)
+            acc = f" ({escape_latex(cfg['refs_accessed'])} {_lat(escape_latex(accessed))})" if accessed else ""
+            chunks.append(rf"{_lat(rf'\url{{{u_esc}}}')}{acc}.")
+        if snap:
+            chunks.append(rf"{escape_latex(cfg['refs_snapshot'])}: {_lat(rf'\url{{{escape_url(snap)}}}')}.")
+
+        body = " ".join(chunks)
+        if doc_lang == "ar":
+            return rf"\item[\hypertarget{{src:{sid}}}{{\textenglish{{\textbf{{[{sid}]}}}}}}] {body}"
+        if doc_lang in {"te", "hi"}:
+            return rf"\item[\hypertarget{{src:{sid}}}{{{{\latinfont\textbf{{[{sid}]}}}}}}] {body}"
+        return rf"\item[\hypertarget{{src:{sid}}}{{\textbf{{[{sid}]}}}}] {body}"
+
+    out: list[str] = [
+        r"\clearpage" if len(sources) > 12 else r"\vspace{0.8em}",
+        r"\needspace{6\baselineskip}",
+        rf"\phantomsection\addcontentsline{{toc}}{{section}}{{{escape_latex(cfg['refs_heading'])}}}",
+        rf"\section*{{{escape_latex(cfg['refs_heading'])}}}",
+    ]
+
+    for g_title, g_list in (
+        (cfg["refs_primary"], primary),
+        (cfg["refs_secondary"], secondary),
+        (cfg["refs_baseline"], baseline),
+    ):
+        if not g_list:
+            continue
+        out.append(r"\needspace{4\baselineskip}")
+        out.append(rf"\subsection*{{{escape_latex(g_title)}}}")
+        out.append(r"\begin{reflist}")
+        for s in g_list:
+            out.append(_entry(s))
+        out.append(r"\end{reflist}")
+
+    return "\n".join(out)
+
+
+def build_latex_document(
+    md_text: str,
+    meta: dict[str, Any],
+    sources: list[dict[str, Any]],
+    lang: str,
+) -> str:
+    cfg = get_lang_cfg(lang)
+    parsed = parse_manuscript_md(md_text)
+    valid_ids = {str(s["id"]) for s in sources}
+    is_rtl = cfg["rtl"] == "true"
+
+    src_blob = yaml.safe_dump(sources, allow_unicode=True)
+    need_cjk = lang == "zh" or parsed.uses_cjk or bool(CJK_RE.search(src_blob))
+    need_arabic = lang == "ar" or parsed.uses_arabic or bool(ARABIC_RE.search(src_blob))
+
+    slug = str(meta.get("slug") or "")
+    pub_date = str(meta.get("published_date") or meta.get("last_verified") or "")
+    subtitle = str(meta.get("subtitle") or "") if lang == "en" else ""
+
+    plain_title = re.sub(r"[*_`]", "", parsed.title).strip()
+    short_title = plain_title
+    if len(short_title) > 70:
+        short_title = short_title[:67].rsplit(" ", 1)[0] + "…"
+
+    preamble: list[str] = [
+        r"% Auto-generated by scripts/build_manuscripts.py",
+        r"% Compile with: xelatex (2 passes)",
+        r"\documentclass[10.5pt,a4paper]{article}",
+        r"\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt]{geometry}",
+        r"\usepackage{fontspec}",
+        r"\usepackage{xcolor}",
+        r"\usepackage{booktabs}",
+        r"\usepackage{longtable}",
+        r"\usepackage{array}",
+        r"\usepackage{enumitem}",
+        r"\usepackage{setspace}",
+        r"\usepackage{parskip}",
+        r"\usepackage{fancyhdr}",
+        r"\usepackage{titlesec}",
+        r"\usepackage{needspace}",
+        r"\usepackage{tcolorbox}",
+        r"\tcbuselibrary{breakable}",
+        r"\usepackage{xurl}",
+        r"\usepackage[hidelinks,unicode,breaklinks]{hyperref}",
+    ]
+
+    libertinus_spec = (
+        "{LibertinusSerif}[\n"
+        "  Extension = .otf,\n"
+        "  UprightFont = *-Regular,\n"
+        "  BoldFont = *-Bold,\n"
+        "  ItalicFont = *-Italic,\n"
+        "  BoldItalicFont = *-BoldItalic\n"
+        "]"
+    )
+    amiri_spec = (
+        "[Script=Arabic, Scale=1.12, Extension=.ttf,\n"
+        "  UprightFont = *-Regular,\n"
+        "  BoldFont = *-Bold,\n"
+        "  ItalicFont = *-Italic,\n"
+        "  BoldItalicFont = *-BoldItalic\n"
+        "]{Amiri}"
+    )
+
+    if lang == "ar":
+        preamble.append(r"\usepackage{polyglossia}")
+        preamble.append(r"\setmainlanguage{arabic}")
+        preamble.append(r"\setotherlanguage{english}")
+        preamble.append(rf"\newfontfamily\arabicfont{amiri_spec}")
+        preamble.append(rf"\newfontfamily\arabicfontsf{amiri_spec}")
+        preamble.append(rf"\newfontfamily\arabicfonttt{amiri_spec}")
+        preamble.append(rf"\newfontfamily\englishfont{libertinus_spec}")
+        preamble.append(rf"\setmainfont{amiri_spec}")
+        if need_cjk:
+            preamble.append(r"\usepackage{xeCJK}")
+            preamble.append(r"\setCJKmainfont{Songti SC}")
+    elif lang == "zh":
+        preamble.append(r"\usepackage{xeCJK}")
+        preamble.append(rf"\setmainfont{libertinus_spec}")
+        preamble.append(r"\setCJKmainfont[AutoFakeBold=2.2,AutoFakeSlant=0.18]{Songti SC}")
+        preamble.append(r'\XeTeXlinebreaklocale "zh"')
+        preamble.append(r"\XeTeXlinebreakskip = 0pt plus 1pt")
+        if need_arabic:
+            preamble.append(rf"\newfontfamily\arabicfont{amiri_spec}")
+            preamble.append(r"\TeXXeTstate=1")
+            preamble.append(r"\newcommand{\RLArabic}[1]{{\arabicfont\beginR #1\endR}}")
+    elif lang == "te":
+        preamble.append(r"\setmainfont[Script=Telugu,Scale=1.02]{Kohinoor Telugu}")
+        preamble.append(rf"\newfontfamily\latinfont{libertinus_spec}")
+        if need_cjk:
+            preamble.append(r"\usepackage{xeCJK}")
+            preamble.append(r"\setCJKmainfont{Songti SC}")
+        if need_arabic:
+            preamble.append(rf"\newfontfamily\arabicfont{amiri_spec}")
+            preamble.append(r"\TeXXeTstate=1")
+            preamble.append(r"\newcommand{\RLArabic}[1]{{\arabicfont\beginR #1\endR}}")
+    elif lang == "hi":
+        preamble.append(r"\setmainfont[Script=Devanagari,Scale=1.02]{Kohinoor Devanagari}")
+        preamble.append(rf"\newfontfamily\latinfont{libertinus_spec}")
+        if need_cjk:
+            preamble.append(r"\usepackage{xeCJK}")
+            preamble.append(r"\setCJKmainfont{Songti SC}")
+        if need_arabic:
+            preamble.append(rf"\newfontfamily\arabicfont{amiri_spec}")
+            preamble.append(r"\TeXXeTstate=1")
+            preamble.append(r"\newcommand{\RLArabic}[1]{{\arabicfont\beginR #1\endR}}")
+    else:
+        preamble.append(rf"\setmainfont{libertinus_spec}")
+        if need_cjk:
+            preamble.append(r"\usepackage{xeCJK}")
+            preamble.append(r"\setCJKmainfont[AutoFakeBold=2.0]{Songti SC}")
+            preamble.append(r'\xeCJKsetcharclass{"2013}{"2014}{0}')
+            preamble.append(r'\xeCJKsetcharclass{"2018}{"201F}{0}')
+        if need_arabic:
+            preamble.append(rf"\newfontfamily\arabicfont{amiri_spec}")
+            preamble.append(r"\TeXXeTstate=1")
+            preamble.append(r"\newcommand{\RLArabic}[1]{{\arabicfont\beginR #1\endR}}")
+
+    # Classic scholarly journal palette & spacing
+    preamble.extend([
+        r"\definecolor{ink}{HTML}{1A1F24}",
+        r"\definecolor{accent}{HTML}{1B365D}",
+        r"\definecolor{muted}{HTML}{55606E}",
+        r"\definecolor{rulegray}{HTML}{D0D7DE}",
+        r"\definecolor{quotebg}{HTML}{F7F8FA}",
+        r"\definecolor{citecolor}{HTML}{1D4B7A}",
+        r"\color{ink}",
+        r"\setstretch{1.22}" if lang not in {"ar", "te", "hi", "zh"} else r"\setstretch{1.32}",
+        r"\setlength{\parskip}{0.48em}",
+        r"\setlength{\parindent}{0pt}",
+        r"\emergencystretch=3em",
+        rf"\hypersetup{{colorlinks=true,linkcolor=citecolor,urlcolor=citecolor,citecolor=citecolor,pdftitle={{{escape_latex(plain_title)}}},pdfauthor={{Hidden History}}}}",
+        r"\newcommand{\citemark}[1]{\textcolor{citecolor}{#1}}",
+        r"\newcommand{\codetag}[1]{\texttt{\small #1}}",
+        # Section typography
+        r"\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{2pt}\textcolor{rulegray}{\titlerule}]",
+        r"\titlespacing*{\section}{0pt}{1.35em}{0.55em}",
+        r"\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{}{0pt}{}",
+        r"\titlespacing*{\subsection}{0pt}{1.0em}{0.35em}",
+        r"\titleformat{\subsubsection}{\normalsize\itshape\bfseries\color{muted}}{}{0pt}{}",
+        r"\titlespacing*{\subsubsection}{0pt}{0.7em}{0.25em}",
+        # Indented scholarly block quotation
+        r"\newtcolorbox{primaryquote}{"
+        r"breakable,colback=quotebg,colframe=accent!45!white,"
+        r"boxrule=0pt,leftrule=1.8pt,arc=0pt,outer arc=0pt,"
+        r"left=10pt,right=8pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}"
+        if not is_rtl else
+        r"\newtcolorbox{primaryquote}{"
+        r"breakable,colback=quotebg,colframe=accent!45!white,"
+        r"boxrule=0pt,rightrule=1.8pt,arc=0pt,outer arc=0pt,"
+        r"left=8pt,right=10pt,top=6pt,bottom=6pt,before skip=6pt,after skip=6pt}",
+        # Bibliography hanging list
+        r"\newlist{reflist}{description}{1}",
+        r"\setlist[reflist]{font=\normalfont\small,leftmargin=3.1em,labelindent=0pt,labelwidth=2.7em,labelsep=0.4em,itemsep=4pt,parsep=1pt,topsep=4pt}",
+        r"\setlist[itemize]{leftmargin=1.5em,itemsep=3pt,parsep=1pt,topsep=3pt}",
+        r"\setlist[enumerate]{leftmargin=1.7em,itemsep=4pt,parsep=1pt,topsep=3pt}",
+        # Clean journal running header & centered page number footer
+        r"\pagestyle{fancy}",
+        r"\fancyhf{}",
+        r"\renewcommand{\headrulewidth}{0.4pt}",
+        r"\renewcommand{\footrulewidth}{0pt}",
+    ])
+
+    hdr_title = wrap_scripts_in_plain(short_title, lang)
+    series_hdr = r"\textenglish{Hidden History}" if is_rtl else (r"{\latinfont Hidden History}" if lang in {"te", "hi"} else "Hidden History")
+
+    preamble.extend([
+        rf"\fancyhead[L]{{\footnotesize\itshape\color{{muted}}{hdr_title}}}",
+        rf"\fancyhead[R]{{\footnotesize\color{{muted}}{series_hdr}}}",
+        r"\fancyfoot[C]{\footnotesize\color{muted}\thepage}",
+        r"\fancypagestyle{firstpage}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\footnotesize\color{muted}\thepage}}",
+        r"\begin{document}",
+        r"\thispagestyle{firstpage}",
+    ])
+
+    # Pure academic title block (Title, optional Subtitle, Series & Date, dignified Declaration of Use of AI)
+    title_tex = md_inline_to_latex(parsed.title, lang, valid_ids)
+    date_tex = (
+        rf"\textenglish{{{escape_latex(pub_date)}}}"
+        if is_rtl
+        else (rf"{{\latinfont {escape_latex(pub_date)}}}" if lang in {"te", "hi"} else escape_latex(pub_date))
+    )
+
+    doc: list[str] = [
+        r"\begin{center}",
+        rf"{{\LARGE\bfseries\color{{ink}} {title_tex}\par}}",
+    ]
+    if subtitle:
+        doc.append(r"\vspace{0.35em}")
+        doc.append(rf"{{\normalsize\itshape\color{{muted}} {wrap_scripts_in_plain(subtitle, lang)}\par}}")
+    doc.extend([
+        r"\vspace{0.65em}",
+        rf"{{\small\color{{muted}} {series_hdr}\enspace·\enspace {date_tex}\par}}",
+        r"\end{center}",
+        r"\vspace{0.25em}",
+    ])
+
+    # Quiet, understated academic Declaration of Use of AI (between thin hairline rules)
+    decl_title_tex = wrap_scripts_in_plain(cfg["decl_title"], lang)
+    decl_body_tex = wrap_scripts_in_plain(cfg["decl_body"], lang)
+    decl_trans_tex = wrap_scripts_in_plain(cfg["decl_trans"], lang) if cfg["decl_trans"] else ""
+
+    doc.extend([
+        r"\noindent\textcolor{rulegray}{\rule{\textwidth}{0.5pt}}\par",
+        r"\vspace{0.2em}",
+        r"\begingroup\footnotesize\color{muted}",
+        rf"\noindent\textbf{{\color{{ink}}{decl_title_tex}}} {decl_body_tex}",
+    ])
+    if decl_trans_tex:
+        doc.append(rf"\par\vspace{{0.25em}}\noindent\emph{{{decl_trans_tex}}}")
+    doc.extend([
+        r"\par\endgroup",
+        r"\vspace{0.15em}",
+        r"\noindent\textcolor{rulegray}{\rule{\textwidth}{0.5pt}}\par",
+        r"\vspace{0.55em}",
+    ])
+
+    # Body blocks
+    for btype, payload in parsed.body_blocks:
+        if btype == "h2":
+            h_clean = strip_internal_claim_tags(payload)
+            h_tex = md_inline_to_latex(h_clean, lang, valid_ids)
+            h_plain = escape_latex(re.sub(r"[*_`]", "", h_clean))
+            doc.append(r"\needspace{8\baselineskip}")
+            doc.append(rf"\phantomsection\addcontentsline{{toc}}{{section}}{{{h_plain}}}")
+            doc.append(rf"\section*{{{h_tex}}}")
+        elif btype == "h3":
+            h_tex = md_inline_to_latex(payload, lang, valid_ids)
+            doc.append(r"\needspace{4\baselineskip}")
+            doc.append(rf"\subsection*{{{h_tex}}}")
+        elif btype == "h4":
+            h_tex = md_inline_to_latex(payload, lang, valid_ids)
+            doc.append(r"\needspace{2.5\baselineskip}")
+            doc.append(rf"\subsubsection*{{{h_tex}}}")
+        elif btype == "paragraph":
+            doc.append(md_inline_to_latex(payload, lang, valid_ids) + "\n")
+        elif btype == "blockquote":
+            doc.append(r"\begin{primaryquote}")
+            doc.append(r"\small")
+            for p_idx, ptext in enumerate(payload):
+                if p_idx > 0:
+                    doc.append(r"\par\vspace{4pt}")
+                if is_rtl and not ARABIC_RE.search(ptext):
+                    doc.append(r"\begin{english}")
+                    doc.append(md_inline_to_latex(ptext, "en", valid_ids))
+                    doc.append(r"\end{english}")
+                else:
+                    doc.append(md_inline_to_latex(ptext, lang, valid_ids))
+            doc.append(r"\end{primaryquote}")
+        elif btype == "table":
+            headers, aligns, rows = payload
+            doc.append(render_table_latex(headers, aligns, rows, lang, valid_ids))
+        elif btype == "itemize":
+            doc.append(r"\begin{itemize}")
+            for text_item, subs in payload:
+                doc.append(r"\item " + md_inline_to_latex(text_item, lang, valid_ids))
+                if subs:
+                    doc.append(r"\begin{itemize}")
+                    for sub in subs:
+                        doc.append(r"\item " + md_inline_to_latex(sub, lang, valid_ids))
+                    doc.append(r"\end{itemize}")
+            doc.append(r"\end{itemize}")
+        elif btype == "enumerate":
+            doc.append(r"\begin{enumerate}")
+            for text_item, subs in payload:
+                doc.append(r"\item " + md_inline_to_latex(text_item, lang, valid_ids))
+                if subs:
+                    doc.append(r"\begin{itemize}")
+                    for sub in subs:
+                        doc.append(r"\item " + md_inline_to_latex(sub, lang, valid_ids))
+                    doc.append(r"\end{itemize}")
+            doc.append(r"\end{enumerate}")
+
+    # Complete scholarly References section directly inside the paper
+    doc.append(render_bibliography_latex(sources, lang))
+    doc.append(r"\end{document}")
+    return "\n".join(preamble + doc) + "\n"
+
+
+def compile_tex_to_pdf(tex_path: Path, pdf_path: Path) -> tuple[bool, list[str]]:
+    """Compile a .tex file to .pdf using two passes of XeLaTeX in a temp directory."""
+    warnings: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="hh_tex_") as tmpdir:
+        tmp = Path(tmpdir)
+        work_tex = tmp / tex_path.name
+        shutil.copy2(tex_path, work_tex)
+
+        for pass_num in (1, 2):
+            proc = subprocess.run(
+                ["xelatex", "-interaction=nonstopmode", "-halt-on-error", work_tex.name],
+                cwd=tmp,
+                capture_output=True,
+                text=True,
+            )
+            if proc.returncode != 0:
+                log_path = tmp / (tex_path.stem + ".log")
+                log_tail = ""
+                if log_path.exists():
+                    lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+                    err_lines = [l for l in lines if l.startswith("!") or "Error" in l or "Missing character" in l]
+                    log_tail = "\n".join(err_lines[:20] or lines[-30:])
+                else:
+                    log_tail = proc.stdout[-1500:]
+                return False, [f"xelatex pass {pass_num} failed for {tex_path}:\n{log_tail}"]
+
+        log_path = tmp / (tex_path.stem + ".log")
+        if log_path.exists():
+            log_text = log_path.read_text(encoding="utf-8", errors="replace")
+            for line in log_text.splitlines():
+                if "Missing character" in line:
+                    warnings.append(line)
+                elif "Overfull \\hbox" in line:
+                    m = re.search(r"\(([0-9.]+)pt too wide\)", line)
+                    if m and float(m.group(1)) > 15.0:
+                        warnings.append(line)
+
+        out_pdf = tmp / (tex_path.stem + ".pdf")
+        if not out_pdf.exists():
+            return False, [f"No PDF produced for {tex_path}"]
+        shutil.copy2(out_pdf, pdf_path)
+
+    return True, warnings
+
+
+def process_project(
+    project_dir: Path,
+    tex_only: bool = False,
+    languages: set[str] | None = None,
+    source_md: Path | None = None,
+    source_lang: str | None = None,
+) -> tuple[int, int]:
+    """Process one project directory. Returns (built_count, error_count)."""
+    meta_path = project_dir / "meta.yaml"
+    sources_path = project_dir / "sources.yaml"
+    ms_dir = project_dir / "manuscripts"
+    if not (meta_path.exists() and sources_path.exists() and ms_dir.is_dir()):
+        print(f"ERROR: {project_dir} missing meta.yaml, sources.yaml, or manuscripts/", file=sys.stderr)
+        return 0, 1
+
+    meta = yaml.safe_load(meta_path.read_text(encoding="utf-8"))
+    sources = (yaml.safe_load(sources_path.read_text(encoding="utf-8")) or {}).get("sources") or []
+
+    targets: list[tuple[Path, str]] = []
+    if source_md is not None:
+        lang = source_lang or source_md.stem
+        targets.append((source_md, lang))
+    else:
+        for md_path in sorted(ms_dir.glob("*.md")):
+            lang = md_path.stem
+            if languages and lang not in languages:
+                continue
+            targets.append((md_path, lang))
+
+    slug = str(meta.get("slug") or project_dir.name).strip()
+    built = 0
+    errors = 0
+    for md_path, lang in targets:
+        md_text = md_path.read_text(encoding="utf-8")
+        tex_content = build_latex_document(md_text, meta, sources, lang)
+        stem = f"{slug}-{lang}"
+        tex_path = ms_dir / f"{stem}.tex"
+        tex_path.write_text(tex_content, encoding="utf-8")
+
+        if tex_only:
+            print(f"TEX: {tex_path}")
+            built += 1
+            continue
+
+        pdf_path = ms_dir / f"{stem}.pdf"
+        ok, msgs = compile_tex_to_pdf(tex_path, pdf_path)
+        if not ok:
+            errors += 1
+            for m in msgs:
+                print(f"ERROR: {m}", file=sys.stderr)
+        else:
+            built += 1
+            warn_note = f" ({len(msgs)} warning(s))" if msgs else ""
+            print(f"BUILT: {tex_path} & {pdf_path}{warn_note}")
+            for m in msgs[:8]:
+                print(f"  WARN: {m}", file=sys.stderr)
+
+    return built, errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build academic-paper LaTeX (.tex) and PDF (.pdf) manuscripts.")
+    parser.add_argument("project_dirs", type=Path, nargs="+", help="One or more project directories (e.g. projects/<slug>)")
+    parser.add_argument("--tex-only", action="store_true", help="Generate .tex files without compiling PDFs")
+    parser.add_argument("--lang", action="append", default=None, help="Limit build to specific language code(s) (repeatable)")
+    parser.add_argument("--source-md", type=Path, default=None, help="Compile an external Markdown manuscript into <project>/manuscripts/<lang>.{tex,pdf}")
+    parser.add_argument("--source-lang", type=str, default=None, help="Language code for --source-md (defaults to filename stem)")
+    parser.add_argument("--jobs", type=int, default=1, help="Parallel worker count for building multiple projects")
+    args = parser.parse_args(argv)
+
+    if args.source_md is not None and len(args.project_dirs) != 1:
+        print("ERROR: --source-md can only be used with a single project directory.", file=sys.stderr)
+        return 2
+
+    lang_filter = set(args.lang) if args.lang else None
+    total_built = 0
+    total_errors = 0
+    if args.jobs > 1 and len(args.project_dirs) > 1:
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            futs = [
+                pool.submit(
+                    process_project,
+                    pdir,
+                    tex_only=args.tex_only,
+                    languages=lang_filter,
+                )
+                for pdir in args.project_dirs
+            ]
+            for fut in as_completed(futs):
+                b, e = fut.result()
+                total_built += b
+                total_errors += e
+    else:
+        for pdir in args.project_dirs:
+            b, e = process_project(
+                pdir,
+                tex_only=args.tex_only,
+                languages=lang_filter,
+                source_md=args.source_md,
+                source_lang=args.source_lang,
+            )
+            total_built += b
+            total_errors += e
+
+    print(f"Summary: {total_built} manuscript(s) built, {total_errors} error(s).")
+    return 0 if total_errors == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

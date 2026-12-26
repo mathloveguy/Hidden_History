@@ -19,6 +19,8 @@ time_period:
 languages:
   manuscripts:
     - "en"
+    - "zh"
+    - "fr"
   primary_sources:
     - "en"
     - "fr"
@@ -31,7 +33,7 @@ tags:
   - "Qing China"
   - "public finance"
 
-version: "1.0.0"
+version: "1.1.0"
 published_date: "2026-12-24"
 last_verified: "2026-12-24"
 verification_summary: "Round 1 (2026-12-24, Gemini Helium (XHigh), Google) gave PASS WITH MINOR REVISIONS on v0.1.0. Round 2 (2026-12-24, Gemini Helium (Medium), Google) verified v0.1.1 with verdict PASS (ai-independently-verified)."

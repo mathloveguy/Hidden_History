@@ -49,3 +49,10 @@ This study corrects a footnoted quotation. It does not show how the words reache
 - **Attribution & Licenses:** [evidence/ATTRIBUTION.md](evidence/ATTRIBUTION.md)
 - **Verification Report:** [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md)
 - **Revision & Audit History:** [CHANGELOG.md](CHANGELOG.md)
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1906-denshawai-cromer-quotation-en.pdf](manuscripts/1906-denshawai-cromer-quotation-en.pdf) · [manuscripts/1906-denshawai-cromer-quotation-en.tex](manuscripts/1906-denshawai-cromer-quotation-en.tex) *(canonical verified edition)*
+- **العربية (`ar`):** [manuscripts/1906-denshawai-cromer-quotation-ar.pdf](manuscripts/1906-denshawai-cromer-quotation-ar.pdf) · [manuscripts/1906-denshawai-cromer-quotation-ar.tex](manuscripts/1906-denshawai-cromer-quotation-ar.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*

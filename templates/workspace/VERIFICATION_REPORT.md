@@ -7,6 +7,7 @@
 - **Round:** 1
 - **Audit Date:** YYYY-MM-DD
 - **Draft Version Audited:** `<version and timestamp>`
+- **Review Inputs:** <file counts and manifest SHA-256 at intake, changes or additions at close, and pages inspected from any additions>
 - **Drafting Model(s):** `<exact model names and companies>`
 - **Verifier Model:** `<exact model name; must come from a different company than every drafting model>`
 - **Final Verdict:** `PASS` | `PASS WITH MINOR REVISIONS` | `FAIL / REWORK`

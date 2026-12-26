@@ -32,3 +32,11 @@ The older records inspected do not support a toll of 300,000. They do not fix th
 - [manuscripts/en.md](manuscripts/en.md)
 - [sources.md](sources.md) and [sources.yaml](sources.yaml)
 - [claims.yaml](claims.yaml), [meta.yaml](meta.yaml)
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1839-coringa-cyclone-death-toll-en.pdf](manuscripts/1839-coringa-cyclone-death-toll-en.pdf) · [manuscripts/1839-coringa-cyclone-death-toll-en.tex](manuscripts/1839-coringa-cyclone-death-toll-en.tex) *(canonical verified edition)*
+- **తెలుగు (`te`):** [manuscripts/1839-coringa-cyclone-death-toll-te.pdf](manuscripts/1839-coringa-cyclone-death-toll-te.pdf) · [manuscripts/1839-coringa-cyclone-death-toll-te.tex](manuscripts/1839-coringa-cyclone-death-toll-te.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*
+- **हिन्दी (`hi`):** [manuscripts/1839-coringa-cyclone-death-toll-hi.pdf](manuscripts/1839-coringa-cyclone-death-toll-hi.pdf) · [manuscripts/1839-coringa-cyclone-death-toll-hi.tex](manuscripts/1839-coringa-cyclone-death-toll-hi.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*

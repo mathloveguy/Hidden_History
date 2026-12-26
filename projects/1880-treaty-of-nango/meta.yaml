@@ -16,7 +16,10 @@ time_period:
   end_year: 1881
   label: "Nango negotiations and Saint-Louis counterproposal (1880–1881)"
 languages:
-  manuscripts: ["en"]
+  manuscripts:
+    - "en"
+    - "fr"
+    - "ar"
   primary_sources: ["fr", "ar", "en"]
   secondary_sources: ["en", "fr", "pt"]
 tags:
@@ -29,7 +32,7 @@ tags:
   - "bafoulabe"
   - "bilingual-treaties"
   - "colonial-diplomacy"
-version: "1.0.0"
+version: "1.1.0"
 published_date: "2026-12-26"
 last_verified: "2026-12-26"
 verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.2, 2026-12-26) after one FAIL / REWORK round. The repository author has not verified this AI-based research."

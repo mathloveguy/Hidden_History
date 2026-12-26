@@ -25,3 +25,11 @@ The 1884 Ministry edition gives readers three columns, all printed in French. Th
 - [Clause comparison and letter](translations/P01_nango_key_clauses.md) · [Negotiations, signature and seal](translations/P02_ahmadou_seal_and_footnote.md)
 - [Preamble and sixteen articles in CSV](evidence/nango_three_way_clause_matrix.csv) · [Attribution](evidence/ATTRIBUTION.md)
 - [Annotated bibliography](sources.md) · [Source registry](sources.yaml)
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1880-treaty-of-nango-en.pdf](manuscripts/1880-treaty-of-nango-en.pdf) · [manuscripts/1880-treaty-of-nango-en.tex](manuscripts/1880-treaty-of-nango-en.tex) *(canonical verified edition)*
+- **Français (`fr`):** [manuscripts/1880-treaty-of-nango-fr.pdf](manuscripts/1880-treaty-of-nango-fr.pdf) · [manuscripts/1880-treaty-of-nango-fr.tex](manuscripts/1880-treaty-of-nango-fr.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*
+- **العربية (`ar`):** [manuscripts/1880-treaty-of-nango-ar.pdf](manuscripts/1880-treaty-of-nango-ar.pdf) · [manuscripts/1880-treaty-of-nango-ar.tex](manuscripts/1880-treaty-of-nango-ar.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*

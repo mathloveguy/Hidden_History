@@ -49,3 +49,11 @@ The corrected figure is not a death toll. It counts people reported killed as ar
 - **Structured Evidence & Attribution:** [evidence/](evidence/ATTRIBUTION.md)
 - **Verification Report:** [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md)
 - **Revision & Audit History:** [CHANGELOG.md](CHANGELOG.md)
+
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/1920-haiti-casualty-addition-error-en.pdf](manuscripts/1920-haiti-casualty-addition-error-en.pdf) · [manuscripts/1920-haiti-casualty-addition-error-en.tex](manuscripts/1920-haiti-casualty-addition-error-en.tex) *(canonical verified edition)*
+- **Kreyòl ayisyen (`ht`):** [manuscripts/1920-haiti-casualty-addition-error-ht.pdf](manuscripts/1920-haiti-casualty-addition-error-ht.pdf) · [manuscripts/1920-haiti-casualty-addition-error-ht.tex](manuscripts/1920-haiti-casualty-addition-error-ht.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*
+- **Français (`fr`):** [manuscripts/1920-haiti-casualty-addition-error-fr.pdf](manuscripts/1920-haiti-casualty-addition-error-fr.pdf) · [manuscripts/1920-haiti-casualty-addition-error-fr.tex](manuscripts/1920-haiti-casualty-addition-error-fr.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)*

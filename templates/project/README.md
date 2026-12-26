@@ -34,7 +34,10 @@
 
 ## Reading Guide & Files in This Study
 
-- **Full Manuscript (English):** [manuscripts/en.md](manuscripts/en.md)
+- **Academic Paper (Human-Readable PDF & LaTeX):**
+  - English: `manuscripts/<slug>-en.pdf` · `manuscripts/<slug>-en.tex`
+  - *(Add localized editions for relevant country/source languages: `manuscripts/<slug>-<iso-code>.pdf` · `manuscripts/<slug>-<iso-code>.tex`)*
+- **Canonical Manuscript (Markdown, for AI & GitHub):** [manuscripts/en.md](manuscripts/en.md)
 - **Annotated Bibliography:** [sources.md](sources.md) (machine-readable: [sources.yaml](sources.yaml))
 - **Claim-to-Evidence Graph (AI & Web):** [claims.yaml](claims.yaml)
 - **Structured Metadata:** [meta.yaml](meta.yaml)

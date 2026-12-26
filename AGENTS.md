@@ -29,8 +29,11 @@ Read this document alongside [WORKFLOW.md](WORKFLOW.md) and [METHODOLOGY.md](MET
 ## 2. Language Rules
 
 - **Public repository files** (`README.md`, `PROJECTS.md`, `projects/**`, `templates/**`): **English** by default.
+- **Dual-audience manuscripts**:
+  - `projects/<slug>/manuscripts/en.md` is the canonical verified **English** Markdown manuscript for AI consumption and GitHub browsing (keep `.md` in English; do not add localized `.md` editions unless explicitly needed).
+  - Every published project MUST include publication-grade, human-readable **LaTeX and PDF academic papers** (`manuscripts/<slug>-en.tex`, `manuscripts/<slug>-en.pdf`) with a complete, self-contained **References / Bibliography** section directly inside the paper (built from `en.md` + `sources.yaml` via `scripts/build_manuscripts.py`—never a stub saying "See `../sources.md`").
+  - For projects involving non-English-speaking countries or non-English primary source/official languages, include faithful localized human-readable papers (`manuscripts/<slug>-<iso-code>.tex` and `manuscripts/<slug>-<iso-code>.pdf`) in the relevant country and source-region languages, preserving all primary-source quotations verbatim and clearly noting in the Declaration of Use of AI that the localized edition is an AI translation of the English edition. Do **not** generate Korean editions by default unless the project itself centers on Korean-language sources.
 - **Primary source excerpts**: Always include **verbatim original language and script** alongside English translation.
-- **Optional localized manuscripts**: Add `projects/<slug>/manuscripts/<iso-code>.md` only when relevant to the source region's community/language. Do **not** generate Korean editions by default unless the project itself centers on Korean-language sources.
 - **Local planning (`plans/`), `human_action_requests.md` entries & maintainer chat**: **Korean** (when communicating with the founder). Write outreach email drafts in the recipient's language, with a Korean summary.
 
 ---
@@ -90,6 +93,7 @@ Before copying `workspace/<slug>/drafts/` into `projects/<slug>/`:
 - [ ] Nothing except status fields, dates, and audit notes changed after the verifier issued `PASS`.
 - [ ] `projects/<slug>/README.md` displays the verification badge, finding type, confidence tier, and the AI-research/non-author-verified notice.
 - [ ] Every `[P##]` / `[S##]` / `[M##]` citation in `manuscripts/*.md` resolves to an entry in `sources.yaml`; every online source has a real URL + snapshot/persistent ID, and every offline source has a full bibliographic locator.
+- [ ] Human-readable academic papers (`manuscripts/<slug>-en.tex` + `manuscripts/<slug>-en.pdf`, plus `manuscripts/<slug>-<iso-code>.tex` + `manuscripts/<slug>-<iso-code>.pdf` for relevant non-English countries/source languages) are built via `python3 scripts/build_manuscripts.py projects/<slug>` with a complete self-contained bibliography, zero TeX/glyph errors, and no stray auxiliary files; `meta.yaml` `languages.manuscripts` lists all manuscript edition languages.
 - [ ] `evidence/ATTRIBUTION.md` documents open/PD licenses for all included assets (if `evidence/` exists).
 - [ ] `python3 scripts/check_quotes.py workspace/<slug>/drafts` has been run, and every `FUZZY` / `UNMATCHED` item has been resolved or visually verified against the original scan.
 - [ ] `python3 scripts/validate_project.py projects/<slug> --mode published --compare-draft workspace/<slug>/drafts --check-git` passes with zero errors.

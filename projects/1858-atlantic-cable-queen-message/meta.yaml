@@ -24,6 +24,7 @@ time_period:
 languages:
   manuscripts:
     - "en"
+    - "fr"
   primary_sources:
     - "en"
   secondary_sources: []
@@ -34,7 +35,7 @@ tags:
   - "communications-history"
   - "1858"
 
-version: "1.0.0"
+version: "1.1.0"
 published_date: "2026-12-24"
 last_verified: "2026-12-24"
 verification_summary: "Round 1 (2026-12-24, Gemini Helium (XHigh), Google) returned FAIL / REWORK on v0.1.0 (uninspectable source P05). Round 2 (2026-12-24, Gemini Helium (Medium), Google) verified revised v0.1.1 with verdict PASS (ai-independently-verified)."
