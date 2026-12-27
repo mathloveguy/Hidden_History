@@ -1,0 +1,14 @@
+# Changelog, Audit Record & Errata
+
+All substantive changes, independent verification outcomes, external disputes, and corrections are logged transparently here.
+
+---
+
+## [1.0.0] - 2026-12-27
+### Published (`ai-independently-verified`)
+- Promoted after Stage 5 Independent Adversarial Review (`PASS`, round 2, audited version 0.2.0).
+- **Models:** Drafted by Google Gemini Helium (XHigh); revised by OpenAI GPT-6 (Codex). Verified in both rounds by Anthropic Claude Sonnet 5.6.
+- **Earlier Rounds:** Round 1 (0.1.4): `FAIL / REWORK` (two major items: a missed 1872 dictionary entry for "tsunami" and an omitted 2008 study of the word; five minor items).
+- **Known Limitations:** The full text of Cartwright & Nakamura (2008) was not accessible (only what was read is cited), and newspapers of July 1896 were not inspected.
+- **Localized edition:** The Japanese paper is an AI translation (Anthropic Claude) of the verified English edition and was not independently audited.
+- **Disclaimer:** Independently verified by an isolated AI verifier; not verified by any human.

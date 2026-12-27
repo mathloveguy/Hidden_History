@@ -29,6 +29,7 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 
 | Slug | Title | Region & Era | Papers (PDF) | Type | Verification Status | Confidence Tier | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [1896-meiji-sanriku-death-toll-and-tsunami](projects/1896-meiji-sanriku-death-toll-and-tsunami/) | Sanriku in 1896 and the competing accounts of the tsunami | Japan (1896) | [en](projects/1896-meiji-sanriku-death-toll-and-tsunami/manuscripts/1896-meiji-sanriku-death-toll-and-tsunami-en.pdf) · [ja](projects/1896-meiji-sanriku-death-toll-and-tsunami/manuscripts/1896-meiji-sanriku-death-toll-and-tsunami-ja.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-27 |
 | [1885-berlin-act-articles-34-35](projects/1885-berlin-act-articles-34-35/) | Coastal Notice and Inland Claims in the Berlin General Act | West Africa & Europe (1885–1892) | [en](projects/1885-berlin-act-articles-34-35/manuscripts/1885-berlin-act-articles-34-35-en.pdf) · [fr](projects/1885-berlin-act-articles-34-35/manuscripts/1885-berlin-act-articles-34-35-fr.pdf) · [de](projects/1885-berlin-act-articles-34-35/manuscripts/1885-berlin-act-articles-34-35-de.pdf) | Type A | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1865-morant-bay-casualty-double-count](projects/1865-morant-bay-casualty-double-count/) | Counting the Dead after Morant Bay | Jamaica (1865–1866) | [en](projects/1865-morant-bay-casualty-double-count/manuscripts/1865-morant-bay-casualty-double-count-en.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1839-humen-opium-jin-kilograms](projects/1839-humen-opium-jin-kilograms/) | Humen, 1839: a total in jin, a chest count, and one Wikipedia sentence | Guangdong, China (1839) | [en](projects/1839-humen-opium-jin-kilograms/manuscripts/1839-humen-opium-jin-kilograms-en.pdf) · [zh](projects/1839-humen-opium-jin-kilograms/manuscripts/1839-humen-opium-jin-kilograms-zh.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
@@ -50,6 +51,11 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 ---
 
 ## Project Summaries
+
+### [1896-meiji-sanriku-death-toll-and-tsunami](projects/1896-meiji-sanriku-death-toll-and-tsunami/) — Sanriku in 1896 and the competing accounts of the tsunami
+*`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-27)*
+
+Hepburn’s 1872 dictionary records the Japanese word tsunami, ruling out coinage for the 1896 disaster; Scidmore used it in English that September. NOAA and the English Wikipedia disaster list give 27,122 deaths. Yamashita connects the same figure in Japanese works to an Iwate estimate of 24 June and documents revised figures totaling 21,959. The change in Iwate leaves 12 of the difference unexplained, and linked NOAA records differ by 4,000 in their total injury fields.
 
 ### [1885-berlin-act-articles-34-35](projects/1885-berlin-act-articles-34-35/) — Coastal Notice and Inland Claims in the Berlin General Act
 *`Type A` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*

@@ -1,0 +1,55 @@
+slug: "1896-meiji-sanriku-death-toll-and-tsunami"
+title: "Sanriku in 1896 and the competing accounts of the tsunami"
+subtitle: "English word history and the documentary basis of two death tolls"
+
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "CORROBORATED-SYNTHESIS"
+
+regions:
+  - "East Asia"
+countries_modern:
+  - "Japan"
+time_period:
+  start_year: 1611
+  end_year: 1896
+  label: "June 1896, with a comparison to a 1911 print concerning the 1611 earthquake"
+
+languages:
+  manuscripts: ["en", "ja"]
+  primary_sources:
+    - "ja"
+    - "en"
+  secondary_sources:
+    - "ja"
+    - "en"
+
+tags:
+  - "Meiji Sanriku"
+  - "tsunami"
+  - "Japan"
+  - "Sunpu-ki"
+  - "NOAA"
+  - "casualty statistics"
+  - "historical seismology"
+
+version: "1.0.0"
+published_date: "2026-12-27"
+last_verified: "2026-12-27"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.0, 2026-12-27) after one FAIL / REWORK round. The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "Gemini Helium (XHigh), Google"
+    - "OpenAI GPT-6 (Codex)"
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+
+summary: >
+  Hepburn’s 1872 dictionary records the Japanese word tsunami, ruling out
+  coinage for the 1896 disaster. Scidmore used it in English that September.
+  NOAA and the English Wikipedia disaster list give 27,122 deaths. Yamashita
+  connects the same figure in Japanese works to an Iwate estimate of 24 June
+  and documents revised figures totaling 21,959.
+  The change in Iwate leaves 12 of the difference unexplained. Linked NOAA records
+  agree on 9,247 injuries but their total injury fields differ by 4,000.
