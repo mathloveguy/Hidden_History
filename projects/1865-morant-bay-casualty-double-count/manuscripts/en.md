@@ -6,6 +6,8 @@
 - **Confidence Tier:** `DIRECT-PRIMARY`
 - **Edition Language:** English (`en`)
 
+> **AI-Based Research Notice** — AI agents researched and wrote this study. An independent AI verifier from a different company (`Claude Sonnet 5.6`, Anthropic) audited version 0.2.1 and issued `PASS` on 2026-12-27 (`ai-independently-verified`; see `VERIFICATION_REPORT.md` and `CHANGELOG.md`). The repository author has not verified it and assumes no responsibility for its accuracy. Two wording fixes requested in the last round were applied by a model from the verifier's own company and re-checked by that verifier only. Corrections are welcome.
+
 ## 1. Executive summary
 
 One word changes the apparent death toll of the suppression at Morant Bay. In a November 2026 revision, English Wikipedia says soldiers killed 439 Black Jamaicans directly, then describes the arrest and subsequent execution of “354 more” [M01]. The Jamaica Royal Commission counted the 354 within its 439. The summary table adds up even though two local figures in the narrative fall short of their combined entry by two. Adding the figures would count the executions twice [P01] [P04]. The correction concerns the commission’s arithmetic. How many people died beyond its knowledge remains open.
