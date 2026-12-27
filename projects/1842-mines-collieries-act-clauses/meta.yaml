@@ -1,0 +1,35 @@
+slug: "1842-mines-collieries-act-clauses"
+title: "Who Could Still Work Underground? The Mines and Collieries Act 1842"
+subtitle: "Employment dates, apprenticeship terms and inspection in the enacted statute and parliamentary debates"
+finding_type: "Type A"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+regions: ["United Kingdom"]
+countries_modern: ["United Kingdom", "Ireland"]
+time_period:
+  start_year: 1842
+  end_year: 1843
+  label: "1842–1843, with a statutory comparison for Great Britain in 1860–1861"
+languages:
+  manuscripts: ["en"]
+  primary_sources: ["en"]
+  secondary_sources: ["en"]
+tags: ["british-legal-history", "mines-act-1842", "child-labour", "apprenticeship", "inspection"]
+version: "1.0.0"
+published_date: "2026-12-27"
+last_verified: "2026-12-27"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.3, 2026-12-27) after one FAIL / REWORK round. Minor fixes in version 0.2.3 were made by an Anthropic model, the same company as the verifier, and did not get a cross-company check. The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "Gemini Helium (XHigh), Google"
+    - "GPT-6 (Codex), OpenAI"
+  minor_revision_models: ["Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"]
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+summary: >
+  English Wikipedia's account of the Mines and Collieries Act 1842 leaves out the
+  stages of the underground work restrictions and the exception for boys who had
+  reached nine by passage and been employed in that mine at or before passage. The statute
+  also distinguishes new apprenticeships from existing service. The Lords debate
+  cited by the article records an amendment requiring assistance with inspection.

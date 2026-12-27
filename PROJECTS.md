@@ -29,6 +29,7 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 
 | Slug | Title | Region & Era | Papers (PDF) | Type | Verification Status | Confidence Tier | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [1842-mines-collieries-act-clauses](projects/1842-mines-collieries-act-clauses/) | Who Could Still Work Underground? The Mines and Collieries Act 1842 | United Kingdom (1842) | [en](projects/1842-mines-collieries-act-clauses/manuscripts/1842-mines-collieries-act-clauses-en.pdf) | Type A | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1885-bombay-burmah-hluttaw-blunder](projects/1885-bombay-burmah-hluttaw-blunder/) | The 60,000-Rupee Discrepancy in the 1885 Bombay-Burmah Payment Order | Burma (1885) | [en](projects/1885-bombay-burmah-hluttaw-blunder/manuscripts/1885-bombay-burmah-hluttaw-blunder-en.pdf) · [my](projects/1885-bombay-burmah-hluttaw-blunder/manuscripts/1885-bombay-burmah-hluttaw-blunder-my.pdf) | Type C | `ai-independently-verified` | `PROVISIONAL-HYPOTHESIS` | 2026-12-27 |
 | [1863-iglesia-compania-fire-toll](projects/1863-iglesia-compania-fire-toll/) | Counting the dead in Santiago’s 1863 church fire | Santiago, Chile (1863) | [en](projects/1863-iglesia-compania-fire-toll/manuscripts/1863-iglesia-compania-fire-toll-en.pdf) · [es](projects/1863-iglesia-compania-fire-toll/manuscripts/1863-iglesia-compania-fire-toll-es.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1896-meiji-sanriku-death-toll-and-tsunami](projects/1896-meiji-sanriku-death-toll-and-tsunami/) | Sanriku in 1896 and the competing accounts of the tsunami | Japan (1896) | [en](projects/1896-meiji-sanriku-death-toll-and-tsunami/manuscripts/1896-meiji-sanriku-death-toll-and-tsunami-en.pdf) · [ja](projects/1896-meiji-sanriku-death-toll-and-tsunami/manuscripts/1896-meiji-sanriku-death-toll-and-tsunami-ja.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-27 |
@@ -53,6 +54,11 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 ---
 
 ## Project Summaries
+
+### [1842-mines-collieries-act-clauses](projects/1842-mines-collieries-act-clauses/) — Who Could Still Work Underground? The Mines and Collieries Act 1842
+*`Type A` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*
+
+The Act's exclusion of women, girls and young boys from underground work depended on dated tests of age and prior employment in a particular mine, so two children of the same age could face different rules. The apprenticeship clause sets no parish test. The study compares a popular reference account with the statute, the Lords debates of July and August 1842 and reported workers' arguments; it does not measure compliance.
 
 ### [1885-bombay-burmah-hluttaw-blunder](projects/1885-bombay-burmah-hluttaw-blunder/) — The 60,000-Rupee Discrepancy in the 1885 Bombay-Burmah Payment Order
 *`Type C` · `PROVISIONAL-HYPOTHESIS` · `ai-independently-verified` (published 2026-12-27)*

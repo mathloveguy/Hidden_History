@@ -1,0 +1,212 @@
+claims:
+- id: C01
+  core: true
+  statement: The 1842 Act barred underground employment of women and girls and permission for work or presence for
+    work in stages. Passage excepted those employed in that mine or colliery at or before passage. Three calendar
+    months later the prohibition reached all under eighteen at passage. On 1 March 1843 it reached all females and
+    a parallel rule covered boys under ten except those already nine or older at passage and employed in that particular
+    mine at or before passage.
+  mainstream_contrast: The infobox date is a real commencement date. The lead and Results omit the later stages
+    and the exception to the boys’ rule.
+  verification_status: "ai-independently-verified"
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P01
+    locator: Printed [1161]–1163 and 1165, PDF 1–3 and 5, I–II, VII, XIV
+    note: Passage was 10 August 1842. Covered female indentures for the under-eighteen cohort became void three
+      calendar months later, then the other covered female indentures, contracts and engagements in March. VII preserves
+      surface employment under the preceding provisions. XIV defines owner.
+  - source_id: P02
+    locator: Commons, 22 June, cols. 426–428, n224–225
+    note: Ashley proposed ten for entry, restricted alternate days up to thirteen and continuation for current workers
+      who had reached nine.
+  - source_id: P03
+    locator: Lords, 14 July, cols. 107–111, n67–69
+    note: Devon recalled thirteen, proposed March and declined to press the limit on working time.
+  - source_id: P09
+    locator: Lords, 25 July, cols. 585–587, n306–307
+    note: Failed proposals on female timing. Mount Cashel moved for twelve. Hatherton described a demand for nine.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: Cols. 102–104, n64–65
+    note: The correspondence raises doubts about authority to compromise.
+  - source_id: P07
+    locator: Cols. 1096–1097, n561–562
+    note: Lambton presents a competing understanding of the meeting.
+  - source_id: S01
+    locator: Printed pp. 196 n. 366, 197 n. 371 and 199 nn. 376–377
+    note: Kirby uses the March date, reports a Yorkshire preference for eight and cites Heesom on northern proposals.
+  - source_id: S02
+    locator: Printed pp. 242–244, PDF 7–9
+    note: Different starting ages and different accounts of negotiating authority. Neither establishes who wrote
+      the proviso.
+  - source_id: M01
+    locator: Infobox and note a, lead, Results items 1–2
+    note: Documents the summary only.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.3 (2026-12-27)."
+- id: C02
+  core: true
+  statement: IV sets no parish test. From passage it forbids taking a covered apprentice under ten or for more than
+    eight years, subject to the specified trades and occasional service below as well as above ground. Contrary
+    future indentures are void. Discharge at eighteen and nullity of the articles apply to persons already serving
+    under articles within any mine or colliery on attaining that age.
+  mainstream_contrast: The parish example does not expressly exclude other apprentices. It leaves the distinction
+    between age at binding, term length and discharge unstated.
+  verification_status: "ai-independently-verified"
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P01
+    locator: Printed pp. 1162–1163, PDF 2–3, IV
+    note: Persons bound or liable to be called on to work or otherwise occupied within a mine or colliery. The trade
+      exception names a mason, joiner, engine wright or other mechanic. A new term of eight years from age twelve
+      meets the two numerical tests in IV.
+  - source_id: P02
+    locator: Commons, 22 June, col. 428, n225
+    note: Committee agreed to clause 3 against apprenticeship for mine work.
+  - source_id: P03
+    locator: Lords, 14 July, cols. 109–112, n68–69
+    note: Working time is now the third clause. Devon proposed apprenticeship limits and illustrated a start at
+      ten. Hatherton raised existing service.
+  counter_or_nuance_sources:
+  - source_id: P01
+    locator: Printed pp. [1161]–1163, PDF 1–3, I and VII
+    note: Separate voiding rules cover female arrangements. Above-ground employment is saved from the preceding
+      sections.
+  - source_id: P02
+    locator: Commons, 22 June, col. 424, n223
+    note: R. Scott challenged claims concerning pauper apprentices.
+  - source_id: S01
+    locator: Printed pp. 118 n. 204, 278–279 and 286–287
+    note: Kirby discusses limits on local recruitment figures and summarises binding ages before addressing parish
+      apprentices.
+  - source_id: M01
+    locator: Results item 3, note 7
+    note: Documents the highlighted group only.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.3 (2026-12-27)."
+- id: C03
+  core: true
+  statement: The Lords agreed to an inspection amendment on 25 July after concerns over management inquiries. On
+    1 August they agreed to an express duty to supply means of inspection. The Commons accepted the amendments on
+    6 August. Enacted III makes appointments discretionary and requires assistance and reporting.
+  mainstream_contrast: The summary of weakening omits the access amendment recorded in the very debate cited after
+    the third-reading sentence.
+  verification_status: "ai-independently-verified"
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P09
+    locator: Lords, 25 July, cols. 587–588, n307
+    note: Londonderry withdrew his motion in favour of Wharncliffe’s. Skelmersdale raised descent. Agreement appears
+      at 588 without the full adopted wording.
+  - source_id: P06
+    locator: Lords, 1 August, cols. 891–893, n459–460
+    note: Conditional refusal by Londonderry, Campbell’s suggestion, Wharncliffe’s altered language, agreement and
+      passage.
+  - source_id: P07
+    locator: Commons, 6 August, col. 1101, n564
+    note: The Commons agreed to the amendments.
+  - source_id: P01
+    locator: Printed pp. [1161]–1162, PDF 1–2, date and I–III
+    note: I–II qualify presence by purpose. Under III a Principal Secretary of State may appoint. Appointees can
+      examine day or night and inquire into matters within the Act. Owners or occupiers, or their agents, must supply
+      the means. Reports cover proceedings, workers’ condition and observance.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: Lords, 14 July, col. 102, n64
+    note: Ashley had distinguished compliance from mine discipline in the reported 8 July letter.
+  - source_id: P07
+    locator: Commons, 6 August, cols. 1094–1095 and 1097–1101, n560–564
+    note: Ashley criticised the impact on the bill but urged acceptance. Graham defended its principles. Peel defended
+      access for purposes other than work.
+  - source_id: S01
+    locator: Printed pp. 201, 207 n. 399, 208–209 and 211–212
+    note: Kirby interprets the change as a setback for Londonderry. He discusses limited implementation, dangers,
+      income losses, regional differences in observance of the age restriction and external visits.
+  - source_id: S02
+    locator: Printed pp. 259–262, PDF 24–27
+    note: Heesom discusses contrary advice, earlier reporting on mines as well as workers and managerial concerns. No direct
+      check of his annotated bills.
+  - source_id: M01
+    locator: Lords paragraph and note 5
+    note: The reference follows the sentence on third reading.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.3 (2026-12-27)."
+- id: C04
+  core: false
+  statement: The 1842 statute attaches different conditions to penalties for unlawful employment or presence, age
+    misrepresentation, control of machinery moving people and payment of wages in prohibited places.
+    The penalty in VIII is £20–£50 per offence. The later Great Britain
+    provisions distinguish the date of the new age restriction from general commencement and single out
+    steam equipment in the specified cases.
+  mainstream_contrast: The Results list does not detail sanctions or machinery. The infobox names the 1860 amendment.
+  verification_status: "ai-independently-verified"
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P01
+    locator: Printed p. 1163, PDF 3, V–VI
+    note: £5–£10 per person unlawfully employed or allowed to be there. Under VI the employer’s relief is discretionary
+      and a parent or natural guardian faces up to forty shillings on conviction for wilfully misrepresenting age
+      under the stated conditions.
+  - source_id: P01
+    locator: Printed pp. 1163–1164, PDF 3–4, VIII–XII
+    note: The owner must observe the male fifteen-plus rule in the specified person-moving cases. IX assigns charge
+      for an animal-powered windlass or gin. X–XII cover ineffective wage payments, recovery and £5–£10 per offence.
+  - source_id: P10
+    locator: Chapter XCIX, VIII, printed p. 837, PDF 867
+    note: The 1842 collection prints the entire winding provision on one page. It gives the maximum of £50
+      and minimum of £20 per offence. This is another printing of the same enactment as P01.
+  - source_id: P01
+    locator: Printed pp. 1164–1166, PDF 4–6, XIII–XIV and XVI–XVII
+    note: Conditional substitution upon the statutory findings, broad definitions, complaint period and division
+      of levied penalties, costs and charges subject to local and Scottish qualifications.
+  - source_id: P08
+    locator: Printed pp. 677–678 and 685, PDF 1–2 and 9, I–V and XXX–XXXI
+    note: Passage 28 August 1860, general commencement 31 December 1860. After 1 July 1861 the rule for boys under
+      twelve excepted those who had attained ten by passage and had been employed at or before passage in the same
+      or another mine or colliery. Separate literacy or attendance certification for boys over ten but under twelve.
+      IV specifies males eighteen or older in charge of steam equipment and associated tackle moving persons in
+      the cases of 1842 VIII.
+  counter_or_nuance_sources:
+  - source_id: P01
+    locator: Printed pp. 1163–1164, VIII–IX
+    note: Damage obscures the end of the upper amount and the catchword in this scan. The £20 minimum is clear
+      on p. 1164. IX alone does not prove liability.
+  - source_id: M01
+    locator: Infobox amendments field and Results
+    note: The scope of the later statute must be checked separately.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.3 (2026-12-27)."
+- id: C05
+  core: false
+  statement: Parliamentary reports preserve differing positions, including a letter signed Wm. Plant in print opposing
+    the bill in its then form and an address attributed to colliers near Burton-on-Trent supporting the plan submitted
+    to the Commons.
+  mainstream_contrast: The reference article mentions workers’ accounts in the inquiry context. These additional
+    texts concern reactions to the bill.
+  verification_status: "ai-independently-verified"
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P09
+    locator: Lords, 25 July, cols. 578–582, n302–304
+    note: Speech marked approximate. Plant recounts early work, family earnings and instruction. The signature and
+      addressee are in col. 582.
+  - source_id: P07
+    locator: Commons, 6 August, cols. 1094–1096, n560–561
+    note: Ashley’s selection includes an address printed at 1095. The following petition is separate.
+  - source_id: P02
+    locator: Commons, 22 June, col. 423, n223
+    note: The Speaker refused receipt of the address of thanks. Ashley read a separate address on behalf of 500
+      miners whose position is not specified there.
+  - source_id: P04
+    locator: Lords, 14 July, col. 99, n63
+    note: Whitley support and grouped opposition to parts from Churwell miners with Inverness kirk session members
+      and others.
+  - source_id: P05
+    locator: Lords, 19 July, cols. 316–317, n171–172
+    note: Two petitions from working women in certain Stirlingshire mines and collieries are described as against
+      the bill. The presenter gives his own reasons.
+  counter_or_nuance_sources:
+  - source_id: S01
+    locator: Printed pp. 118 table 17 and 200
+    note: Geographical concentration in the Lords petitions prevents treating the counts as a poll.
+  - source_id: M01
+    locator: Inquiry paragraph before the Lords discussion
+    note: Documents a different use of workers’ experiences.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.2.3 (2026-12-27)."
