@@ -1,0 +1,31 @@
+slug: "1885-berlin-act-articles-34-35"
+title: "Coastal Notice and Inland Claims in the Berlin General Act"
+subtitle: "Articles 34 and 35 in the 1885 gazette and the language of a Liberian boundary dispute in 1892"
+finding_type: "Type A"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+regions: ["West Africa", "Europe"]
+countries_modern: ["Liberia", "Côte d’Ivoire", "Germany", "United States", "United Kingdom", "France"]
+time_period:
+  start_year: 1885
+  end_year: 1892
+  label: "The Berlin General Act and the 1892 correspondence"
+languages:
+  manuscripts: ["en", "fr", "de"]
+  primary_sources: ["fr", "de", "en"]
+  secondary_sources: ["en"]
+tags: ["Berlin Conference", "Liberia", "protectorates", "hinterland", "effective occupation"]
+version: "1.0.0"
+published_date: "2026-12-27"
+last_verified: "2026-12-27"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.1, 2026-12-27) after one FAIL / REWORK round. Minor fixes in version 0.2.1 were made by an Anthropic model, the same company as the verifier, and did not get a cross-company check. The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models: ["OpenAI GPT-6 (Codex)"]
+  minor_revision_models: ["Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"]
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+summary: >
+  A revision of English Wikipedia attributes permission to claim the interior to Article 34.
+  The Berlin General Act directs notification for specified coastal acts and defines a duty of sufficient authority in occupied coastal territories.
+  Correspondence about Liberia in 1892 shows how officials argued for inland expansion.

@@ -1,0 +1,85 @@
+claims:
+  - id: "C01"
+    core: true
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    statement: >
+      Article 34 directs a power taking specified new coastal possessions or assuming a protectorate there to notify other signatories so that they can advance their own claims if appropriate. It states no procedure for ratifying individual claims and supplies no express inland permission conditioned on showing adjacent occupation.
+    mainstream_contrast: >
+      Revision 1351681605 (29 April 2026, M02) discussed hinterland theory citing Herbst alone and did not mention Article 34. The next revision, 1352953299 (7 May 2026, M03), added the Article 34 permission sentence and a Minawi reference alongside Herbst. M01's General Act paragraph associates continent-wide notice with recognition, and its last paragraph on effective occupation attributes the conditional inland permission to Article 34. The lead and other passages acknowledge coastal limits and competing readings. The account of the protocols also describes a compromise allowing inland expansion from a coastal base (note 49), a distinct claim about the negotiations. The notes identify references, without assigning the sentence to a particular writer.
+    baseline_sources:
+      - source_id: "M02"
+        locator: "Revision 1351681605, Principle of effective occupation, final paragraph and note 41"
+      - source_id: "M03"
+        locator: "Revision 1352953299, Principle of effective occupation, final paragraph and notes 47–48"
+      - source_id: "M01"
+        locator: "Revision 1393183405, General Act, paragraph beginning Another outcome, and Principle of effective occupation, compromise and final paragraph, notes 49 and 52–53"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. 215, 243–244, Chapter VI heading and Article 34, both columns"
+        note: "Read all alternatives, the place reference, notification recipients and final purpose clause."
+    counter_or_nuance_sources:
+      - source_id: "S01"
+        locator: "pp. 29–31"
+        note: "Uzoigwe connects notice with ratification, spheres of influence and an expansive hinterland interpretation. He sees substantial partition at Berlin."
+      - source_id: "P03"
+        locator: "pp. 229–230, instruction 806"
+        note: "A coast-to-interior argument was available to an official seeking to defend Liberia."
+      - source_id: "S02"
+        locator: "Appendix I, p. 315, Article 34"
+        note: "Parallel English version of the same agreement."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.1 (2026-12-27)."
+
+  - id: "C02"
+    core: true
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    statement: >
+      Article 35 requires sufficient authority in occupied coastal territories to secure respect for acquired rights and, where applicable, freedom of trade and transit under the stipulated conditions. It fixes no inland depth and does not separately name protectorates.
+    mainstream_contrast: >
+      M01's General Act passage describes authority throughout the territory, a possible inference about reach. The first paragraph on effective occupation recognizes a coastal limitation. The final paragraph says Article 35 did not apply fully to the African hinterlands at the time of the conference.
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. 243–244, Chapter VI, both articles"
+        note: "Compare the express reference to protection in Article 34 with occupied territories and the final conditions in Article 35."
+    counter_or_nuance_sources:
+      - source_id: "S02"
+        locator: "Appendix I, printed p. 315, Article 35"
+        note: "The English text retains coastal scope and conditional commercial and transit freedoms."
+      - source_id: "S03"
+        locator: "pp. 166–169, especially pp. 167–168"
+        note: "Gurmendi discusses Craven's protection and occupation distinction and subsequent claims to possession."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.1 (2026-12-27)."
+
+  - id: "C03"
+    core: true
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    statement: >
+      In the 1892 correspondence, Blaine discussed notification under Article 34 and qualified US non-acquiescence. Foster linked coastal occupancy with expansion and Blyden proposed tying the reach and pace of expansion to a racially defined class of migrants. Neither expansion argument expressly invokes Article 34.
+    mainstream_contrast: >
+      M01 acknowledges negotiated hinterland claims. These documents distinguish the textual basis of a notice from separate practical arguments for expansion in a single controversy.
+    supporting_sources:
+      - source_id: "P05"
+        locator: "Document 124, p. 170, opening two paragraphs"
+        note: "Desprez invokes Article 34 for the coastal stretch between the Lahon and the Cavally."
+      - source_id: "P06"
+        locator: "Document 125, p. 171, opening two paragraphs"
+        note: "Patenôtre invokes Article 34 for further protectorate treaties with Ivory Coast chiefs."
+      - source_id: "P04"
+        locator: "Document 119, pp. 165–167"
+        note: "Blaine’s report, US accession and ratification reservation, and exception for Liberian consent. The note references on p. 165 are reversed relative to the dates on pp. 170–171."
+      - source_id: "P03"
+        locator: "Document 176, pp. 229–230"
+        note: "Foster invokes exploration, the hinterland doctrine, long coastal occupancy and his claim that Liberia founded Africa’s first independent government. He doubts an Anglo-French agreement to hem Liberia in. The 6 January date on p. 229 differs from 26 January on pp. 165, 167 and 171."
+      - source_id: "P02"
+        locator: "Document 178, pp. 231–233, particularly Blyden's own enclosure on p. 232"
+        note: "Blyden describes small but continuing Black migration from the United States and prospects of much greater numbers. Invoking qualified US acceptance of the Brussels conference’s action, he ties the extent and pace of expansion to arrivals of Black people from the Western Hemisphere whom he considers civilised. He advocates effective control over local groups he sees as racially akin to the migrants for the sake of commerce, civilisation and regular government, especially favouring expansion where European spheres lack effective occupation."
+    counter_or_nuance_sources:
+      - source_id: "P02"
+        locator: "pp. 231–232, covering letter, compared with pp. 232–233"
+        note: "Lincoln reports Blyden’s account that Samadu disputed the French protectorate claim because the 1887 and 1889 agreements had been misinterpreted to him as giving France only certain trading rights. These are distinct from Liberia’s treaties. This is indirect evidence of an objection. Neither writer speaks for the inland communities."
+      - source_id: "P01"
+        locator: "pp. 243–244"
+        note: "The chapter does not determine this particular dispute."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.1 (2026-12-27)."
