@@ -29,6 +29,7 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 
 | Slug | Title | Region & Era | Papers (PDF) | Type | Verification Status | Confidence Tier | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [1863-iglesia-compania-fire-toll](projects/1863-iglesia-compania-fire-toll/) | Counting the dead in Santiago’s 1863 church fire | Santiago, Chile (1863) | [en](projects/1863-iglesia-compania-fire-toll/manuscripts/1863-iglesia-compania-fire-toll-en.pdf) · [es](projects/1863-iglesia-compania-fire-toll/manuscripts/1863-iglesia-compania-fire-toll-es.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1896-meiji-sanriku-death-toll-and-tsunami](projects/1896-meiji-sanriku-death-toll-and-tsunami/) | Sanriku in 1896 and the competing accounts of the tsunami | Japan (1896) | [en](projects/1896-meiji-sanriku-death-toll-and-tsunami/manuscripts/1896-meiji-sanriku-death-toll-and-tsunami-en.pdf) · [ja](projects/1896-meiji-sanriku-death-toll-and-tsunami/manuscripts/1896-meiji-sanriku-death-toll-and-tsunami-ja.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-27 |
 | [1885-berlin-act-articles-34-35](projects/1885-berlin-act-articles-34-35/) | Coastal Notice and Inland Claims in the Berlin General Act | West Africa & Europe (1885–1892) | [en](projects/1885-berlin-act-articles-34-35/manuscripts/1885-berlin-act-articles-34-35-en.pdf) · [fr](projects/1885-berlin-act-articles-34-35/manuscripts/1885-berlin-act-articles-34-35-fr.pdf) · [de](projects/1885-berlin-act-articles-34-35/manuscripts/1885-berlin-act-articles-34-35-de.pdf) | Type A | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1865-morant-bay-casualty-double-count](projects/1865-morant-bay-casualty-double-count/) | Counting the Dead after Morant Bay | Jamaica (1865–1866) | [en](projects/1865-morant-bay-casualty-double-count/manuscripts/1865-morant-bay-casualty-double-count-en.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
@@ -51,6 +52,11 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 ---
 
 ## Project Summaries
+
+### [1863-iglesia-compania-fire-toll](projects/1863-iglesia-compania-fire-toll/) — Counting the dead in Santiago’s 1863 church fire
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*
+
+Two English accounts put deaths in Santiago’s 1863 church fire above 2,500. A newspaper’s running total of 1,719 refers to missing people. An 1864 revision of the same press list yields 1,663. Incomplete local returns yield 766. The records examined do not establish a minimum above 2,500.
 
 ### [1896-meiji-sanriku-death-toll-and-tsunami](projects/1896-meiji-sanriku-death-toll-and-tsunami/) — Sanriku in 1896 and the competing accounts of the tsunami
 *`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-27)*

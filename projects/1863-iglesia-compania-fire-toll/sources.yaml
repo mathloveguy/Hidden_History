@@ -1,0 +1,310 @@
+sources:
+- id: P01
+  tier: Tier 1
+  type: chronicle
+  title: Resúmen histórico del gran incendio de la Compañía
+  author_or_issuer: Unsigned compilation, Nicasio Ezquerra, editor
+  date: '1863'
+  language: es
+  repository: Biblioteca Nacional de Chile, Memoria Chilena
+  call_number_or_locator: 2nd ed., Valparaíso, Librería Española de Nicasio Ezquerra. Title leaf and pp. 34–37, 41–42, 47 (PDF pp. 1, 33–36, 40–41, 46).
+  canonical_url: https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0054414.pdf
+  persistent_id: BN MC0054414 (sistema 15301)
+  license_status: Nineteenth-century text. Brief quotations and data only. No scan redistributed.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: The compilers address readers shortly after the fire, advertise relief on the title page and defend Catholic observance in the closing discussion. They claim to correct press material and report a police figure obtained
+    after the first edition. Their access to the underlying police return is unclear. The catalogue names Casanova, while M02 associates the book with Vicuña Mackenna. The title does not assign the lists to either man. The
+    roll places 11 beside both an initial group and the later Lobo entry. The closing 1,717 is a printed figure.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: P02
+  tier: Tier 1
+  type: chronicle
+  title: Relación del incendio de la Compañía acaecido el 8 de diciembre de 1863
+  author_or_issuer: Unsigned compilation, Imprenta del Ferrocarril
+  date: '1864'
+  language: es
+  repository: Biblioteca Nacional de Chile, Memoria Chilena
+  call_number_or_locator: Santiago, Imprenta del Ferrocarril. Title and Advertencia (PDF pp. 1, 3–4), pp. 108–119 (PDF pp. 112–123), 121–137 (PDF pp. 124–140), index (PDF p. 141).
+  canonical_url: https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0052656.pdf
+  persistent_id: BN MC0052656 (sistema 15306)
+  license_status: Nineteenth-century text. Brief quotations and data only. No scan redistributed.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: The preface promises a reliable account to an interested public. Editors distinguish corrected press lists from the official returns available by publication. District officers report residents with differing detail.
+    These are printed versions, with grouping, uncertain identifications and potential overlap. The volume contains material by Casanova and Vicuña Mackenna. Its title assigns neither the compilation nor its lists to an individual.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: P03
+  tier: Tier 2
+  type: chronicle
+  title: Episodios chilenos. El incendio de la Iglesia de la Compañía el 8 de diciembre de 1863
+  author_or_issuer: Daniel Riquelme
+  date: '1893'
+  language: es
+  repository: Biblioteca Nacional de Chile, Memoria Chilena
+  call_number_or_locator: Santiago de Chile, Imprenta Cervantes. Title (PDF p. 7), first roster page immediately before p. 178 and p. 178 (PDF pp. 181–182).
+  canonical_url: https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0073072.pdf
+  persistent_id: BN MC0073072 (sistema 269792)
+  license_status: Memoria Chilena classifies this item as Patrimonio cultural común. No scan redistributed.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: A retrospective narrative for Chilean readers reproduces much of the wording and order of earlier print. Useful for the interpretation of names in the later list. Its agreement cannot establish independent knowledge
+    of family composition.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: P04
+  tier: Tier 1
+  type: newspaper
+  title: Terrific Tragedy in Chili.
+  author_or_issuer: The New-York Times, correspondents and editorial staff
+  date: '1864-01-18'
+  language: en
+  repository: The New-York Times, facsimile hosted by Fran Solar
+  call_number_or_locator: Vol. XIII, no. 3843, front page, cols. 1–3 and 6 counting from the left (single-page PDF).
+  canonical_url: https://www.fransolar.com/wp-content/uploads/2024/08/NewYorkTimes_18Jan1864.pdf
+  persistent_id: Vol. XIII, issue 3843, p. 1. Host post GUID https://www.fransolar.com/?p=2643
+  license_status: Nineteenth-century text. Brief quotations and data only. No scan redistributed.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Santiago and Panama letters appear with editorial matter for US readers. Columns 1 and 3 describe the month of Mary. The Santiago letter distinguishes a published list from identifications of bodies. The Panama writer
+    draws on Chilean papers and encloses a list of 2,074 people reported burned. The later notice of 2,074 names likely refers to the same enclosure. No basis to equate this with the list reported from Santiago. The reproduction
+    has uneven text quality. The headline looks reset relative to the body. Use the masthead for dating.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: P05
+  tier: Tier 1
+  type: correspondence
+  title: Mr. Nelson to Mr. Seward.
+  author_or_issuer: Thomas H. Nelson
+  date: '1863-12-16'
+  language: en
+  repository: US Department of State, Office of the Historian
+  call_number_or_locator: Papers Relating to Foreign Affairs, Accompanying the Annual Message of the President to the Second Session Thirty-eighth Congress, Part IV. Dispatch no. 117, Santiago de Chili, pp. 168–169.
+  canonical_url: https://history.state.gov/historicaldocuments/frus1864p4/d121
+  persistent_id: FRUS frus1864p4, document d121
+  license_status: US government historical text. Brief quotations only.
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  notes: Nelson reports the fire and his own actions to the US secretary of state. He had personal access to the scene. He attributes the estimates to the church secretary and hospital records and cautions that official statistics
+    had yet to appear. The dispatch supplies no individual register. Date is that of the letter. The printed dispatch uses May for the month of observance while placing its close on 8 December. Compare P04, cols. 1 and 3.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: P06
+  tier: Tier 2
+  type: monograph
+  title: Historia del templo de la Compañía de Santiago de Chile y de su incendio acaecido el 8 de diciembre de 1863
+  author_or_issuer: Mariano Casanova
+  date: '1871'
+  language: es
+  repository: Biblioteca Nacional de Chile, Memoria Chilena
+  call_number_or_locator: Valparaíso, Imprenta del Mercurio de Tornero y Letelier. Title and preliminary remarks (PDF pp. 2–3, 5–6), § VII, pp. 47–48 (PDF pp. 45–46).
+  canonical_url: https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0056654.pdf
+  persistent_id: BN MC0056654 (sistema 15330)
+  license_status: Nineteenth-century text. Brief quotations and data only. No scan redistributed.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: A priest appointed to an archbishop’s commission writes for a later readership and describes corrections to an earlier account. His discussion of the inquiry and competing counts is unusually explicit about uneven
+    recovery, press duplication and delayed deaths. His skepticism about higher figures is an assessment. He supplies no complete hospital follow-up.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: P07
+  tier: Tier 2
+  type: court_record
+  title: El Cuerpo de Bomberos de Santiago, 1863–1900
+  author_or_issuer: Ismael Valdés Vergara, reproducing a Santiago judicial decision of 18 July 1864
+  date: '1900'
+  language: es
+  repository: Biblioteca Nacional de Chile, Memoria Chilena
+  call_number_or_locator: Valparaíso, Barra y Compañía, Litografía e Imprenta Sud-Americana. Discussion and decision, pp. 41–43 (PDF pp. 40–42).
+  canonical_url: https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0054366.pdf
+  persistent_id: BN MC0054366 (sistema 311350)
+  license_status: Memoria Chilena classifies this item as Patrimonio cultural común. No scan redistributed.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: This history of the fire brigade presents the text of an inquiry for later readers. The decision addresses origin and responsibility and estimates deaths inside. Its access to reports does not establish full later
+    mortality. Cite the wording of the reprint only. The original case file has not been inspected.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: P08
+  tier: Tier 1
+  type: petition
+  title: Representación elevada por las Señoras de Santiago a S.E. el Presidente de la República
+  author_or_issuer: Señoras de Santiago
+  date: '1863-12-28'
+  language: es
+  repository: Biblioteca Nacional de Chile, Memoria Chilena
+  call_number_or_locator: Santiago, Imprenta Chilena de Herrera. Unnumbered petition, opening and concluding text on PDF p. 1, with signatures continuing on PDF p. 2.
+  canonical_url: https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0056646.pdf
+  persistent_id: BN MC0056646 (sistema 15309)
+  license_status: Memoria Chilena classifies this item as Patrimonio cultural común. No scan redistributed.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Petitioners identifying themselves as relatives address the president about worship after sunset. They speak from loss and argue for access to services, including for servants. They cannot speak for every family or
+    substitute for the testimony of servants.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: P09
+  tier: Tier 1
+  type: chronicle
+  title: Relación del incendio de la Compañía acaecido el 8 de diciembre de 1863
+  author_or_issuer: Unsigned compilation, Imprenta del Ferrocarril
+  date: '1864'
+  language: es
+  repository: The Library of Congress, digitized by the Internet Archive
+  call_number_or_locator: Santiago, Imprenta del Ferrocarril. Title and Advertencia (PDF pp. 11, 13–14), pp. 108–119 (PDF pp. 122–133), blank image (PDF p. 134), pp. 121–135 (PDF pp. 135–149), following leaf image and index
+    (PDF pp. 150–151). 160-page PDF.
+  canonical_url: https://archive.org/download/relaciondelincen00casa/relaciondelincen00casa.pdf
+  persistent_id: ark:/13960/t6wx06d91 (relaciondelincen00casa, LCCN 06009122)
+  license_status: Nineteenth-century text. Brief quotations and data only. No scan redistributed.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Second digital witness to the publication in P02, with the same editorial aim and dependence on available local returns. The catalogue describes 137 pages. The scan skips pp. 136–137. The layout of p. 137 shows through on PDF p. 150 when mirrored with increased contrast, indicating that the volume retained the opening. The Lobo recap bears a second count of 11. The Santa Ana page turn reads 139 followed by 130, also visible in P02.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: P10
+  tier: Tier 1
+  type: newspaper
+  title: El Bien Público
+  author_or_issuer: El Bien Público, unsigned roll and corrections, and a letter signed collectively by laundresses
+  date: '1863-12-16'
+  language: es
+  repository: Biblioteca Nacional de Chile, Memoria Chilena
+  call_number_or_locator: Santiago, año I, no. 29, masthead and third page, cols. 2–3 (PDF pp. 113, 115). Compare no. 28, 15 December, masthead, third page col. 4 and fourth page cols. 1–2 (PDF pp. 109, 111–112). No. 27, 12 December,
+    masthead, second and third pages cols. 1–4 and fourth page cols. 1–2 (PDF pp. 105–108). No. 30, 19 December, masthead and third page col. 1 (PDF pp. 117, 119).
+  canonical_url: https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0038811.pdf
+  persistent_id: BN MC0038811 (sistema 8596)
+  license_status: Memoria Chilena classifies this item as Patrimonio cultural común. No scan redistributed.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: The paper publishes a continuing list of the missing for local readers and corrects earlier reports, including one in El Ferrocarril. It can document the counts it printed. The list and its corrections do not by themselves
+    identify a recovery officer or certify deaths. The catalogue covers a run of issues. Use the mastheads for the dates. No. 27 contains a candidate for the survivor in no. 29 and a Lobo recap without a visible count. No.
+    30 publishes a letter protesting restrictions on evening worship. The registered date is that of no. 29. A pair of names from no. 27 recurs in a correction in no. 28.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: S01
+  tier: Tier 3
+  type: monograph
+  title: 'Una hora en la historia de Chile: la trama religiosa del siglo'
+  author_or_issuer: Sol Serrano
+  date: '2008'
+  language: es
+  repository: Biblioteca Nacional de Chile, Memoria Chilena
+  call_number_or_locator: In ¿Qué hacer con Dios en la República? Política y secularización en Chile (1845–1885), Santiago de Chile, Fondo de Cultura Económica, first reprint, pp. 27–47. See pp. 30, 39 n. 33, 42 n. 49, 43
+    nn. 52–53 (PDF pp. 9, 18, 21–22).
+  canonical_url: https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0056652.pdf
+  persistent_id: BN MC0056652 (sistema 939017)
+  license_status: Copyrighted. Citation and analysis only.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Separates the estimate of loss, women identified from a list and a sample for social analysis. The catalogue bibliographic description gives the reprint year. Its separate year field reads 1863. Note 52 names a work
+    attributed to Casanova and refers to a census by subdelegates. The sample comprises women. Note 49 cites El Bien Público for 19 December.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: S02
+  tier: Tier 3
+  type: reference
+  title: Nómina actualizada de las víctimas de La Compañía
+  author_or_issuer: Fran Solar
+  date: '2026-09-10'
+  language: es
+  repository: Fran Solar, author website
+  call_number_or_locator: Online posting date. PDF pp. 1–3, printed pp. 591–593, especially introductory caution and nos. 17–19.
+  canonical_url: https://www.fransolar.com/wp-content/uploads/2026/09/NominaVictimasLaCia_actualizada.pdf
+  persistent_id: Author site post GUID https://www.fransolar.com/?p=2815
+  license_status: Copyrighted. Citation and analysis only.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: A regional reconstruction for readers and families, explicitly provisional about identities. Included as prior work, without assuming peer review or relying on it for a final toll. Page 591 gives 14 January for the
+    US report. P04 is dated from the masthead of the copy consulted.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: S03
+  tier: Tier 3
+  type: journal_article
+  title: 'Crónica de un triste aniversario: El incendio del templo de la Compañía de Jesús en Santiago de Chile y la muerte de dos mil mujeres'
+  author_or_issuer: Alfredo Palacios Roa
+  date: '2014'
+  language: es
+  repository: Universidad de Los Lagos, Espacio Regional
+  call_number_or_locator: Vol. 1, no. 11, January–June 2014, pp. 13–26. See pp. 19–21, especially p. 20 nn. 34–36 (PDF pp. 7–9).
+  canonical_url: https://revistaespacioregional.ulagos.cl/index.php/espacioregional/es/article/download/2911/3848/
+  persistent_id: Espacio Regional OJS article 2911, galley 3848, online ISSN 2735-6175
+  license_status: Copyrighted. Citation and analysis only.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Discusses changing newspaper reports, unrecovered remains and deaths after removal. Footnote 35 cites El Bien Público on 16 December for 1,719. Title and issue date follow the article as printed. The publisher posted
+    the article online on 31 August 2021.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: S04
+  tier: Tier 3
+  type: reference
+  title: 'Monumento La Dolorosa: victimas del incendio de la Iglesia de la Compañía de Jesús (1863)'
+  author_or_issuer: Cementerio General de Recoleta
+  date: undated
+  language: es
+  repository: Cementerio General, Patrimonio
+  call_number_or_locator: Introduction, Dato patrimonial, numbered register nos. 9–12, 771–772, 780–783, 979–989, 2070 and closing Fuentes bibliográficas.
+  canonical_url: https://cementeriogeneral.cl/entradas_patrimonio/monumento-la-dolorosa-victimas-del-incendio-de-la-iglesia-de-la-compania-de-jesus-1863/
+  persistent_id: WordPress post 24914, https://cementeriogeneral.cl/?p=24914
+  license_status: Rights reserved unless otherwise indicated. Citation and analysis only. No list or images redistributed.
+  inspection_level: excerpt
+  ocr_or_scan_checked: false
+  notes: This public memorial register cites the 1863 and 1864 compilations. It expands grouped entries, including unnamed servants. Its household readings provide local precedent, without independent proof of identity or
+    a citywide toll. Attribution of the compilations in the site bibliography is not assumed.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: M01
+  tier: Tier 4
+  type: reference
+  title: Iglesia de la Compañía Fire
+  author_or_issuer: English Wikipedia contributors
+  date: '2026-12-08'
+  language: en
+  repository: English Wikipedia
+  call_number_or_locator: Fixed revision. Lead, infobox, Events, Aftermath and references 1–2.
+  canonical_url: https://en.wikipedia.org/w/index.php?title=Iglesia_de_la_Compa%C3%B1%C3%ADa_Fire&oldid=1390309699
+  persistent_id: English Wikipedia oldid 1390309699
+  license_status: CC BY-SA 4.0. Revision links credit contributors.
+  inspection_level: full_text
+  ocr_or_scan_checked: false
+  notes: The article requests additional citations. The Events sentence states more than 2,500 deaths. Other sections give a range. The quotation attributed to Lambert is assessed only as printed in note 1. The book page has
+    not been independently inspected.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: M02
+  tier: Tier 4
+  type: reference
+  title: Incendio de la Iglesia de la Compañía
+  author_or_issuer: Spanish Wikipedia contributors
+  date: '2026-12-26'
+  language: es
+  repository: Spanish Wikipedia
+  call_number_or_locator: Fixed revision. Lead, Número de víctimas, Resolución judicial, Literatura, explanatory note 5, references 12, 15, 29, 37–38, 53–54 and bibliography.
+  canonical_url: https://es.wikipedia.org/w/index.php?title=Incendio_de_la_Iglesia_de_la_Compa%C3%B1%C3%ADa&oldid=176910098
+  persistent_id: Spanish Wikipedia oldid 176910098
+  license_status: CC BY-SA 4.0. Revision links credit contributors.
+  inspection_level: full_text
+  ocr_or_scan_checked: false
+  notes: Juxtaposes alternatives including a judicial approximation and a figure near 3,000. Documents an existing public account of disagreement. Its attributions of the early compilations are not assumed here.
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+- id: M03
+  tier: Tier 4
+  type: reference
+  title: Fourth bell of historic Jesuit church returns to Chile
+  author_or_issuer: British Embassy Santiago
+  date: '2013-11-05'
+  language: en
+  repository: GOV.UK
+  call_number_or_locator: News story, opening paragraph of the body.
+  canonical_url: https://www.gov.uk/government/news/fourth-bell-of-historic-jesuit-church-returns-to-chile
+  persistent_id: GOV.UK content ID 5ebe3215-7631-11e4-a3cb-005056011aef
+  license_status: Open Government Licence v3.0 except where otherwise stated. Reference only.
+  inspection_level: full_text
+  ocr_or_scan_checked: false
+  notes: Embassy news about the return of a bell uses over 2,500 in background context. The report gives no derivation. Its relationship to the other reference accounts is unknown.
+  snapshot_url: null
+  accessed_date: '2026-12-27'

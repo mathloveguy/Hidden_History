@@ -1,0 +1,195 @@
+claims:
+- id: C01
+  core: true
+  statement: In the 16 December 1863 El Bien Público, the 1,719 cited by Palacios Roa occurs as a running sum in a roll headed as missing persons. The previous 1,616 plus 51 and 52 from 79 new number cells reproduces it. The 1864 general roll revises this same press list. This occurrence cannot
+    certify a count of recovered bodies. A matching name in an earlier installment does not suffice to deduct the reported survivor.
+  mainstream_contrast: The claim about known victims in M01 raises the question of what publication established. S03 p. 20 n. 35 is a particular local citation of 1,719 for bodies removed from the church.
+  verification_status: "ai-independently-verified"
+  confidence_tier: DIRECT-PRIMARY
+  baseline_sources:
+  - source_id: M01
+    locator: Aftermath, n. 2
+  supporting_sources:
+  - source_id: P10
+    locator: No. 27, third page col. 4 and fourth page cols. 1–2, no. 28, third page col. 4 and fourth page col. 2, no. 29, third page cols. 2–3 (PDF pp. 107–108, 111–112, 115)
+    note: The earlier 1,389 is carried into no. 28. Two names listed together in no. 27 recur together as alive in no. 28. A Mercedes Cárdenas counts as one without a maternal identifier in no. 27. The correction in no. 29 names a mother. Only
+      the step from 1,616 to 1,719 is recalculated. See newspaper.csv and its guide.
+  - source_id: S03
+    locator: p. 20, press quotation and following paragraph, nn. 34–35
+    note: Quotes El Ferrocarril of 10 December reporting over 1,600 bodies removed plus over 200 collected earlier, giving 1,800 victims and anticipating over 2,000. Original issue not inspected. Uses 1,719 in discussing bodies removed and names the issue.
+  - source_id: P09
+    locator: p. 119, left column cell 6 through end
+    note: Matches the first 75 new count cells in P10 no. 29 in order and value.
+  counter_or_nuance_sources:
+  - source_id: P02
+    locator: pp. 131–132, opening and conclusion
+    note: Officials could describe the same residents as missing and dead.
+  - source_id: S03
+    locator: pp. 19–20, nn. 34–36
+    note: The article recognizes uncertain identification, evolving lists and deaths after removal.
+  - source_id: P09
+    locator: p. 116, right column
+    note: A parallel Cárdenas entry between a Castillo and Luisa Pareja. The Castillo sibling differs from no. 27.
+  - source_id: P01
+    locator: p. 47, note below the sum
+    note: A similar warning distinguishes two people sharing a name.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.4.1 (2026-12-27)."
+- id: C02
+  core: true
+  statement: The 1864 general roll revises the running list in El Bien Público and has 942 printed number cells totaling 1,663, including grouped and unnamed people. Casanova gives approximately 1,663 for press lists. The 1863 Resúmen distinguishes figures for two press lists, a printed sum
+    and a reported police figure. Both compilations count the Lobo household group and a later description at 11 each. The newspaper has no visible number beside its second description. The 1,717 in the 1863 book is a printed figure, not a recomputed
+    total.
+  mainstream_contrast: M01 reports over 2,000 known victims in a Santiago paper. The comparison roll is a later, revised printing of a shared press list. M02 directs readers to the compilations.
+  verification_status: "ai-independently-verified"
+  confidence_tier: DIRECT-PRIMARY
+  baseline_sources:
+  - source_id: M01
+    locator: Aftermath, n. 2
+  - source_id: M02
+    locator: Literatura, explanatory note 5 and references 53–54
+  supporting_sources:
+  - source_id: P09
+    locator: pp. 108–119 (PDF pp. 122–133), index PDF p. 151
+    note: Both number columns, counted once each and transcribed in roster.csv. The Lobo entries are pp. 108 and 115 left, number cells 6 and 26 respectively.
+  - source_id: P02
+    locator: pp. 108–119, especially pp. 112, 114, 117, 119
+    note: Check on difficult digits in the same publication. The preface at PDF pp. 3–4 separates press material and returns.
+  - source_id: P01
+    locator: pp. 35–36, 42 and 47
+    note: Identifies El Ferrocarril as the source of its roll, reports 1,706 and 2,030, cautions about duplication, gives the 2,200 police attribution and prints 1,717 as the sum. Both occurrences of 11 for the Lobo household are visible. The later one credits the Estrella.
+  - source_id: P06
+    locator: p. 48, § VII
+    note: Approximate aggregate of newspaper lists and criticisms of their reliability.
+  - source_id: P10
+    locator: Nos. 27–29, PDF pp. 106–108, 111–112, 115
+    note: No. 27 corresponds to pp. 108–117 with revisions including the Argomedo group (3 to 2). No. 28 continues on pp. 117–119. The first 75 new figures in no. 29 match p. 119 from cell six. An initial 11, then nine names expressly linked to eleven people, with no further number visible. The later entry cites El Ferrocarril.
+  counter_or_nuance_sources:
+  - source_id: P04
+    locator: Front page, cols. 1–2
+    note: The Santiago letter of 14 December reports a paper listing over 2,000 known victims and an announcement that only seven bodies had then been recognized. Its underlying list cannot be identified here.
+  - source_id: S01
+    locator: p. 39 n. 33
+    note: The 1,683 refer to women identified on a list associated with Casanova. No claim that this is the same aggregate.
+  - source_id: S02
+    locator: pp. 591–592
+    note: Solar reports just over 1,300 presumed identifications and favors an estimate above 2,000 deaths.
+  - source_id: S04
+    locator: Register nos. 979–989, 2070 and bibliography
+    note: The register ends at no. 2070 and includes nine names plus two unnamed servants under Lobos. It cites both compilations and cannot independently confirm their totals.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.4.1 (2026-12-27)."
+- id: C03
+  core: true
+  statement: A Cádiz household entry has four in the 1863 compilation and six in 1864, with two extra commas in the later forenames. A local return groups the forenames on three successive lines. The Isabel Torres entry describes two servants
+    in both books, with numerals 1 and 2 respectively. A separate kinship correction is consistent with both books. Each includes a death after the fire and a man said to have died fighting a shop fire. A separate entry for Clorinda Canales anticipates
+    a death.
+  mainstream_contrast: M01 describes known victims. These examples in other published rolls test the unit of a printed entry and its relation to death inside the church.
+  verification_status: "ai-independently-verified"
+  confidence_tier: DIRECT-PRIMARY
+  baseline_sources:
+  - source_id: M01
+    locator: Aftermath, n. 2
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 36–37, 41 left and 42 right
+    note: Four at the seventh entry. The Brieba entry describes his shop. The households of Isabel Torres and Rosario Torres have numerals 1 and 4. The Mancilla entry specifies a later death.
+  - source_id: P02
+    locator: pp. 108–109, 113 right, 114 left, 115 right and p. 129, second district
+    note: Six at the seventh entry, three name lines in the return, numerals 2 and 4 in the respective Torres entries, and parallel Brieba and Mancilla entries.
+  - source_id: P08
+    locator: First page, opening and end of first column
+    note: Relatives petition about evening access and the constraints on servants. The evidence concerns their stated reasons, not the identities of the unnamed.
+  - source_id: P10
+    locator: No. 27, second page col. 1, third page col. 3 and fourth page col. 1, no. 29, third page col. 3, no. 30, third page col. 1 (PDF pp. 106–108, 115, 119)
+    note: Counts 4 for Cádiz, 2 for the Isabel Torres servants and 4 under Rosario. The correction assigns daughters to servants. The Friday report in El Ferrocarril has not been directly checked. Canales appears with a predicted death. A collective
+      letter defends evening access to worship.
+  - source_id: P09
+    locator: p. 116, left column
+    note: The Canales entry uses a future verb and counts one.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: First roster leaf before p. 178 (PDF p. 181)
+    note: Later list favors separate forenames and counts six. Shared order weakens independence.
+  - source_id: S02
+    locator: p. 593, nos. 17–19
+    note: A reconstruction groups three presumed sisters. Neither the servant’s identity nor the household total is proven.
+  - source_id: S04
+    locator: Nos. 9–12, 771–772, 780–783 and closing bibliography
+    note: A related memorial register already assigns three women and a servant to Cádiz and separates anonymous household members.
+  - source_id: S01
+    locator: p. 42 n. 49
+    note: Cites the 19 December issue for women’s response to criticism of night worship.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.4.1 (2026-12-27)."
+- id: C04
+  core: true
+  statement: Summing the ten returns in the Chilean scan by final total, then count column or name entries when necessary, yields 766. The first nine give 671. The final 68 occupied count cells contribute 95 on pp. 136–137. The US scan skips this opening, though the layout of p. 137 shows through on PDF p. 150. The result is one below Casanova’s 767. Using 106 instead of 107 for Santa Lucía gives 765.
+  mainstream_contrast: M02 lists the 1864 compilation. The result does not test the numerical truth of M01’s report about a different newspaper.
+  verification_status: "ai-independently-verified"
+  confidence_tier: DIRECT-PRIMARY
+  baseline_sources:
+  - source_id: M02
+    locator: Literatura, explanatory note 5 and reference 54
+  - source_id: M01
+    locator: Aftermath, n. 2
+  supporting_sources:
+  - source_id: P02
+    locator: pp. 121–137 (PDF pp. 124–140), especially pp. 121–125, 129–137
+    note: Full returns in order. See returns.csv and final_return.csv. Two groups of three explain 36 ordinals and 40 people. Santa Lucía gives 107 as its final total and 106 occupied name entries. The 139 closing p. 122 becomes 130 on p. 123.
+      The entries 63 + 76 + 56 support 195. Adding 56 to 130 gives 186. On pp. 136–137 the columns contribute 48 and 47. The continuation of Moneda has ten visible numerals totaling 11 across twelve name lines. Lines four and seven name people without figures. The 2 on line eight may be displaced. Counting everyone mentioned, including the daughter on line seven and the servant on line ten, gives 14. No imputation in the main sum.
+  - source_id: P09
+    locator: PDF pp. 135–151, especially pp. 136–137 and 149–151
+    note: Confirms the discrepancy 139/130. Mirroring PDF p. 150 and increasing contrast reveals the table, date and signature layout of P02 p. 137, indicating the opening was present in the volume.
+  - source_id: P06
+    locator: p. 48
+    note: Casanova describes an incomplete census and reports 767. The calculation from the returns leaves one unit unexplained.
+  counter_or_nuance_sources:
+  - source_id: S01
+    locator: p. 43, text and nn. 52–53
+    note: The five categories total 766 women, numerically equal to the main calculation. Serrano discusses 112 households, cites Casanova and mentions a census by subdelegates. The mixed returns cannot be identified with this sample by size.
+  - source_id: P02
+    locator: pp. 129–130, sex column and carry
+    note: Includes men. A carry of 62 does not equal the 63 visible entries on p. 129, though both pages together give the stated 126.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.4.1 (2026-12-27)."
+- id: C05
+  core: true
+  statement: The inspected dispatch, newspaper accounts, judicial reprint and retrospective discussion give qualified or differently scoped figures. They do not establish a minimum above 2,500 deaths, although a greater loss remains possible.
+  mainstream_contrast: M01 uses more than 2,500 in Events alongside a 2,000–3,000 range elsewhere. Its note 1 quotes a qualified 2,500. M03 puts losses above 2,500. M02 already presents alternatives.
+  verification_status: "ai-independently-verified"
+  confidence_tier: DIRECT-PRIMARY
+  baseline_sources:
+  - source_id: M01
+    locator: Lead, infobox, Events, Aftermath and nn. 1–2
+  - source_id: M02
+    locator: Lead, Número de víctimas, Resolución judicial and nn. 12, 15, 29, 37–38
+  - source_id: M03
+    locator: First body paragraph
+  supporting_sources:
+  - source_id: P05
+    locator: Dispatch no. 117, pp. 168–169
+    note: 8 December and a printed reference to May despite the December closing date. Nearly 2,500, deaths inside and after removal, statistics still unpublished.
+  - source_id: P04
+    locator: Front page, cols. 1–3 and 6
+    note: Mary observance. Santiago report of over 2,000 known victims and just seven bodies recognized by then. Panama estimate and enclosure for 2,074 reported burned. The later notice mentions 2,074 names, likely the same enclosure, and an
+      estimate of three or four hundred more.
+  - source_id: P07
+    locator: pp. 42–43
+    note: Reprint of decision dated 18 July 1864 restricts its approximation to deaths inside.
+  - source_id: P06
+    locator: pp. 47–48
+    note: Door figures sum to 1,435, compared with 1,488. The 512 needed for 2,000 is hypothetical. Mentions deaths both in hospitals and in private homes. Possible omissions from hospital records are an inference.
+  counter_or_nuance_sources:
+  - source_id: P01
+    locator: p. 35
+    note: An attributed police report gives 2,200 with no itemized reconciliation.
+  - source_id: S01
+    locator: p. 30
+    note: Serrano estimates about 2,000 deaths.
+  - source_id: S03
+    locator: p. 20, including n. 34
+    note: Quotes the 10 December El Ferrocarril report of over 1,600 bodies removed and over 200 collected earlier, stating 1,800 victims and predicting over 2,000. Original issue not inspected. Discusses remains omitted from a recovery count and deaths in nearby homes or days after rescue.
+  - source_id: P05
+    locator: p. 169
+    note: Nelson cites hospital records, refers to delayed deaths and reports entire families lost. The indefinite components leave room for greater mortality.
+  - source_id: P04
+    locator: Front page, col. 3, paragraph on the last night of the observance
+    note: An estimate above 3,000 for women present, with men in addition, concerns attendance.
+  verifier_notes: "Audited in Stage 5; final PASS on version 0.4.1 (2026-12-27)."

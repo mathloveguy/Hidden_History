@@ -1,0 +1,34 @@
+slug: "1863-iglesia-compania-fire-toll"
+title: "Counting the dead in Santiago’s 1863 church fire"
+subtitle: "What a revised press list and local returns can tell us about the claim of more than 2,500 deaths"
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+regions:
+  - "South America"
+countries_modern:
+  - "Chile"
+time_period:
+  start_year: 1863
+  end_year: 1900
+  label: "The fire of 1863 and published accounts through 1900"
+languages:
+  manuscripts: ["en", "es"]
+  primary_sources: ["es", "en"]
+  secondary_sources: ["es", "en"]
+tags: ["Santiago", "church-fire", "casualty-estimates", "newspapers", "historical-demography"]
+version: "1.0.0"
+published_date: "2026-12-27"
+last_verified: "2026-12-27"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.4.1, 2026-12-27) after one FAIL / REWORK round. One minor fix in version 0.4.1 was made by an Anthropic model, the same company as the verifier, and did not get a cross-company check. The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models: ["OpenAI GPT-6 (Codex)"]
+  minor_revision_models: ["Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"]
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+summary: >
+  Two English accounts put deaths in Santiago’s 1863 church fire above 2,500.
+  A newspaper’s running total of 1,719 refers to missing people. An 1864 revision
+  of the same press list yields 1,663. Incomplete local returns yield 766. The records examined do not
+  establish a minimum above 2,500.

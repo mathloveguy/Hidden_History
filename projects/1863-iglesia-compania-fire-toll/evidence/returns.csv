@@ -1,0 +1,11 @@
+source,subdelegation,coverage,print_pages,pdf_pages,rule,units,components,reading_note
+P02,3,Santa Ana,121-123,124-126,final,195,63 76 56,Count the three-line Santamaria description once. Page 122 closes at 139 but p. 123 opens with 130. The latter plus 56 gives 186. The final 195 agrees with 139 + 56 and all three count columns.
+P02,6,Santa Lucía,124-125,127-128,final,107,61 46,61 is the printed carry. 46 is the count of name entries after the carry. See the alternative reading.
+P02,15,Campo Marte,126,129,final,29,29,Single table.
+P02,28,La Cañadilla,127-128,130-131,rows,99,71 28,No final total. Every occupied name row counted once including repeated forms.
+P02,1,Puente de Madera,129-130,132-133,final,126,63 63,Visible name entries by page. The carry on p. 130 reads 62.
+P02,4,District 1,131-132,134-135,final,40,34 3 3,Items 9 and 23 each count three. Other numbered items each count one.
+P02,4,District 2,133,136,final,40,40,Use the deceased column. The adjacent householder column is separate.
+P02,8,Providencia,134,137,rows,7,7,The introduction describes missing persons.
+P02,12,Santa Rosa,135,138,final,28,28,The heading refers to those burned.
+P02,4,Districts 3-5 of Huérfanos,136-137,139-140,number_column,95,48 47,Rightmost nonblank figures only. The 33 cells on p. 136 and 35 on p. 137 include ten in the Moneda continuation. See final_return.csv.
