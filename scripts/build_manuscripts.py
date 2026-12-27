@@ -36,6 +36,20 @@ from typing import Any
 
 import yaml
 
+# Added to the declaration when meta.yaml records ai_provenance.minor_revision_models.
+MINOR_REVISION_NOTES: dict[str, str] = {
+    "en": "Small corrections requested by that review were applied by a model from the reviewer's own company "
+          "and re-checked by the reviewer only, without a further cross-company check.",
+    "de": "Kleine, in diesem Prüfverfahren verlangte Korrekturen wurden von einem Modell desselben Unternehmens "
+          "wie der Prüfer eingearbeitet und nur von diesem nachgeprüft, ohne erneute unternehmensübergreifende Prüfung.",
+    "fr": "Les corrections mineures demandées lors de cet examen ont été apportées par un modèle de la même "
+          "entreprise que l’examinateur, qui les a seul revérifiées, sans nouveau contrôle par une autre entreprise.",
+    "es": "Las correcciones menores solicitadas en esa revisión fueron aplicadas por un modelo de la misma empresa "
+          "que el revisor y comprobadas solo por este, sin una nueva revisión por otra empresa.",
+    "ja": "この審査で求められた軽微な修正は、審査者と同じ企業のモデルが反映し、審査者のみが再確認した。"
+          "別の企業による再審査は行っていない。",
+}
+
 # Localized academic paper strings (clean scholarly style; no internal repo jargon)
 LANG_META: dict[str, dict[str, str]] = {
     "en": {
@@ -1159,7 +1173,12 @@ def build_latex_document(
 
     # Quiet, understated academic Declaration of Use of AI (between thin hairline rules)
     decl_title_tex = wrap_scripts_in_plain(cfg["decl_title"], lang)
-    decl_body_tex = wrap_scripts_in_plain(cfg["decl_body"], lang)
+    decl_body = cfg["decl_body"]
+    provenance = meta.get("ai_provenance") if isinstance(meta.get("ai_provenance"), dict) else {}
+    if provenance.get("minor_revision_models"):
+        # Maintainer exception (WORKFLOW.md Stage 5): disclose fixes that had no cross-company check.
+        decl_body += " " + MINOR_REVISION_NOTES.get(lang, MINOR_REVISION_NOTES["en"])
+    decl_body_tex = wrap_scripts_in_plain(decl_body, lang)
     decl_trans_tex = wrap_scripts_in_plain(cfg["decl_trans"], lang) if cfg["decl_trans"] else ""
 
     doc.extend([
