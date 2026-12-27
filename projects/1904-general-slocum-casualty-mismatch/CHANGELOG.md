@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## Typesetting update · 2026-12-27
+
+Adjusted the five-column comparison table in the English and German editions to fit the column headings. Rebuilt the PDFs and checked the printed numbers. The manuscript, citations and verdict are unchanged.
+
 ## [1.0.0] - 2026-12-27
 ### Published (`ai-independently-verified`)
 - Promoted after Stage 5 Independent Adversarial Review (`PASS`, round 2, audited version 0.2.2).

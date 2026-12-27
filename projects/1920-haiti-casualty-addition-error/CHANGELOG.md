@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-27 — AI translation correction
+
+- Haitian Creole (§6): corrected the interval for acknowledging the addition error to “within two weeks” of publication, including the fourteenth day.
+
 ## [1.1.0] - 2026-12-26
 ### Publication Format & Multilingual Editions
 - Added human-readable academic-paper editions (`manuscripts/1920-haiti-casualty-addition-error-en.tex` and `manuscripts/1920-haiti-casualty-addition-error-en.pdf`) built via `scripts/build_manuscripts.py` with a complete, self-contained scholarly References section and a concise Declaration of Use of AI.

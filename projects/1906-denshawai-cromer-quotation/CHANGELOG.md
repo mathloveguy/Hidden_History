@@ -4,6 +4,12 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-27 — Arabic edition corrections
+
+- Corrected title italics and page breaks, and adjusted table and line spacing to remove overflow in the Arabic paper.
+- Restored four romanizations of the Arabic primary-source excerpts from the English manuscript.
+- Matched citation and link colors to the body text to prevent color bleed in the Arabic edition.
+
 ## [1.1.0] - 2026-12-26
 ### Publication Format & Multilingual Editions
 - Added human-readable academic-paper editions (`manuscripts/1906-denshawai-cromer-quotation-en.tex` and `manuscripts/1906-denshawai-cromer-quotation-en.pdf`) built via `scripts/build_manuscripts.py` with a complete, self-contained scholarly References section and a concise Declaration of Use of AI.

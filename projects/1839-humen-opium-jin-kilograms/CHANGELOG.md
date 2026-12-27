@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-27 — AI translation correction
+
+- Chinese (§7): replaced repeated English appendix labels with Chinese descriptions and relative paths for the bibliography, source register and parallel text of P01.
+
 ## [1.0.0] - 2026-12-27
 ### Published (`ai-independently-verified`)
 - Promoted after Stage 5 Independent Adversarial Review (`PASS`, round 2, audited version 0.2.2).

@@ -50,6 +50,17 @@ Every published project is also classified by **Finding Type** (`Type A: Archiva
 
 ---
 
+## Reproduce a release
+
+A public clone includes the reviewed English manuscript and the TeX for each edition. To check the public packages and rebuild PDFs from the checked-in typesetting, run these commands from the repository root.
+
+```sh
+python3 scripts/validate_project.py projects/*/ --mode published --check-git
+python3 scripts/build_manuscripts.py projects/*/ --from-tex --jobs 2
+```
+
+The second command replaces PDFs in place. It leaves TeX untouched and needs no translation drafts. To rebuild just one edition, pass one project directory and add, for example, `--lang fr`. The maintainer's separate `--compare-draft` check requires the private draft package and the original final verification report.
+
 ## Review inputs
 
 Replace `<slug>` with the study directory name. Save a private inventory at the start of the review. Compare it when the review closes, before changing audit notes.

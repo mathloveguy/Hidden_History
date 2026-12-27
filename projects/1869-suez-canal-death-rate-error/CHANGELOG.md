@@ -4,6 +4,11 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-27 — Arabic edition typesetting
+
+- Kept the company statistics table with its section heading and removed a duplicated table header.
+- Matched citation and link colors to the body text to prevent color bleed in the Arabic edition.
+
 ## [1.1.0] - 2026-12-26
 ### Publication Format & Multilingual Editions
 - Added human-readable academic-paper editions (`manuscripts/1869-suez-canal-death-rate-error-en.tex` and `manuscripts/1869-suez-canal-death-rate-error-en.pdf`) built via `scripts/build_manuscripts.py` with a complete, self-contained scholarly References section and a concise Declaration of Use of AI.

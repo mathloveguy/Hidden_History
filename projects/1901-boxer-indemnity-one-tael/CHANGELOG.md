@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-27 — AI translation correction
+
+- Chinese (§4.1): restored the Hanyu Pinyin transcription of the diplomatic note quoted from P02, pp. 324–325, using the text in the English manuscript and French edition.
+
 ## [1.1.0] - 2026-12-26
 ### Publication Format & Multilingual Editions
 - Added human-readable academic-paper editions (`manuscripts/1901-boxer-indemnity-one-tael-en.tex` and `manuscripts/1901-boxer-indemnity-one-tael-en.pdf`) built via `scripts/build_manuscripts.py` with a complete, self-contained scholarly References section and a concise Declaration of Use of AI.

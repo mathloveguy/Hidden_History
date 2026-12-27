@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build publication-grade LaTeX (.tex) and PDF (.pdf) academic papers from Markdown.
+"""Build academic papers from Markdown or recompile existing TeX editions.
 
 Generates clean, journal-style historical research papers with:
 - Classic academic typography (no internal repository metadata tables or claim IDs)
@@ -10,8 +10,15 @@ Generates clean, journal-style historical research papers with:
 
 Usage:
     python3 scripts/build_manuscripts.py projects/1880-treaty-of-nango
-    python3 scripts/build_manuscripts.py projects/* --jobs 4
+    python3 scripts/build_manuscripts.py projects/*/ --jobs 4
     python3 scripts/build_manuscripts.py projects/<slug> --source-md path/to/fr.md --source-lang fr
+    python3 scripts/build_manuscripts.py projects/<slug> --from-tex --lang fr
+
+With --from-tex, compile manuscripts/<slug>-<lang>.tex into matching PDFs
+without reading Markdown or sources.yaml or modifying the TeX. Omit --lang
+to compile all existing editions. Each requested language must exist in
+each project. Use --jobs to build different projects in parallel.
+For --source-md, any --lang filter must match the single source language.
 """
 
 from __future__ import annotations
@@ -819,7 +826,10 @@ def render_table_latex(
         weights.append(max(8.0, 0.55 * avg_len + 0.45 * min(max_len, 90)))
 
     total_w = sum(weights)
-    usable = 0.94 - 0.015 * max(ncols - 2, 0)
+    # Wide tables need room for unbreakable headings and for the two half
+    # gaps between adjacent columns. Scope the smaller gaps to this table.
+    wide = ncols >= 5
+    usable = 0.90 if wide else 0.94 - 0.015 * max(ncols - 2, 0)
     for c in range(ncols):
         weights[c] = max(0.11, min(0.68, usable * (weights[c] / total_w)))
     scale = usable / sum(weights)
@@ -827,6 +837,10 @@ def render_table_latex(
     col_specs: list[str] = []
     for c in range(ncols):
         frac = weights[c] * scale
+        if wide:
+            # Blend content weights with equal widths. Long citations in one
+            # column would otherwise squeeze short numeric columns too far.
+            frac = (frac + usable / ncols) / 2
         al = aligns[c] if c < len(aligns) else "l"
         if al == "r":
             col_specs.append(rf">{{\raggedleft\arraybackslash}}p{{{frac:.3f}\textwidth}}")
@@ -840,6 +854,7 @@ def render_table_latex(
 
     lines = [
         r"\begin{small}",
+        *([rf"\setlength{{\tabcolsep}}{{{0.045 / (ncols - 1):.5f}\textwidth}}"] if wide else []),
         rf"\begin{{longtable}}{{{spec}}}",
         r"\toprule",
         hdr_row,
@@ -1234,7 +1249,7 @@ def compile_tex_to_pdf(tex_path: Path, pdf_path: Path) -> tuple[bool, list[str]]
 
         for pass_num in (1, 2):
             proc = subprocess.run(
-                ["xelatex", "-interaction=nonstopmode", "-halt-on-error", work_tex.name],
+                ["xelatex", "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error", f"./{work_tex.name}"],
                 cwd=tmp,
                 capture_output=True,
                 text=True,
@@ -1275,46 +1290,102 @@ def process_project(
     languages: set[str] | None = None,
     source_md: Path | None = None,
     source_lang: str | None = None,
+    from_tex: bool = False,
 ) -> tuple[int, int]:
     """Process one project directory. Returns (built_count, error_count)."""
     meta_path = project_dir / "meta.yaml"
     sources_path = project_dir / "sources.yaml"
     ms_dir = project_dir / "manuscripts"
-    if not (meta_path.exists() and sources_path.exists() and ms_dir.is_dir()):
-        print(f"ERROR: {project_dir} missing meta.yaml, sources.yaml, or manuscripts/", file=sys.stderr)
+    if not meta_path.is_file() or not ms_dir.is_dir() or (not from_tex and not sources_path.is_file()):
+        required = "meta.yaml and manuscripts/" if from_tex else "meta.yaml, sources.yaml and manuscripts/"
+        print(f"ERROR: {project_dir} requires {required}", file=sys.stderr)
+        return 0, 1
+    if ms_dir.is_symlink() or meta_path.is_symlink():
+        print(f"ERROR: {project_dir} has a linked manuscripts/ or meta.yaml", file=sys.stderr)
         return 0, 1
 
-    meta = yaml.safe_load(meta_path.read_text(encoding="utf-8"))
-    sources = (yaml.safe_load(sources_path.read_text(encoding="utf-8")) or {}).get("sources") or []
+    try:
+        meta = yaml.safe_load(meta_path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError, ValueError, OverflowError) as exc:
+        print(f"ERROR: Cannot read {meta_path}: {exc}", file=sys.stderr)
+        return 0, 1
+    slug = meta.get("slug") if isinstance(meta, dict) else None
+    if not from_tex and isinstance(meta, dict) and not slug:
+        slug = project_dir.name
+    if not isinstance(slug, str) or not re.fullmatch(r"-?[a-z0-9][a-z0-9-]*", slug):
+        print(f"ERROR: {meta_path} has an invalid slug: {slug!r}", file=sys.stderr)
+        return 0, 1
 
-    targets: list[tuple[Path, str]] = []
-    if source_md is not None:
+    targets: dict[str, Path] = {}
+    if from_tex:
+        prefix = f"{slug}-"
+        for path in sorted(ms_dir.glob(f"{prefix}*.tex")):
+            lang = path.stem.removeprefix(prefix)
+            if not languages or lang in languages:
+                targets[lang] = path
+        if not targets and not languages:
+            print(f"ERROR: No existing TeX editions matching {ms_dir / (prefix + '*.tex')}", file=sys.stderr)
+            return 0, 1
+    elif source_md is not None:
         lang = source_lang or source_md.stem
-        targets.append((source_md, lang))
+        if languages and languages != {lang}:
+            print(f"ERROR: --lang must match the single --source-md language '{lang}'", file=sys.stderr)
+            return 0, 1
+        targets[lang] = source_md
     else:
         for md_path in sorted(ms_dir.glob("*.md")):
             lang = md_path.stem
             if languages and lang not in languages:
                 continue
-            targets.append((md_path, lang))
+            targets[lang] = md_path
 
-    slug = str(meta.get("slug") or project_dir.name).strip()
+    # Validate the entire selection before writing any output.
+    requested = languages or set(targets)
+    for lang in sorted(requested):
+        if not re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]+)?", lang):
+            print(f"ERROR: Invalid language code: {lang!r}", file=sys.stderr)
+            return 0, 1
+        tex_path = ms_dir / f"{slug}-{lang}.tex"
+        pdf_path = tex_path.with_suffix(".pdf")
+        if lang not in targets or (from_tex and not tex_path.is_file()):
+            missing = tex_path if from_tex else ms_dir / f"{lang}.md"
+            print(f"ERROR: Missing requested edition: {missing}", file=sys.stderr)
+            return 0, 1
+        for output in (tex_path, pdf_path):
+            if output.is_symlink() or (
+                output.exists() and (not output.is_file() or output.stat().st_nlink > 1)
+            ):
+                print(f"ERROR: Unsafe manuscript path: {output}", file=sys.stderr)
+                return 0, 1
+
+    if not from_tex:
+        try:
+            registry = yaml.safe_load(sources_path.read_text(encoding="utf-8"))
+        except (OSError, yaml.YAMLError, ValueError, OverflowError) as exc:
+            print(f"ERROR: Cannot read {sources_path}: {exc}", file=sys.stderr)
+            return 0, 1
+        sources = registry.get("sources") if isinstance(registry, dict) else None
+        if not isinstance(sources, list) or not all(isinstance(src, dict) for src in sources):
+            print(f"ERROR: {sources_path} must contain a list of source records", file=sys.stderr)
+            return 0, 1
     built = 0
     errors = 0
-    for md_path, lang in targets:
-        md_text = md_path.read_text(encoding="utf-8")
-        tex_content = build_latex_document(md_text, meta, sources, lang)
-        stem = f"{slug}-{lang}"
-        tex_path = ms_dir / f"{stem}.tex"
-        tex_path.write_text(tex_content, encoding="utf-8")
+    for lang, path in targets.items():
+        tex_path = ms_dir / f"{slug}-{lang}.tex"
+        if not from_tex:
+            tex_content = build_latex_document(path.read_text(encoding="utf-8"), meta, sources, lang)
+            tex_path.write_text(tex_content, encoding="utf-8")
 
         if tex_only:
             print(f"TEX: {tex_path}")
             built += 1
             continue
 
-        pdf_path = ms_dir / f"{stem}.pdf"
-        ok, msgs = compile_tex_to_pdf(tex_path, pdf_path)
+        pdf_path = tex_path.with_suffix(".pdf")
+        try:
+            ok, msgs = compile_tex_to_pdf(tex_path, pdf_path)
+        except OSError as exc:
+            ok, msgs = False, [f"Cannot compile {tex_path}: {exc}"]
         if not ok:
             errors += 1
             for m in msgs:
@@ -1322,7 +1393,8 @@ def process_project(
         else:
             built += 1
             warn_note = f" ({len(msgs)} warning(s))" if msgs else ""
-            print(f"BUILT: {tex_path} & {pdf_path}{warn_note}")
+            outputs = str(pdf_path) if from_tex else f"{tex_path} & {pdf_path}"
+            print(f"BUILT: {outputs}{warn_note}")
             for m in msgs[:8]:
                 print(f"  WARN: {m}", file=sys.stderr)
 
@@ -1330,23 +1402,44 @@ def process_project(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build academic-paper LaTeX (.tex) and PDF (.pdf) manuscripts.")
+    parser = argparse.ArgumentParser(description="Build papers from Markdown or recompile existing TeX into PDFs.")
     parser.add_argument("project_dirs", type=Path, nargs="+", help="One or more project directories (e.g. projects/<slug>)")
     parser.add_argument("--tex-only", action="store_true", help="Generate .tex files without compiling PDFs")
-    parser.add_argument("--lang", action="append", default=None, help="Limit build to specific language code(s) (repeatable)")
-    parser.add_argument("--source-md", type=Path, default=None, help="Compile an external Markdown manuscript into <project>/manuscripts/<lang>.{tex,pdf}")
+    parser.add_argument(
+        "--from-tex", action="store_true",
+        help="Recompile existing <slug>-<lang>.tex editions to PDFs without changing TeX or reading Markdown. "
+        "Incompatible with --source-md, --source-lang and --tex-only.",
+    )
+    parser.add_argument("--lang", action="append", default=None, help="Require these editions in each project (repeatable)")
+    parser.add_argument("--source-md", type=Path, default=None, help="Compile external Markdown into manuscripts/<slug>-<lang>.{tex,pdf}")
     parser.add_argument("--source-lang", type=str, default=None, help="Language code for --source-md (defaults to filename stem)")
     parser.add_argument("--jobs", type=int, default=1, help="Parallel worker count for building multiple projects")
     args = parser.parse_args(argv)
 
-    if args.source_md is not None and len(args.project_dirs) != 1:
-        print("ERROR: --source-md can only be used with a single project directory.", file=sys.stderr)
-        return 2
+    if args.from_tex and (args.source_md is not None or args.source_lang is not None or args.tex_only):
+        parser.error("--from-tex cannot be combined with --source-md, --source-lang or --tex-only")
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+
+    # Keep the first spelling of each path and schedule each output only once.
+    projects: dict[Path, Path] = {}
+    for path in args.project_dirs:
+        projects.setdefault(path.resolve(), path)
+
+    if args.source_lang is not None and args.source_md is None:
+        parser.error("--source-lang requires --source-md")
+    if args.source_md is not None:
+        if len(projects) != 1:
+            parser.error("--source-md can only be used with a single project directory")
+        if not args.source_md.is_file():
+            parser.error(f"--source-md requires an existing file: {args.source_md}")
+        if args.source_lang == "":
+            parser.error("--source-lang requires a non-empty language code")
 
     lang_filter = set(args.lang) if args.lang else None
     total_built = 0
     total_errors = 0
-    if args.jobs > 1 and len(args.project_dirs) > 1:
+    if args.jobs > 1 and len(projects) > 1:
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             futs = [
                 pool.submit(
@@ -1354,21 +1447,23 @@ def main(argv: list[str] | None = None) -> int:
                     pdir,
                     tex_only=args.tex_only,
                     languages=lang_filter,
+                    from_tex=args.from_tex,
                 )
-                for pdir in args.project_dirs
+                for pdir in projects.values()
             ]
             for fut in as_completed(futs):
                 b, e = fut.result()
                 total_built += b
                 total_errors += e
     else:
-        for pdir in args.project_dirs:
+        for pdir in projects.values():
             b, e = process_project(
                 pdir,
                 tex_only=args.tex_only,
                 languages=lang_filter,
                 source_md=args.source_md,
                 source_lang=args.source_lang,
+                from_tex=args.from_tex,
             )
             total_built += b
             total_errors += e

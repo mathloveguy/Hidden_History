@@ -25,6 +25,7 @@ The 1884 Ministry edition gives readers three columns, all printed in French. Th
 - [Clause comparison and letter](translations/P01_nango_key_clauses.md) · [Negotiations, signature and seal](translations/P02_ahmadou_seal_and_footnote.md)
 - [Preamble and sixteen articles in CSV](evidence/nango_three_way_clause_matrix.csv) · [Attribution](evidence/ATTRIBUTION.md)
 - [Annotated bibliography](sources.md) · [Source registry](sources.yaml)
+- [Archived links for Cruz (S02)](CHANGELOG.md#2026-12-27--source-access)
 
 ## Academic Paper Editions (PDF & LaTeX)
 

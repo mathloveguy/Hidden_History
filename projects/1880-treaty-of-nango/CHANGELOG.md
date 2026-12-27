@@ -4,6 +4,16 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-27 — Source access
+
+The publisher's article and PDF links for Cruz (S02) returned HTTP 404. Readers can use the [archived journal record](https://web.archive.org/web/20240530075326/https://periodicos.ufba.br/index.php/rhufba/article/view/52421) and [archived PDF](https://web.archive.org/web/20240906092727/https://periodicos.ufba.br/index.php/rhufba/article/download/52421/28321). The archived PDF matches the research copy byte for byte. The verified source register and findings are unchanged.
+
+## 2026-12-27 — AI translation corrections
+
+- French (§6.2): clarified Seïdou’s reported offer of the Niger as far as Timbuktu by removing the added term for cession.
+- Arabic (§§4.3, 4.6): restored the romanization of the inscription, distinguished Gallieni’s notes from his memoir, and clarified that the governor’s letter eased suspicion.
+- Arabic typesetting: unified citation and link colors with body text to prevent color bleed, and adjusted two tables to eliminate vertical overflow.
+
 ## [1.1.0] - 2026-12-26
 ### Publication Format & Multilingual Editions
 - Added human-readable academic-paper editions (`manuscripts/1880-treaty-of-nango-en.tex` and `manuscripts/1880-treaty-of-nango-en.pdf`) built via `scripts/build_manuscripts.py` with a complete, self-contained scholarly References section and a concise Declaration of Use of AI.
