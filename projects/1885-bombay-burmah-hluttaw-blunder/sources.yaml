@@ -1,0 +1,156 @@
+sources:
+- id: P01
+  tier: Tier 1
+  type: parliamentary_blue_book
+  title: Correspondence relating to Burmah since the Accession of King Theebaw in October, 1878 (Burmah. (1886.))
+  author_or_issuer: British parliamentary publication of official correspondence, with royal, company and administrative enclosures
+    (London, Eyre and Spottiswoode)
+  date: 1886 (documents cited here dated 1885)
+  language: en
+  repository: Internet Archive, india.history.resource.109537
+  call_number_or_locator: Title n4. No. 117 and associated papers, pp. 178–188, 195–209. Subsequent correspondence, pp. 219, 250–258.
+    Add 16 to these printed pages for the one-based PDF page, 15 for the Internet Archive leaf number.
+  canonical_url: https://archive.org/details/india.history.resource.109537
+  persistent_id: ark:/13960/s2br3sqj98n
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+  license_status: Public domain (1886 British official parliamentary print)
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: A translation of this judgment, with a few marginal notes by Mr. Jones, is herewith submitted.
+  notes: Scans inspected in English. P. 205 §7 identifies company annotations to the translated judgment. No autograph or original
+    Burmese judgment or payment order inspected. The government file selects the arguments of officials and interested parties.
+    Jones disputed the inclusion of 18,728 logs neaped in 1881. Popert urged deduction of drift logs already counted (pp. 200, 202).
+    British officials challenged the demand and sought concessions. The parliamentary print documents this transmission without
+    establishing the original wording or the origin of the error. See sources.md for the separate writers, recipients and uses
+    of each enclosure.
+  pdf_url: https://archive.org/download/india.history.resource.109537/109537.pdf
+
+- id: P02
+  tier: Tier 2
+  type: near_contemporary_account
+  title: Burma, after the Conquest, viewed in its Political, Social, and Commercial Aspects, from Mandalay
+  author_or_issuer: Grattan Geary, editor of the Bombay Gazette
+  date: '1886'
+  language: en
+  repository: Internet Archive, burmaafterconqu00geargoog
+  call_number_or_locator: London, Sampson Low, Marston, Searle, & Rivington. Title, preface and contents (PDF 5, 7–8, 11, 16).
+    Chapter X, King Theebaw’s Home and Foreign Policy, pp. 133–137 (n152–156, PDF 153–157), especially pp. 134–136.
+  canonical_url: https://archive.org/details/burmaafterconqu00geargoog
+  persistent_id: ark:/13960/t0cv4mg8x
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+  license_status: Public domain (1886 publication)
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Contemporary journalist writing for readers assessing annexation and trade. The preface expresses reservations about annexation
+    within an imperial perspective. Pages 134–136 report a double royalty and a failed compromise. His claims about intent and
+    the place of foreign relations in British policy are interpretations. No settlement instrument or council minutes are reproduced
+    there.
+  pdf_url: https://archive.org/download/burmaafterconqu00geargoog/burmaafterconqu00geargoog.pdf
+
+- id: P03
+  tier: Tier 2
+  type: near_contemporary_history
+  title: Burma under British Rule—and Before, Vol. 1
+  author_or_issuer: John Nisbet, former Conservator of Forests in Burma
+  date: '1901'
+  language: en
+  repository: Internet Archive, dli.ministry.01062
+  call_number_or_locator: Westminster, Archibald Constable & Co. Ltd. Vol. I, title and preface (PDF 6, 10), pp. 76–80 (n92–96,
+    PDF 93–97), especially pp. 77–78.
+  canonical_url: https://archive.org/details/dli.ministry.01062
+  persistent_id: ark:/13960/t89h5x01h
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+  license_status: Public domain (1901 publication)
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  notes: Retrospective account for readers interested in colonial Burma and its economic prospects. His service in forestry gave
+    him professional familiarity but no demonstrated direct access here to the calculation or treasury books. His account follows
+    a British administrative perspective and cannot be counted as independent corroboration.
+  pdf_url: https://archive.org/download/dli.ministry.01062/11634.E17990_Burma_Under_British_Rule_And_Before.pdf
+
+- id: S01
+  tier: Tier 3
+  type: regional_chronicle_edition
+  title: ဒုတိယမဟာရာဇဝင်တော်ကြီး - ခေါ် ကုန်းဘောင်ဆက်မဟာရာဇဝင်တော်ကြီး (တတိယတွဲ)
+  author_or_issuer: ဦးမောင်မောင်တင် (U Maung Maung Tin)
+  date: August 1968 (third printing inspected)
+  language: my
+  repository: KBRL, Myanmar, book 004352
+  call_number_or_locator: Volume III. Rangoon, Ledi Mandaing Press. PDF 2–3 (title and printing note), printed pp. 701–710 (one-based PDF 720–729), especially
+    pp. 701–702, 705–709.
+  canonical_url: https://www.kbrl.gov.mm/old/book/details/004352?categoryId=34
+  pdf_url: https://www.kbrl.gov.mm/old/book/download/004352
+  persistent_id: KBRL book 004352
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+  license_status: Rights in this printing and scan undetermined. Only short phrases quoted for textual criticism. No facsimiles
+    reproduced.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: ငါးသောင့်းခြောက်ထောင်ကျော်
+  notes: Catalogue title. KBRL 004352 is a local catalogue number only. No archival persistent identifier or working Wayback snapshot confirmed. The Konbaung chronicle recounts court actions for later readers from a royal perspective, emphasizing
+    efforts to avert war. Classified conservatively as regional historiography for the edition consulted. The compilation date
+    of this particular account, its access to the original orders and its independence from other transmissions have not been established.
+    It reports non-payment and seizure (pp. 706–707) but gives no final accounting or confirmation of remission.
+
+- id: M01
+  tier: Tier 4
+  type: reference
+  title: တတိယ အင်္ဂလိပ် - မြန်မာစစ် (Third Anglo-Burmese War)
+  author_or_issuer: Burmese Wikipedia contributors
+  date: 2026-03-19 (revision 1020968)
+  language: my
+  repository: Burmese Wikipedia
+  call_number_or_locator: Wikitext lines 27, 31, 33–41, 57. Full revision read (158 lines).
+  canonical_url: https://my.wikipedia.org/w/index.php?title=%E1%80%90%E1%80%90%E1%80%AD%E1%80%9A_%E1%80%A1%E1%80%84%E1%80%BA%E1%80%B9%E1%80%82%E1%80%9C%E1%80%AD%E1%80%95%E1%80%BA_-_%E1%80%99%E1%80%BC%E1%80%94%E1%80%BA%E1%80%99%E1%80%AC%E1%80%85%E1%80%85%E1%80%BA&oldid=1020968
+  persistent_id: https://my.wikipedia.org/w/index.php?title=%E1%80%90%E1%80%90%E1%80%AD%E1%80%9A_%E1%80%A1%E1%80%84%E1%80%BA%E1%80%B9%E1%80%82%E1%80%9C%E1%80%AD%E1%80%95%E1%80%BA_-_%E1%80%99%E1%80%BC%E1%80%94%E1%80%BA%E1%80%99%E1%80%AC%E1%80%85%E1%80%85%E1%80%BA&oldid=1020968
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+  license_status: CC BY-SA 4.0
+  inspection_level: full_text
+  ocr_or_scan_checked: false
+  verified_excerpt_original: သစ် ၈၀၀၀၀ ကျော် တန်ဖိုးငွေ ၂၃ သိန်းကျော်ကို ဘုံဘေ-ဘာမားကုမ္ပဏီက ပေးလျှော်စေရန် မြန်မာလွှတ်ရုံးတော်က
+    စီရင်ဆုံးဖြတ်ခဲ့သည်။
+  notes: Popular account only. The note at line 41 names a book and pages 30–33. That book was not inspected. No line of descent
+    from the chronicle is assumed.
+
+- id: M02
+  tier: Tier 4
+  type: reference
+  title: Third Anglo-Burmese War
+  author_or_issuer: English Wikipedia contributors
+  date: 2026-12-11 (revision 1390862769)
+  language: en
+  repository: English Wikipedia
+  call_number_or_locator: Wikitext line 44 (Background), compare line 63. Full revision read (123 lines).
+  canonical_url: https://en.wikipedia.org/w/index.php?title=Third_Anglo-Burmese_War&oldid=1390862769
+  persistent_id: https://en.wikipedia.org/w/index.php?title=Third_Anglo-Burmese_War&oldid=1390862769
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+  license_status: CC BY-SA 4.0
+  inspection_level: full_text
+  ocr_or_scan_checked: false
+  notes: Popular account only. Describes the fine, seizure and ultimatum. Gives no amount or count for the 1885 timber charge.
+    Line 63 has an unrelated figure.
+
+- id: M03
+  tier: Tier 4
+  type: reference
+  title: Bombay Burmah Trading Corporation
+  author_or_issuer: English Wikipedia contributors
+  date: 2026-12-10 (revision 1390633680)
+  language: en
+  repository: English Wikipedia
+  call_number_or_locator: Wikitext line 58 (History), compare lines 31, 35, 66, 69. Full revision read (104 lines).
+  canonical_url: https://en.wikipedia.org/w/index.php?title=Bombay_Burmah_Trading_Corporation&oldid=1390633680
+  persistent_id: https://en.wikipedia.org/w/index.php?title=Bombay_Burmah_Trading_Corporation&oldid=1390633680
+  snapshot_url: null
+  accessed_date: '2026-12-27'
+  license_status: CC BY-SA 4.0
+  inspection_level: full_text
+  ocr_or_scan_checked: false
+  notes: Popular account only. Describes the dispute as a pretext for conquest. Gives no amount or count for the 1885 timber charge.
+    Other figures concern the modern firm.

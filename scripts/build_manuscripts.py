@@ -48,6 +48,8 @@ MINOR_REVISION_NOTES: dict[str, str] = {
           "que el revisor y comprobadas solo por este, sin una nueva revisión por otra empresa.",
     "ja": "この審査で求められた軽微な修正は、審査者と同じ企業のモデルが反映し、審査者のみが再確認した。"
           "別の企業による再審査は行っていない。",
+    "my": "ထိုစိစစ်မှုက တောင်းဆိုသော အသေးစား ပြင်ဆင်ချက်များကို စိစစ်သူနှင့် ကုမ္ပဏီတူ မော်ဒယ်က ပြင်ဆင်ပြီး "
+          "ထိုစိစစ်သူကသာ ပြန်လည်စစ်ဆေးခဲ့သည်။ အခြားကုမ္ပဏီ၏ ထပ်မံစစ်ဆေးမှု မရှိပါ။",
 }
 
 # Localized academic paper strings (clean scholarly style; no internal repo jargon)
@@ -239,6 +241,28 @@ LANG_META: dict[str, dict[str, str]] = {
         "refs_snapshot": "ウェブアーカイブ",
         "rtl": "false",
     },
+    "my": {
+        "decl_title": "AI အသုံးပြုမှုဆိုင်ရာ ကြေညာချက်။",
+        "decl_body": (
+            "ခေါင်းစဉ်ရွေးချယ်ခြင်းနှင့် မော်ကွန်းရှာဖွေခြင်းမှ ခွဲခြမ်းစိတ်ဖြာခြင်း၊ ရေးသားခြင်း၊ ပြင်ဆင်ခြင်းအထိ ဤလေ့လာချက်ကို "
+            "လူသားစာရေးသူ၏ ဝင်ရောက်စွက်ဖက်မှုမရှိဘဲ AI အေးဂျင့်များက အပြည့်အဝ ဆောင်ရွက်ခဲ့သည်။ ထုတ်ဝေမှုမပြုမီ "
+            "အခြားကုမ္ပဏီတစ်ခု၏ AI မော်ဒယ်က သီးခြားလွတ်လပ်စွာ စိစစ်ဝေဖန်သုံးသပ်ပြီးဖြစ်သည်။ သို့သော် လူသားသုတေသီက "
+            "အတည်ပြုထားခြင်း မရှိသဖြင့် ကိုးကားထားသော မူရင်းအထောက်အထားများကို စာဖတ်သူ ကိုယ်တိုင် စစ်ဆေးသင့်သည်။"
+        ),
+        "decl_trans": (
+            "ဤမြန်မာဘာသာတည်းဖြတ်မူသည် အင်္ဂလိပ်မူရင်းကို AI က ဘာသာပြန်ထားခြင်းဖြစ်သည်။ မူရင်းအထောက်အထား ကိုးကားချက်များကို "
+            "မူရင်းဘာသာအတိုင်း ထားရှိသည်။ အထက်ပါ သီးခြား AI စိစစ်မှုသည် အင်္ဂလိပ်မူအတွက်သာ ဖြစ်သည်။"
+        ),
+        "refs_heading": "ကိုးကားချက်များ",
+        "refs_primary": "မူရင်းအထောက်အထားများ",
+        "refs_secondary": "ဒုတိယအဆင့် သုတေသနစာများ",
+        "refs_baseline": "စိစစ်ခဲ့သော ကိုးကားဆောင်းပါးများ",
+        "refs_locator": "စာမျက်နှာ/နေရာ",
+        "refs_pid": "အမြဲတမ်း သတ်မှတ်အမှတ်",
+        "refs_accessed": "ဝင်ရောက်ကြည့်ရှုသည့်ရက်",
+        "refs_snapshot": "ဝဘ်မော်ကွန်း",
+        "rtl": "false",
+    },
     "zh": {
         "decl_title": "人工智能使用声明。",
         "decl_body": (
@@ -330,6 +354,7 @@ LANG_META: dict[str, dict[str, str]] = {
 # Script detection ranges
 CJK_RE = re.compile(r"[\u3000-\u303F\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]")
 KANA_RE = re.compile(r"[\u3040-\u30FF]")
+MYANMAR_RE = re.compile(r"[\u1000-\u109F]")
 ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")
 
 # Citation patterns: [P01], [P01, p. 155], [P01; S02], [P01, pp. 405–410]
@@ -346,7 +371,7 @@ CLAIM_PAREN_RE = re.compile(
 REF_HEADING_RE = re.compile(
     r"^##\s+(?:\d+\.\s*)?(?:References|Bibliography|Références(?:\s+bibliographiques)?|"
     r"Referencias(?:\s+bibliográficas)?|Quellen-\s+und\s+Literaturverzeichnis|Marejeleo|"
-    r"Mga\s+Sanggunian|Referans|参考文献|المصادر\s+والمراجع|ఆధారాలు\s+మరియు\s+గ్రంథసూచి|"
+    r"Mga\s+Sanggunian|Referans|参考文献|ကိုးကားချက်များ|المصادر\s+والمراجع|ఆధారాలు\s+మరియు\s+గ్రంథసూచి|"
     r"संदर्भ\s+एवं\s+ग्रंथसूची)\s*$",
     re.IGNORECASE,
 )
@@ -601,6 +626,7 @@ class ParsedManuscript:
     uses_cjk: bool
     uses_arabic: bool
     uses_kana: bool = False
+    uses_myanmar: bool = False
 
 
 def parse_table_row(line: str) -> list[str]:
@@ -842,6 +868,7 @@ def parse_manuscript_md(md_text: str) -> ParsedManuscript:
         body_blocks=body_blocks,
         uses_cjk=bool(CJK_RE.search(md_text)),
         uses_kana=bool(KANA_RE.search(md_text)),
+        uses_myanmar=bool(MYANMAR_RE.search(md_text)),
         uses_arabic=bool(ARABIC_RE.search(md_text)),
     )
 
@@ -1079,6 +1106,8 @@ def build_latex_document(
         preamble.append(r"\setCJKmainfont[AutoFakeSlant=0.18,BoldFont={Hiragino Mincho ProN W6}]{Hiragino Mincho ProN W3}")
         preamble.append(r'\XeTeXlinebreaklocale "ja"')
         preamble.append(r"\XeTeXlinebreakskip = 0pt plus 1pt")
+    elif lang == "my":
+        preamble.append(rf"\setmainfont{libertinus_spec}")
     elif lang == "zh":
         preamble.append(r"\usepackage{xeCJK}")
         preamble.append(rf"\setmainfont{libertinus_spec}")
@@ -1125,6 +1154,24 @@ def build_latex_document(
             preamble.append(r"\TeXXeTstate=1")
             preamble.append(r"\newcommand{\RLArabic}[1]{{\arabicfont\beginR #1\endR}}")
 
+    if lang == "my" or parsed.uses_myanmar or MYANMAR_RE.search(src_blob):
+        # Noto Serif Myanmar has no Latin digits or punctuation, and Libertinus
+        # has no Myanmar glyphs, so switch fonts by character class.
+        preamble.extend([
+            r"\newfontfamily\myanmarfont[Script=Myanmar,Renderer=HarfBuzz]{Noto Serif Myanmar}",
+            r'\XeTeXlinebreaklocale "my"',
+            r"\XeTeXlinebreakskip = 0pt plus 1pt",
+            r"\XeTeXinterchartokenstate=1",
+            r"\newXeTeXintercharclass\myanmarclass",
+            r"\newcount\myanmarchar",
+            r'\myanmarchar="1000',
+            r'\loop\XeTeXcharclass\myanmarchar=\myanmarclass \ifnum\myanmarchar<"109F \advance\myanmarchar by 1 \repeat',
+            r"\XeTeXinterchartoks 0 \myanmarclass={\bgroup\myanmarfont}",
+            r"\XeTeXinterchartoks 4095 \myanmarclass={\bgroup\myanmarfont}",
+            r"\XeTeXinterchartoks \myanmarclass 0={\egroup}",
+            r"\XeTeXinterchartoks \myanmarclass 4095={\egroup}",
+        ])
+
     # Classic scholarly journal palette & spacing
     preamble.extend([
         r"\definecolor{ink}{HTML}{1A1F24}",
@@ -1134,7 +1181,7 @@ def build_latex_document(
         r"\definecolor{quotebg}{HTML}{F7F8FA}",
         r"\definecolor{citecolor}{HTML}{1D4B7A}",
         r"\color{ink}",
-        r"\setstretch{1.22}" if lang not in {"ar", "te", "hi", "zh", "ja"} else r"\setstretch{1.32}",
+        r"\setstretch{1.22}" if lang not in {"ar", "te", "hi", "zh", "ja", "my"} else r"\setstretch{1.32}",
         r"\setlength{\parskip}{0.48em}",
         r"\setlength{\parindent}{0pt}",
         r"\emergencystretch=3em",

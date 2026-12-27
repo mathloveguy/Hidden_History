@@ -1,0 +1,128 @@
+claims:
+  - id: "C01"
+    core: true
+    statement: >
+      In the English print of the 23 August order, the two items sum to Rs. 1,149,533.
+      The printed subtotal of Rs. 1,179,533 doubles to the Rs. 2,359,066 demand.
+      The recalculated double is Rs. 2,299,066. The 12 August judgment gives a rule
+      for doubling revenue. The numerical valuation appears in a margin of a translation
+      annotated in part by Jones. Symes reported the Rs. 60,000 excess on 8 September.
+      Neither the original court amount nor the origin of the discrepancy is established.
+    mainstream_contrast: >
+      M01 gives over twenty-three lakhs without distinguishing the printed figures.
+      M02 and M03 omit the amount and count for this 1885 timber charge.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "PROVISIONAL-HYPOTHESIS"
+    baseline_sources:
+      - source_id: "M01"
+        locator: "Revision 1020968, lines 27, 31, 33 and 57"
+      - source_id: "M02"
+        locator: "Revision 1390862769, line 44, compare line 63"
+      - source_id: "M03"
+        locator: "Revision 1390633680, line 58, compare lines 31, 35, 66, 69"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "No. 117, pp. 178, 183, 202–205, especially p. 204 and p. 205 §7"
+        note: "Government file, judgment body and margin, Symes on Jones's annotations. Individual notes are unsigned."
+      - source_id: "P01"
+        locator: "No. 117, enclosure 10, pp. 207 §2 and 208–209"
+        note: "Symes's interpretation and translated collection order. Both products can be checked within p. 209 alone."
+    counter_or_nuance_sources:
+      - source_id: "S01"
+        locator: "pp. 701–702, PDF 720–721"
+        note: "The chronicle gives double the royal rate and over 2.3 million, compatible with the demand."
+      - source_id: "P01"
+        locator: "pp. 205 §6, 251, 256 §2"
+        note: "About 23 lakhs, two million and upwards, and 23 lakhs and upwards differ in precision."
+      - source_id: "P02"
+        locator: "Chapter X, pp. 134–136"
+        note: "Double royalty and 23 lakhs. The account of intended non-collection is conjectural."
+      - source_id: "P03"
+        locator: "Vol. I, pp. 77–78"
+        note: "Nearly 11 lakhs doubled and 23 lakhs demanded, with foresters' claims discussed separately."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.1 (2026-12-27)."
+
+  - id: "C02"
+    core: true
+    statement: >
+      The May letter alleges over 80,000 deliveries and accounts for over 32,000 logs
+      over two years. Symes's later summary gives 80,000 worked and 32,000 paid for.
+      The printed judgment uses a three-year comparison to assess 56,177 excess logs,
+      a figure whose factual and contractual basis was disputed.
+    mainstream_contrast: >
+      M01 describes over 80,000 extracted and over 30,000 reported, then a joint check
+      confirming the gross figure. It associates the payment with the value of over
+      80,000 logs and omits the 56,177 excess and the doubling rule.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "PROVISIONAL-HYPOTHESIS"
+    baseline_sources:
+      - source_id: "M01"
+        locator: "Revision 1020968, lines 27, 31, 41, 57"
+      - source_id: "M02"
+        locator: "Revision 1390862769, line 44"
+      - source_id: "M03"
+        locator: "Revision 1390633680, line 58"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "pp. 179–180 and p. 205 §4"
+        note: "Two years of alleged deliveries, three years of returns requested. The printed 1245 and 1426 and the footnote dates are left as given."
+      - source_id: "P01"
+        locator: "p. 184 B, pp. 202–204 and 208–209"
+        note: "The petition and judgment repeat 89,800 and 32,128. The later forest total of 114,133 less 57,956 gives 56,177, also used in the order."
+      - source_id: "S01"
+        locator: "pp. 701–702, PDF 720–721"
+        note: "The chronicle distinguishes the gross quantity from the excess of over 56,000. Its independence is unknown."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "pp. 180–188, 196–197, 200, 202–206"
+        note: "Jones challenged the inclusion of 18,728 logs neaped in 1881 (pp. 200, 202). Popert reported delayed registration in 1882–83 of logs neaped in 1881–82 and argued for deducting drift already counted. Symes questioned the data and considered the demand excessive (§8, p. 206). Also competing petition, lease schedules, marginal estimates, intermediate three-log error and separate foresters' expenses."
+      - source_id: "P01"
+        locator: "pp. 198–201, Andreino letters of 12, 13, 15 and 16 August"
+        note: "56,702 persists after a reading without a copy. Reports about the sum and possible lease cancellation vary."
+      - source_id: "P01"
+        locator: "pp. 250–252"
+        note: "The October defense of the record comparison includes both over 56,000 and over 26,000 and uses 1884 for two years."
+      - source_id: "P03"
+        locator: "Vol. I, pp. 77–78"
+        note: "Summarized complaint, lump sums, disputed record quality and separate claims."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.1 (2026-12-27)."
+
+  - id: "C03"
+    core: true
+    statement: >
+      The translated 4 November reply offers assistance on petition. The Burmese
+      chronicle describes intended relief without stating that condition in the
+      passage. It also reports non-payment and seizure. Neither text records a final
+      settlement or the amount realised.
+    mainstream_contrast: >
+      M01 presents remission as already granted to prevent hardship. It introduces
+      five demands after mentioning relief and treats the reply separately.
+      It neither dates remission to 4 November nor denies a petition. M02 discusses
+      seizure and M03 describes the dispute as a pretext for conquest.
+    verification_status: "ai-independently-verified"
+    confidence_tier: "PROVISIONAL-HYPOTHESIS"
+    baseline_sources:
+      - source_id: "M01"
+        locator: "Revision 1020968, lines 31, 33–41"
+      - source_id: "M02"
+        locator: "Revision 1390862769, line 44"
+      - source_id: "M03"
+        locator: "Revision 1390633680, line 58"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "No. 158, enclosures 9–10, pp. 256–257, especially §2"
+        note: "Legality, treasury liability, past and expected future service, petition, assistance and closure of intergovernmental discussion. The 9 November telegram derives from the reply."
+      - source_id: "S01"
+        locator: "pp. 705–709, PDF 724–728"
+        note: "The envoy relayed company representatives' request for relief. The chronicle reports non-payment, the Hluttaw's proposal for a tribunal formed by a state friendly to both parties, seizure of elephants and forest property and the ensuing ultimatum (pp. 706–707), then intended relief and dispatch. The recorded dispatch day differs from the translated letter's date."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "pp. 206–209, 219, 250–254, 258"
+        note: "Instalments, default provision, Jones's account of raft stoppage, specific arbitration proposal, October positions and instruction to advance."
+      - source_id: "P02"
+        locator: "Chapter X, pp. 135–136"
+        note: "Geary conjectures that the Kinwoon Mingyee sought to prevent collection by proposing an impossible fine against the Tyndah's preference for a severe but payable one. He reports an unsuccessful settlement offer and emphasizes foreign relations."
+      - source_id: "P03"
+        locator: "Vol. I, pp. 77–80"
+        note: "Retrospective account of default terms and interference with rafts, possibly dependent on the British papers."
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.1 (2026-12-27)."

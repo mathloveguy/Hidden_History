@@ -1,0 +1,56 @@
+slug: "1885-bombay-burmah-hluttaw-blunder"
+title: "The 60,000-Rupee Discrepancy in the 1885 Bombay-Burmah Payment Order"
+subtitle: "What the printed order, annotated judgment and Burmese chronicle say about timber and relief"
+
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "PROVISIONAL-HYPOTHESIS"
+
+regions:
+  - "Southeast Asia"
+countries_modern:
+  - "Myanmar"
+time_period:
+  start_year: 1885
+  end_year: 1886
+  label: "May–November 1885 (Blue Book printed 1886)"
+
+languages:
+  manuscripts: ["en", "my"]
+  primary_sources:
+    - "en"
+  secondary_sources:
+    - "my"
+    - "en"
+
+tags:
+  - "Third Anglo-Burmese War"
+  - "Bombay Burmah Trading Corporation"
+  - "Hluttaw"
+  - "Konbaung dynasty"
+  - "Burma"
+  - "Myanmar"
+  - "arithmetic"
+
+version: "1.0.0"
+published_date: "2026-12-27"
+last_verified: "2026-12-27"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.1, 2026-12-27) after one FAIL / REWORK round. Minor fixes in version 0.2.1 were made by an Anthropic model, the same company as the verifier, and did not get a cross-company check. The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "Gemini Helium (XHigh), Google"
+    - "GPT-6 (Codex), OpenAI"
+  minor_revision_models: ["Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"]
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+
+summary: >
+  The English text of the 23 August 1885 payment order demands Rs. 2,359,066.
+  Doubling its two line items after addition gives Rs. 2,299,066. Symes identified
+  the Rs. 60,000 discrepancy on 8 September. The translated judgment applies
+  double revenue to 56,177 excess logs. A valuation appears in its annotated
+  margin. A Burmese chronicle distinguishes that stage from earlier complaints
+  about over 80,000 logs and reports non-payment, seizure and intended relief. A translated diplomatic
+  reply offers assistance on petition. The original valuation and final outcome
+  remain unresolved.

@@ -1,0 +1,23 @@
+claim,source,printed_page,quantity,unit,expression,recomputed,printed_comparator
+C01,P01,209,du amount,rupees,48326*22,1063172,1063172
+C01,P01,209,hlwa amount,rupees,7851*11,86361,86361
+C01,P01,209,subtotal,rupees,1063172+86361,1149533,1179533
+C01,P01,209,subtotal discrepancy,rupees,1179533-1149533,30000,
+C01,P01,209,demand from printed subtotal,rupees,2*1179533,2359066,2359066
+C01,P01,209,double from line items,rupees,2*(1063172+86361),2299066,
+C01,P01,207,difference reported by Symes,rupees,2359066-2299066,60000,60000
+C01,P01,209,shortfall from 23 lakhs,rupees,2300000-2299066,934,
+C02,P01,184,petition gross,logs,42233+47567,89800,89800
+C02,P01,184,petition accounts,logs,18259+13869,32128,32128
+C02,P01,202,judgment forest account,logs,93791+20021+321,114133,114133
+C02,P01,202,marginal forest account,logs,109669+4388,114057,114057
+C02,P01,202,unexplained gap,logs,114133-114057,76,
+C02,P01,203,accounts by year,logs,23391+18423+14364,56178,56178
+C02,P01,203,accounts by class,logs,44008+12170,56178,56178
+C02,P01,203,marginal paid table,logs,55701+32661+19174,107536,107536
+C02,P01,203,intermediate difference,logs,49783+7851+321,57955,57958
+C02,P01,203,intermediate check,logs,114133-56178,57955,57958
+C02,P01,203,deductions,logs,56178+1457+321,57956,57956
+C02,P01,203,excess by subtraction,logs,114133-57956,56177,56177
+C02,P01,203,excess by addition,logs,48326+7851,56177,56177
+C02,P01,204,marginal estimate of expenses,rupees,56177*10,561770,561770
