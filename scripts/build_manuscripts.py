@@ -219,6 +219,26 @@ LANG_META: dict[str, dict[str, str]] = {
         "refs_snapshot": "Achiv entènèt",
         "rtl": "false",
     },
+    "ja": {
+        "decl_title": "AIの利用に関する表明。",
+        "decl_body": (
+            "本研究は、テーマ選定と史料調査から分析、執筆、改訂に至るまで、人間の著者の介入なしにすべてAIエージェントが行った。"
+            "公開前に、別の企業のAIモデルによる独立した敵対的審査を通過している。ただし人間の研究者による検証は受けていないため、"
+            "読者は引用した一次史料を各自で確認されたい。"
+        ),
+        "decl_trans": (
+            "この日本語版は英語原稿のAI翻訳である。一次史料の引用はすべて原語のまま保持した。上記の独立AI審査は英語版を対象とする。"
+        ),
+        "refs_heading": "参考文献",
+        "refs_primary": "一次史料",
+        "refs_secondary": "二次研究",
+        "refs_baseline": "検討した参照記述",
+        "refs_locator": "該当箇所",
+        "refs_pid": "永続識別子",
+        "refs_accessed": "閲覧日",
+        "refs_snapshot": "ウェブアーカイブ",
+        "rtl": "false",
+    },
     "zh": {
         "decl_title": "人工智能使用声明。",
         "decl_body": (
@@ -309,6 +329,7 @@ LANG_META: dict[str, dict[str, str]] = {
 
 # Script detection ranges
 CJK_RE = re.compile(r"[\u3000-\u303F\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]")
+KANA_RE = re.compile(r"[\u3040-\u30FF]")
 ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")
 
 # Citation patterns: [P01], [P01, p. 155], [P01; S02], [P01, pp. 405–410]
@@ -579,6 +600,7 @@ class ParsedManuscript:
     body_blocks: list[tuple[str, Any]]
     uses_cjk: bool
     uses_arabic: bool
+    uses_kana: bool = False
 
 
 def parse_table_row(line: str) -> list[str]:
@@ -819,6 +841,7 @@ def parse_manuscript_md(md_text: str) -> ParsedManuscript:
         title=title,
         body_blocks=body_blocks,
         uses_cjk=bool(CJK_RE.search(md_text)),
+        uses_kana=bool(KANA_RE.search(md_text)),
         uses_arabic=bool(ARABIC_RE.search(md_text)),
     )
 
@@ -986,7 +1009,7 @@ def build_latex_document(
     is_rtl = cfg["rtl"] == "true"
 
     src_blob = yaml.safe_dump(sources, allow_unicode=True)
-    need_cjk = lang == "zh" or parsed.uses_cjk or bool(CJK_RE.search(src_blob))
+    need_cjk = lang in {"zh", "ja"} or parsed.uses_cjk or bool(CJK_RE.search(src_blob))
     need_arabic = lang == "ar" or parsed.uses_arabic or bool(ARABIC_RE.search(src_blob))
 
     slug = str(meta.get("slug") or "")
@@ -1050,6 +1073,12 @@ def build_latex_document(
         if need_cjk:
             preamble.append(r"\usepackage{xeCJK}")
             preamble.append(r"\setCJKmainfont{Songti SC}")
+    elif lang == "ja":
+        preamble.append(r"\usepackage{xeCJK}")
+        preamble.append(rf"\setmainfont{libertinus_spec}")
+        preamble.append(r"\setCJKmainfont[AutoFakeSlant=0.18,BoldFont={Hiragino Mincho ProN W6}]{Hiragino Mincho ProN W3}")
+        preamble.append(r'\XeTeXlinebreaklocale "ja"')
+        preamble.append(r"\XeTeXlinebreakskip = 0pt plus 1pt")
     elif lang == "zh":
         preamble.append(r"\usepackage{xeCJK}")
         preamble.append(rf"\setmainfont{libertinus_spec}")
@@ -1084,7 +1113,11 @@ def build_latex_document(
         preamble.append(rf"\setmainfont{libertinus_spec}")
         if need_cjk:
             preamble.append(r"\usepackage{xeCJK}")
-            preamble.append(r"\setCJKmainfont[AutoFakeBold=2.0]{Songti SC}")
+            if parsed.uses_kana or KANA_RE.search(src_blob):
+                # Songti SC lacks some kana punctuation (for example U+30FB).
+                preamble.append(r"\setCJKmainfont[BoldFont={Hiragino Mincho ProN W6}]{Hiragino Mincho ProN W3}")
+            else:
+                preamble.append(r"\setCJKmainfont[AutoFakeBold=2.0]{Songti SC}")
             preamble.append(r'\xeCJKsetcharclass{"2013}{"2014}{0}')
             preamble.append(r'\xeCJKsetcharclass{"2018}{"201F}{0}')
         if need_arabic:
@@ -1101,7 +1134,7 @@ def build_latex_document(
         r"\definecolor{quotebg}{HTML}{F7F8FA}",
         r"\definecolor{citecolor}{HTML}{1D4B7A}",
         r"\color{ink}",
-        r"\setstretch{1.22}" if lang not in {"ar", "te", "hi", "zh"} else r"\setstretch{1.32}",
+        r"\setstretch{1.22}" if lang not in {"ar", "te", "hi", "zh", "ja"} else r"\setstretch{1.32}",
         r"\setlength{\parskip}{0.48em}",
         r"\setlength{\parindent}{0pt}",
         r"\emergencystretch=3em",
