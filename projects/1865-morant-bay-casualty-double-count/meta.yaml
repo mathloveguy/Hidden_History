@@ -1,0 +1,31 @@
+slug: 1865-morant-bay-casualty-double-count
+title: Counting the Dead after Morant Bay
+subtitle: How 354 executions figured in a reported toll of 439
+finding_type: Type C
+narrative_target: popular_reference
+verification_status: "ai-independently-verified"
+confidence_tier: DIRECT-PRIMARY
+regions: [Caribbean]
+countries_modern: [Jamaica, United Kingdom]
+time_period:
+  start_year: 1865
+  end_year: 1866
+  label: "The suppression and the inquiry, with a comparison of later accounts"
+languages:
+  manuscripts: [en]
+  primary_sources: [en]
+  secondary_sources: [en]
+tags: [Morant Bay, martial law, Jamaica Royal Commission, casualty counts, reference history]
+version: "1.0.0"
+published_date: "2026-12-27"
+last_verified: "2026-12-27"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.1, 2026-12-27) after one FAIL / REWORK round. Two final wording fixes were applied by a model from the verifier's company and re-checked by that verifier only. The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models: ["OpenAI GPT-6 (Codex)"]
+  minor_revision_models: ["Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"]
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+summary: >
+  English Wikipedia describes 354 people executed after arrest as additional to 439 killed directly.
+  The Jamaica Royal Commission’s summary includes 354 executions in 439 suppression deaths. One regional subtotal exceeds the figures in its narrative by two.
+  Conflicting dates for George William Gordon illustrate the limits of the administrative record.

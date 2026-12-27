@@ -1,0 +1,57 @@
+claims:
+  - id: C01
+    core: true
+    statement: The commission’s reported 439 suppression deaths include 354 executions by order of courts-martial. The summary’s four station entries total 354, leaving 85 within the reported total. Its grouped 89 exceeds the sum of two narrative figures by two.
+    mainstream_contrast: The English Wikipedia body implies 793 by addition. Its lead is less conclusive. The figures were paired by August 2005. The October 2005 revision makes the additional group explicit. The 2010 pair adds a Bogle citation after the unchanged numerical sentence. A Jamaican column includes the executions within 439.
+    baseline_sources:
+      - {source_id: M01, locator: "1387694373, lead, Rebellion and response, Consequences in Britain", note: "No printed sum of 793."}
+      - {source_id: M07, locator: "21524236, paragraph beginning Governor Edward Eyre", note: "August pairing leaves overlap unspecified."}
+      - {source_id: M02, locator: "25279084, paragraph on Eyre’s troops", note: "Two figures with an ambiguous conjunction."}
+      - {source_id: M03, locator: "25281070, Rebellion and response", note: "Direct successor makes the extra group explicit."}
+      - {source_id: M04, locator: "396018226, Rebellion and response", note: "Contains the additive wording."}
+      - {source_id: M05, locator: "396021176, Rebellion and response", note: "Adds timing and Police News reference."}
+      - {source_id: M06, locator: "Punishments paragraph", note: "354 + 50 + 25 + 10 = 439."}
+    supporting_sources:
+      - {source_id: P01, locator: "Part I, pp. 24–26", note: "33 + 54 = 87 in the narrative. The table gives 89 and a total of 354. The periods may differ."}
+      - {source_id: P04, locator: "p. 65", note: "Express division including 85."}
+      - {source_id: P05, locator: "p. 393, col. 1", note: "Contemporary circulation."}
+    counter_or_nuance_sources:
+      - {source_id: P02, locator: "pp. 288, 291", note: "Hole’s minutes and approximate number tried have different scopes. His estimate of about sixty shot (answer 3) remains unreconciled with P01 p. 24."}
+      - {source_id: S01, locator: "Opening, notes 1–4", note: "Context and total. Compresses the report’s description of the agents."}
+    verification_status: "ai-independently-verified"
+    confidence_tier: DIRECT-PRIMARY
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.1 (2026-12-27)."
+
+  - id: C02
+    core: true
+    statement: The commission retained doubtful aliases and qualified its estimate of shootings by Maroons. Its arithmetic cannot establish the exact number of distinct victims.
+    mainstream_contrast: Espeut’s column assigns 25 to the Maroons without the commission’s qualification.
+    baseline_sources:
+      - {source_id: M06, locator: "Punishments paragraph", note: "Precise subdivision."}
+    supporting_sources:
+      - {source_id: P01, locator: "pp. 8, 25–26", note: "Witness assessments, local checks against execution lists, estimate, aliases and two undecided allegations involving three men and William Gray."}
+    counter_or_nuance_sources:
+      - {source_id: P01, locator: "p. 24", note: "25 deaths by casual shooting along the march."}
+      - {source_id: P02, locator: "p. 288, answer 3", note: "Hole estimated about sixty shot in the field or bush, names unknown. Scope may differ from P01 p. 24."}
+      - {source_id: P02, locator: "pp. 1, 16–17", note: "Eyre cites Fyfe’s return of 25 shot by Maroons, disputes M’Clintock’s estimates of at least 800 shot and probably 1,500 deaths overall, and reports Elkington’s ceiling of 500."}
+      - {source_id: S01, locator: "Discussion around notes 78–80", note: "Racial judgments about Black testimony on pre-rebellion conditions."}
+      - {source_id: P04, locator: "p. 132", note: "Underhill’s stronger minimum based on names."}
+    verification_status: "ai-independently-verified"
+    confidence_tier: DIRECT-PRIMARY
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.1 (2026-12-27)."
+
+  - id: C03
+    core: false
+    statement: The commission dated Gordon’s execution to 23 October, supported by the reporting chain in O’Connor’s letter. A mixed punishment return places his row under 24 October. The hour differs between accounts.
+    mainstream_contrast: The article’s date of 23 October agrees with the inquiry.
+    baseline_sources:
+      - {source_id: M01, locator: "Rebellion and response, Gordon paragraph", note: "23 October."}
+    supporting_sources:
+      - {source_id: P01, locator: "pp. 27, 37", note: "Trial review, insufficiency of evidence, proposed 8 a.m. execution and subsequent report of 7.10."}
+      - {source_id: P02, locator: "pp. 207, 272, 274", note: "O’Connor’s account and a separate return with mixed outcomes."}
+    counter_or_nuance_sources:
+      - {source_id: P03, locator: "pp. 110–111, 116–118", note: "Minister’s observation, Gordon’s account of the sentence and limited time to write."}
+      - {source_id: P04, locator: "pp. 103–104", note: "Underhill places notification to Gordon at 7.10 and execution at eight."}
+    verification_status: "ai-independently-verified"
+    confidence_tier: DIRECT-PRIMARY
+    verifier_notes: "Audited in Stage 5; final PASS on version 0.2.1 (2026-12-27)."

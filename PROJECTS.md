@@ -29,6 +29,7 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 
 | Slug | Title | Region & Era | Papers (PDF) | Type | Verification Status | Confidence Tier | Published |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [1865-morant-bay-casualty-double-count](projects/1865-morant-bay-casualty-double-count/) | Counting the Dead after Morant Bay | Jamaica (1865–1866) | [en](projects/1865-morant-bay-casualty-double-count/manuscripts/1865-morant-bay-casualty-double-count-en.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1839-humen-opium-jin-kilograms](projects/1839-humen-opium-jin-kilograms/) | Humen, 1839: a total in jin, a chest count, and one Wikipedia sentence | Guangdong, China (1839) | [en](projects/1839-humen-opium-jin-kilograms/manuscripts/1839-humen-opium-jin-kilograms-en.pdf) · [zh](projects/1839-humen-opium-jin-kilograms/manuscripts/1839-humen-opium-jin-kilograms-zh.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1819-six-acts-statutory-misstatements](projects/1819-six-acts-statutory-misstatements/) | When could a libel conviction lead to fourteen years’ transportation? | United Kingdom (1819–1830) | [en](projects/1819-six-acts-statutory-misstatements/manuscripts/1819-six-acts-statutory-misstatements-en.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-27 |
 | [1871-chicago-relief-report-arithmetic](projects/1871-chicago-relief-report-arithmetic/) | What Chicago’s Fire Relief Tables Counted | Chicago, United States (1871–1874) | [en](projects/1871-chicago-relief-report-arithmetic/manuscripts/1871-chicago-relief-report-arithmetic-en.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-27 |
@@ -48,6 +49,11 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 ---
 
 ## Project Summaries
+
+### [1865-morant-bay-casualty-double-count](projects/1865-morant-bay-casualty-double-count/) — Counting the Dead after Morant Bay
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*
+
+English Wikipedia describes 354 people executed after arrest as additional to 439 killed directly. The Jamaica Royal Commission’s summary includes the 354 executions in its 439 suppression deaths. One regional subtotal exceeds the figures in its narrative by two, and conflicting dates for George William Gordon show the limits of the administrative record.
 
 ### [1839-humen-opium-jin-kilograms](projects/1839-humen-opium-jin-kilograms/) — Humen, 1839: a total in jin, a chest count, and one Wikipedia sentence
 *`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*
