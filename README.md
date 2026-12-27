@@ -41,6 +41,7 @@ Every published project is also classified by **Finding Type** (`Type A: Archiva
 | [AGENTS.md](AGENTS.md) | Operating manual for AI agents working in this repository. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Guide for historians, archivists, and readers to challenge claims, report errors, or suggest sources. |
 | `projects/` | **Published outputs**: polished manuscripts, annotated bibliographies, parallel translations, verification reports, and machine-readable `meta.yaml`, `sources.yaml`, and `claims.yaml`. |
+| [`reader/`](reader/) | Interface and [map data](reader/GEOGRAPHY.md) for the offline atlas. [Build the reader](#read-the-collection-offline) to browse the published studies. |
 | `scripts/` | Automated build, validation, and quotation-checking suite: [`build_manuscripts.py`](scripts/build_manuscripts.py) (builds self-contained academic-paper `.tex` and `.pdf` manuscripts with full hyperlinked bibliographies from `sources.yaml`), [`validate_project.py`](scripts/validate_project.py) (draft/published package validator with multi-path support, `--compare-draft` post-`PASS` parity check, and `--check-git` private-file isolation check), [`check_quotes.py`](scripts/check_quotes.py) (draft-vs-`raw/` quotation matcher with historical-text folding and fuzzy diff hints), [`review_inputs.py`](scripts/review_inputs.py), and unit tests. |
 | `templates/` | Standard directory and file templates for new projects and local workspaces. |
 
@@ -61,19 +62,51 @@ python3 scripts/build_manuscripts.py projects/*/ --from-tex --jobs 2
 
 The second command replaces PDFs in place. It leaves TeX untouched and needs no translation drafts. To rebuild just one edition, pass one project directory and add, for example, `--lang fr`. The maintainer's separate `--compare-draft` check requires the private draft package and the original final verification report.
 
+For a new translation, use `python3 scripts/build_manuscripts.py projects/<slug> --source-md <translation.md> --source-lang <code>` with the private translated manuscript. Check the translated declaration, citations and original-language quotations. Hangul text uses xeCJK with AppleMyungjo alongside the fonts for Chinese and Japanese. A failed XeLaTeX run, missing final log or missing glyph stops the affected edition before it can replace an existing paper. The `--tex-only` option skips compilation and glyph checks.
+
+## Read the collection offline
+
+With Python 3.10 or later, PyYAML and markdown-it-py installed, run this command at the repository root.
+
+```sh
+python3 scripts/build_reader.py
+```
+
+Open `workspace/reader/index.html` in a modern browser. Keep the folder together when copying it. To rebuild, give the script a fresh destination, such as `python3 scripts/build_reader.py workspace/reader-next`. No server or network connection is needed to read the papers and reports. External source links require a connection.
+
+Search titles, claims and source records, or narrow the list by year and country. Years come from study identifiers. Each marker represents a present-day country associated with a study. Open a study to compare accounts, select a source ID for its locator and inspection notes, or choose **Text & translations** for the manuscript, excerpts and PDF editions.
+
+The [builder](scripts/build_reader.py) validates each public package and stops if a study or claim lacks the `ai-independently-verified` label. It reads research from `projects/` only. **Data** exports the index, claims and source records as JSON. The generated files stay local.
+
+## Maintain the catalog
+
+Run `python3 scripts/build_catalog.py --check` to compare [PROJECTS.md](PROJECTS.md) with the published metadata, paper files and edition links. To add a study, write its summary under `## Project Summaries` using the existing heading format. Then run `python3 scripts/build_catalog.py --write` and review the diff. This refreshes the index and direct links to manuscripts, sources, claims and verification reports. It keeps the summary prose, existing order and edited region and era labels. Check the generated region and years for new rows before publication.
+
+Use the catalog check alongside the [Stage 6 release checks](WORKFLOW.md#stage-6--promotion-to-projects--catalog-sync). It cannot establish historical accuracy.
+
 ## Review inputs
 
 Replace `<slug>` with the study directory name. Save a private inventory at the start of the review. Compare it when the review closes, before changing audit notes.
 
 ```sh
 study="workspace/<slug>"
+copy="workspace/_reviews/<slug>-r1"
 # Before review
-python3 scripts/review_inputs.py "$study" --save "$study/inputs.r1.sha256"
+python3 scripts/review_inputs.py "$study" --save "$study/inputs.r1.sha256" --prepare "$copy"
 # After review
+python3 scripts/review_inputs.py "$copy" --compare "$study/inputs.r1.sha256"
 python3 scripts/review_inputs.py "$study" --compare "$study/inputs.r1.sha256"
 ```
 
+The optional `--prepare` flag creates a fresh directory under `workspace/` outside the study. It copies the inventoried files, the three rule documents and the blank report template. Previous reviews and working notes stay behind. Give a new reviewer only the copy and access to live public sources. This command prepares files. It does not launch a model or restrict its permissions. Use separate destinations for internal review and independent verification.
+
 The tool sorts paths relative to the study and hashes every file in `drafts/` and `raw/`. Keep each round's manifest private. Record its SHA-256 in the report. Use `--expect-sha256 HEX` to compare a study with a recorded digest. A mismatch or an added, changed or missing file returns exit code 1. Invalid inputs return 2. Matching files alone cannot establish historical accuracy.
+
+### Inspect a quotation in context
+
+Run `python3 scripts/check_quotes.py "$study/drafts" --context 100` to show the surrounding 100 characters on each side of each match. For an omission, read the end of one segment and the beginning of the next. The JSON report from `--json` includes the same windows when requested. Keep it private, outside `raw/` and `drafts/`.
+
+Offsets count characters in extracted text, starting at zero and excluding the end position. HTML tags are stripped and JSON strings are joined, so consult the actual page for paragraph boundaries and wording. The tool selects a candidate from the searchable files. Confirm the cited edition, source and location even for an exact hit. A folded match can hide differences in capitalization, punctuation or diacritics. Image-only pages need visual inspection.
 
 ## Language Policy
 

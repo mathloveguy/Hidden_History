@@ -38,6 +38,18 @@ import yaml
 
 # Added to the declaration when meta.yaml records ai_provenance.minor_revision_models.
 MINOR_REVISION_NOTES: dict[str, str] = {
+    "ko": "검토자가 요청한 경미한 수정은 검토자와 같은 회사의 모델이 반영했다. "
+          "해당 검토자만 수정 내용을 다시 확인했으며 다른 회사의 추가 검토는 없었다.",
+    "nl": "Een model van hetzelfde bedrijf als de beoordelaar heeft de gevraagde kleine correcties "
+          "doorgevoerd. Alleen de beoordelaar heeft deze opnieuw gecontroleerd, zonder verdere toetsing "
+          "door een ander bedrijf.",
+    "mi": "Nā tētahi tauira AI nō te kamupene o te kaitātari ngā whakatikatika iti i tonoa e te kaitātari. "
+          "Ko taua kaitātari anake i tirotiro i aua panonitanga. Kāore tētahi atu kamupene i arotake i aua mahi.",
+    "zh": "审查中提出的小幅修改由与审查模型同属一家公司的模型完成，仅由原审查模型复核，未经其他公司的模型复核。",
+    "hi": "समीक्षक के सुझाव पर उसी कंपनी के एक मॉडल ने छोटे सुधार किए। केवल मूल समीक्षक ने इन सुधारों की "
+          "दोबारा जाँच की। किसी अन्य कंपनी के मॉडल ने इनकी जाँच नहीं की।",
+    "it": "Un modello della stessa azienda del revisore ha apportato le piccole correzioni richieste. "
+          "Solo il revisore le ha controllate, senza un ulteriore esame da parte di un’altra azienda.",
     "en": "Small corrections requested by that review were applied by a model from the reviewer's own company "
           "and re-checked by the reviewer only, without a further cross-company check.",
     "de": "Kleine, in diesem Prüfverfahren verlangte Korrekturen wurden von einem Modell desselben Unternehmens "
@@ -72,6 +84,51 @@ LANG_META: dict[str, dict[str, str]] = {
         "refs_pid": "Persistent ID",
         "refs_accessed": "accessed",
         "refs_snapshot": "Archive snapshot",
+        "rtl": "false",
+    },
+    "ko": {
+        "decl_title": "AI 사용에 관한 고지.",
+        "decl_body": (
+            "연구 주제 선정과 사료 조사부터 분석, 집필, 수정까지 모든 과정은 인간 저자의 개입 없이 AI 에이전트가 수행했다. "
+            "공개에 앞서 다른 회사의 AI 모델이 독립적으로 반론을 제기하며 검토했고 이 연구는 그 검토를 통과했다. "
+            "인간 연구자의 검증은 거치지 않았으므로 독자는 인용된 1차 사료를 직접 확인하기 바란다."
+        ),
+        "decl_trans": (
+            "이 한국어판은 영어 원고를 AI가 번역한 것이다. 1차 사료의 인용문은 모두 원문 그대로 실었다. "
+            "위의 독립적인 AI 검토는 영어판을 대상으로 했다."
+        ),
+        "refs_heading": "참고문헌",
+        "refs_primary": "1차 사료",
+        "refs_secondary": "2차 연구 문헌",
+        "refs_baseline": "검토한 참고 자료",
+        "refs_locator": "해당 위치",
+        "refs_pid": "영구 식별자",
+        "refs_accessed": "열람일",
+        "refs_snapshot": "웹 아카이브 사본",
+        "rtl": "false",
+    },
+    "nl": {
+        "decl_title": "Verklaring over het gebruik van AI.",
+        "decl_body": (
+            "AI-agenten hebben dit onderzoek volledig uitgevoerd zonder tussenkomst van een menselijke auteur, "
+            "van de onderwerpkeuze en het archiefonderzoek tot de analyse, het schrijven en de revisie. "
+            "Voor publicatie heeft het onderzoek een onafhankelijke kritische toetsing door een AI-model van "
+            "een ander bedrijf doorstaan. Een menselijke onderzoeker heeft het werk niet geverifieerd. "
+            "Lezers wordt aangeraden de aangehaalde primaire bronnen zelf te controleren."
+        ),
+        "decl_trans": (
+            "Deze Nederlandse editie is een AI-vertaling van het Engelse manuscript. Alle citaten uit "
+            "primaire bronnen zijn ongewijzigd in de oorspronkelijke taal overgenomen. De onafhankelijke "
+            "AI-beoordeling betrof de Engelse editie."
+        ),
+        "refs_heading": "Literatuurlijst",
+        "refs_primary": "Primaire bronnen",
+        "refs_secondary": "Wetenschappelijke literatuur",
+        "refs_baseline": "Onderzochte naslagwerken",
+        "refs_locator": "Vindplaats",
+        "refs_pid": "Permanente identificatiecode",
+        "refs_accessed": "geraadpleegd op",
+        "refs_snapshot": "Webarchiefkopie",
         "rtl": "false",
     },
     "fr": {
@@ -122,6 +179,53 @@ LANG_META: dict[str, dict[str, str]] = {
         "refs_pid": "Identificador persistente",
         "refs_accessed": "consultado el",
         "refs_snapshot": "Copia archivada",
+        "rtl": "false",
+    },
+    "mi": {
+        "decl_title": "Te whakamahinga o te atamai hangahanga (AI).",
+        "decl_body": (
+            "Nā ngā pūnaha AI ngā mahi katoa o tēnei rangahau, mai i te kōwhiri i te kaupapa me te "
+            "rapu tuhinga i ngā whare pūranga, tae noa ki te tātari, te tuhi me te whakatika. "
+            "I mua i te whakaputanga, nā tētahi tauira AI nō tētahi atu kamupene te arotake motuhake. "
+            "Kāore anō tēnei rangahau kia tirohia e te tangata. E akiaki ana mātou i ngā kaipānui "
+            "kia āta tirohia e rātou ngā mātāpuna taketake."
+        ),
+        "decl_trans": (
+            "Nā te AI te tuhinga reo Pākehā i whakamāori. Kua puritia ngā kupu i tāruatia mai i ngā "
+            "mātāpuna taketake ki tō rātou ake reo. Ko te tuhinga reo Pākehā anake i arotakengia motuhaketia."
+        ),
+        "refs_heading": "Ngā tohutoro",
+        "refs_primary": "Ngā mātāpuna taketake",
+        "refs_secondary": "Ngā rangahau me ngā mātāpuna tuarua",
+        "refs_baseline": "Ngā kōrero i āta tirohia",
+        "refs_locator": "Te wāhi",
+        "refs_pid": "Tautohu pūmau",
+        "refs_accessed": "i tirohia i te",
+        "refs_snapshot": "Tārua pūranga",
+        "rtl": "false",
+    },
+    "it": {
+        "decl_title": "Dichiarazione sull’uso dell’IA.",
+        "decl_body": (
+            "Agenti di intelligenza artificiale hanno svolto l’intero studio, dalla scelta del tema e "
+            "dalla ricerca d’archivio fino all’analisi, alla stesura e alla revisione. Prima della "
+            "pubblicazione un modello di IA di un’altra azienda ha esaminato criticamente lo studio "
+            "in modo indipendente. Nessun ricercatore umano lo ha verificato. Si raccomanda ai lettori "
+            "di consultare direttamente le fonti primarie citate."
+        ),
+        "decl_trans": (
+            "Questa edizione italiana è una traduzione del manoscritto inglese realizzata dall’IA. "
+            "Le citazioni delle fonti primarie restano nella lingua e nella forma originali. "
+            "La verifica indipendente ha riguardato il testo inglese."
+        ),
+        "refs_heading": "Fonti e bibliografia",
+        "refs_primary": "Fonti primarie",
+        "refs_secondary": "Studi e fonti secondarie",
+        "refs_baseline": "Opere di riferimento esaminate",
+        "refs_locator": "Collocazione",
+        "refs_pid": "Identificatore persistente",
+        "refs_accessed": "consultato il",
+        "refs_snapshot": "Copia d’archivio",
         "rtl": "false",
     },
     "de": {
@@ -354,6 +458,7 @@ LANG_META: dict[str, dict[str, str]] = {
 # Script detection ranges
 CJK_RE = re.compile(r"[\u3000-\u303F\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]")
 KANA_RE = re.compile(r"[\u3040-\u30FF]")
+HANGUL_RE = re.compile(r"[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7FF]")
 MYANMAR_RE = re.compile(r"[\u1000-\u109F]")
 ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")
 
@@ -371,7 +476,7 @@ CLAIM_PAREN_RE = re.compile(
 REF_HEADING_RE = re.compile(
     r"^##\s+(?:\d+\.\s*)?(?:References|Bibliography|Références(?:\s+bibliographiques)?|"
     r"Referencias(?:\s+bibliográficas)?|Quellen-\s+und\s+Literaturverzeichnis|Marejeleo|"
-    r"Mga\s+Sanggunian|Referans|参考文献|ကိုးကားချက်များ|المصادر\s+والمراجع|ఆధారాలు\s+మరియు\s+గ్రంథసూచి|"
+    r"Mga\s+Sanggunian|Referans|参考文献|참고\s*문헌|Literatuurlijst|ကိုးကားချက်များ|المصادر\s+والمراجع|ఆధారాలు\s+మరియు\s+గ్రంథసూచి|"
     r"संदर्भ\s+एवं\s+ग्रंथसूची)\s*$",
     re.IGNORECASE,
 )
@@ -385,12 +490,18 @@ INTERNAL_PROV_HEADING_RE = re.compile(
 def get_lang_cfg(lang: str) -> dict[str, str]:
     if lang in LANG_META:
         return LANG_META[lang]
-    return dict(LANG_META["en"])
+    # Even a fallback declaration must identify the edition that was audited.
+    return dict(LANG_META["en"], decl_trans=(
+        "This edition is an AI translation of the English manuscript. It preserves primary-source "
+        "quotations in their original language. Independent AI review covered the English edition."
+    ))
 
 
 def strip_internal_claim_tags(text: str) -> str:
-    """Remove repository-internal parenthetical claim IDs like (`C01`) for clean academic prose."""
+    """Remove parenthetical claim IDs and trailing claim labels from the paper."""
     cleaned = CLAIM_PAREN_RE.sub("", text)
+    # Leave links, quoted brackets and ordinary source references intact.
+    cleaned = re.sub(r"(?:[ \t]+\[C\d{2,}\])+(?=[.,;:!?]?$)", "", cleaned)
     # Clean any stray space left right before punctuation (e.g. "17th (C01) [P01]" -> "17th [P01]")
     cleaned = re.sub(r"\s+([.,;:])", r"\1", cleaned)
     return cleaned
@@ -518,7 +629,9 @@ def wrap_scripts_in_plain(text: str, doc_lang: str) -> str:
     return escape_latex(text)
 
 
-def format_citation_group(inner: str, doc_lang: str, valid_ids: set[str]) -> str:
+def format_citation_group(
+    inner: str, doc_lang: str, valid_ids: set[str], *, fullwidth: bool = False,
+) -> str:
     """Render a [P01, p. 155] or [P01; S02] group with internal PDF hyperlinks."""
     parts: list[str] = []
     pos = 0
@@ -533,7 +646,8 @@ def format_citation_group(inner: str, doc_lang: str, valid_ids: set[str]) -> str
         pos = m.end()
     if pos < len(inner):
         parts.append(escape_latex(inner[pos:]))
-    rendered = "[" + "".join(parts) + "]"
+    left, right = "［］" if fullwidth else "[]"
+    rendered = left + "".join(parts) + right
     if doc_lang == "ar":
         return rf"\textenglish{{\citemark{{{rendered}}}}}"
     if doc_lang in {"te", "hi"}:
@@ -549,6 +663,7 @@ INLINE_TOKEN_RE = re.compile(
     | (?P<bold>\*\*(?P<bbody>(?:(?!\*\*).)+)\*\*)
     | (?P<italic>(?<!\*)\*(?!\*)(?P<ibody>[^*\n]+?)(?<!\*)\*(?!\*))
     | (?P<cite>\[(?P<cinner>(?:P|S|M)\d{2,}(?:[^\[\]\n]*))\])
+    | (?P<widecite>［(?P<wideinner>[PSM]\d{2,}[^［］\n]*)］)
     """,
     re.VERBOSE,
 )
@@ -607,6 +722,8 @@ def md_inline_to_latex(text: str, doc_lang: str, valid_ids: set[str]) -> str:
             out.append(rf"\emph{{{inner}}}")
         elif kind == "cite":
             out.append(format_citation_group(m.group("cinner"), doc_lang, valid_ids))
+        elif kind == "widecite":
+            out.append(format_citation_group(m.group("wideinner"), doc_lang, valid_ids, fullwidth=True))
         pos = m.end()
 
     if pos < len(text):
@@ -1036,12 +1153,15 @@ def build_latex_document(
     is_rtl = cfg["rtl"] == "true"
 
     src_blob = yaml.safe_dump(sources, allow_unicode=True)
-    need_cjk = lang in {"zh", "ja"} or parsed.uses_cjk or bool(CJK_RE.search(src_blob))
+    subtitle = str(meta.get("subtitle") or "") if lang == "en" else ""
+    need_hangul = lang == "ko" or any(HANGUL_RE.search(s) for s in (md_text, src_blob, subtitle))
+    need_cjk = need_hangul or lang in {"zh", "ja"} or parsed.uses_cjk or bool(CJK_RE.search(src_blob))
     need_arabic = lang == "ar" or parsed.uses_arabic or bool(ARABIC_RE.search(src_blob))
 
     slug = str(meta.get("slug") or "")
+    status = str(meta.get("verification_status") or "unclassified")
+    verified = status == "ai-independently-verified"
     pub_date = str(meta.get("published_date") or meta.get("last_verified") or "")
-    subtitle = str(meta.get("subtitle") or "") if lang == "en" else ""
 
     plain_title = re.sub(r"[*_`]", "", parsed.title).strip()
     short_title = plain_title
@@ -1154,6 +1274,17 @@ def build_latex_document(
             preamble.append(r"\TeXXeTstate=1")
             preamble.append(r"\newcommand{\RLArabic}[1]{{\arabicfont\beginR #1\endR}}")
 
+    if need_cjk and re.search(r"[\u2474-\u2487\u2500]", md_text + src_blob + subtitle):
+        # Japanese series numbers and horizontal rules can be literal title text.
+        preamble.append(r'\xeCJKDeclareCharClass{CJK}{"2474 -> "2487, "2500}')
+    if need_hangul:
+        # Keep Korean word spaces and reserve the existing CJK font for Han and kana.
+        preamble.extend([
+            r"\xeCJKsetup{CJKspace=true,CJKecglue={\hskip 0pt}}",
+            r'\xeCJKDeclareSubCJKBlock{Hangul}{"1100 -> "11FF, "3130 -> "318F, "A960 -> "A97F, "AC00 -> "D7FF}',
+            r"\setCJKmainfont[Hangul,AutoFakeBold=2.0,AutoFakeSlant=0.18]{AppleMyungjo}",
+        ])
+
     if lang == "my" or parsed.uses_myanmar or MYANMAR_RE.search(src_blob):
         # Noto Serif Myanmar has no Latin digits or punctuation, and Libertinus
         # has no Myanmar glyphs, so switch fonts by character class.
@@ -1181,7 +1312,7 @@ def build_latex_document(
         r"\definecolor{quotebg}{HTML}{F7F8FA}",
         r"\definecolor{citecolor}{HTML}{1D4B7A}",
         r"\color{ink}",
-        r"\setstretch{1.22}" if lang not in {"ar", "te", "hi", "zh", "ja", "my"} else r"\setstretch{1.32}",
+        r"\setstretch{1.22}" if lang not in {"ar", "te", "hi", "zh", "ja", "my", "ko"} else r"\setstretch{1.32}",
         r"\setlength{\parskip}{0.48em}",
         r"\setlength{\parindent}{0pt}",
         r"\emergencystretch=3em",
@@ -1218,7 +1349,8 @@ def build_latex_document(
     ])
 
     hdr_title = wrap_scripts_in_plain(short_title, lang)
-    series_hdr = r"\textenglish{Hidden History}" if is_rtl else (r"{\latinfont Hidden History}" if lang in {"te", "hi"} else "Hidden History")
+    series = "Hidden History" if verified else "Hidden History · " + escape_latex(status)
+    series_hdr = rf"\textenglish{{{series}}}" if is_rtl else (rf"{{\latinfont {series}}}" if lang in {"te", "hi"} else series)
 
     preamble.extend([
         rf"\fancyhead[L]{{\footnotesize\itshape\color{{muted}}{hdr_title}}}",
@@ -1244,9 +1376,10 @@ def build_latex_document(
     if subtitle:
         doc.append(r"\vspace{0.35em}")
         doc.append(rf"{{\normalsize\itshape\color{{muted}} {wrap_scripts_in_plain(subtitle, lang)}\par}}")
+    heading = series_hdr + (r"\enspace·\enspace " + date_tex if verified and pub_date else "")
     doc.extend([
         r"\vspace{0.65em}",
-        rf"{{\small\color{{muted}} {series_hdr}\enspace·\enspace {date_tex}\par}}",
+        rf"{{\small\color{{muted}} {heading}\par}}",
         r"\end{center}",
         r"\vspace{0.25em}",
     ])
@@ -1254,12 +1387,20 @@ def build_latex_document(
     # Quiet, understated academic Declaration of Use of AI (between thin hairline rules)
     decl_title_tex = wrap_scripts_in_plain(cfg["decl_title"], lang)
     decl_body = cfg["decl_body"]
+    translation = cfg["decl_trans"]
     provenance = meta.get("ai_provenance") if isinstance(meta.get("ai_provenance"), dict) else {}
-    if provenance.get("minor_revision_models"):
+    if not verified:
+        # Proofs made before review must never inherit the release declaration.
+        decl_body = (
+            "AI agents researched and wrote this study. No human researcher has verified it. "
+            "Do not rely on this copy as an independently verified edition."
+        )
+        translation = "This is an AI translation of the English manuscript." if lang != "en" else ""
+    elif provenance.get("minor_revision_models"):
         # Maintainer exception (WORKFLOW.md Stage 5): disclose fixes that had no cross-company check.
         decl_body += " " + MINOR_REVISION_NOTES.get(lang, MINOR_REVISION_NOTES["en"])
     decl_body_tex = wrap_scripts_in_plain(decl_body, lang)
-    decl_trans_tex = wrap_scripts_in_plain(cfg["decl_trans"], lang) if cfg["decl_trans"] else ""
+    decl_trans_tex = wrap_scripts_in_plain(translation, lang) if translation else ""
 
     doc.extend([
         r"\noindent\textcolor{rulegray}{\rule{\textwidth}{0.5pt}}\par",
@@ -1338,15 +1479,23 @@ def build_latex_document(
     return "\n".join(preamble + doc) + "\n"
 
 
-def compile_tex_to_pdf(tex_path: Path, pdf_path: Path) -> tuple[bool, list[str]]:
-    """Compile a .tex file to .pdf using two passes of XeLaTeX in a temp directory."""
+def compile_tex_to_pdf(
+    tex_path: Path, pdf_path: Path, *, generated_tex: str | None = None,
+) -> tuple[bool, list[str]]:
+    """Compile twice in isolation. Only install a generated edition after both passes succeed."""
     warnings: list[str] = []
     with tempfile.TemporaryDirectory(prefix="hh_tex_") as tmpdir:
         tmp = Path(tmpdir)
         work_tex = tmp / tex_path.name
-        shutil.copy2(tex_path, work_tex)
+        if generated_tex is None:
+            shutil.copy2(tex_path, work_tex)
+        else:
+            work_tex.write_text(generated_tex, encoding="utf-8")
+        log_path = work_tex.with_suffix(".log")
 
         for pass_num in (1, 2):
+            # A first-pass log cannot establish coverage for the final PDF.
+            log_path.unlink(missing_ok=True)
             proc = subprocess.run(
                 ["xelatex", "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error", f"./{work_tex.name}"],
                 cwd=tmp,
@@ -1354,7 +1503,6 @@ def compile_tex_to_pdf(tex_path: Path, pdf_path: Path) -> tuple[bool, list[str]]
                 text=True,
             )
             if proc.returncode != 0:
-                log_path = tmp / (tex_path.stem + ".log")
                 log_tail = ""
                 if log_path.exists():
                     lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -1364,20 +1512,36 @@ def compile_tex_to_pdf(tex_path: Path, pdf_path: Path) -> tuple[bool, list[str]]
                     log_tail = proc.stdout[-1500:]
                 return False, [f"xelatex pass {pass_num} failed for {tex_path}:\n{log_tail}"]
 
-        log_path = tmp / (tex_path.stem + ".log")
-        if log_path.exists():
+        try:
             log_text = log_path.read_text(encoding="utf-8", errors="replace")
-            for line in log_text.splitlines():
-                if "Missing character" in line:
+        except OSError as exc:
+            return False, [f"Cannot check glyphs for {tex_path}: final XeLaTeX log unavailable ({exc})"]
+
+        missing_count = 0
+        missing_chars = set()
+        for line in log_text.splitlines():
+            if line.lstrip().startswith("Missing character:"):
+                missing_count += 1
+                match = re.search(r"There is no (.)", line)
+                if match:
+                    missing_chars.add(match.group(1))
+            elif "Overfull \\hbox" in line:
+                m = re.search(r"\(([0-9.]+)pt too wide\)", line)
+                if m and float(m.group(1)) > 15.0:
                     warnings.append(line)
-                elif "Overfull \\hbox" in line:
-                    m = re.search(r"\(([0-9.]+)pt too wide\)", line)
-                    if m and float(m.group(1)) > 15.0:
-                        warnings.append(line)
+
+        if missing_count:
+            examples = [f"{ch!r} (U+{ord(ch):04X})" for ch in sorted(missing_chars)[:8]]
+            if len(missing_chars) > 8:
+                examples.append(f"{len(missing_chars) - 8} more")
+            detail = f": {', '.join(examples)}" if examples else ""
+            return False, [f"{tex_path}: {missing_count} missing glyph occurrence(s){detail}"]
 
         out_pdf = tmp / (tex_path.stem + ".pdf")
         if not out_pdf.exists():
             return False, [f"No PDF produced for {tex_path}"]
+        if generated_tex is not None:
+            shutil.copyfile(work_tex, tex_path)
         shutil.copy2(out_pdf, pdf_path)
 
     return True, warnings
@@ -1473,16 +1637,18 @@ def process_project(
         tex_path = ms_dir / f"{slug}-{lang}.tex"
         if not from_tex:
             tex_content = build_latex_document(path.read_text(encoding="utf-8"), meta, sources, lang)
-            tex_path.write_text(tex_content, encoding="utf-8")
-
         if tex_only:
+            tex_path.write_text(tex_content, encoding="utf-8")
             print(f"TEX: {tex_path}")
             built += 1
             continue
 
         pdf_path = tex_path.with_suffix(".pdf")
         try:
-            ok, msgs = compile_tex_to_pdf(tex_path, pdf_path)
+            if from_tex:
+                ok, msgs = compile_tex_to_pdf(tex_path, pdf_path)
+            else:
+                ok, msgs = compile_tex_to_pdf(tex_path, pdf_path, generated_tex=tex_content)
         except OSError as exc:
             ok, msgs = False, [f"Cannot compile {tex_path}: {exc}"]
         if not ok:

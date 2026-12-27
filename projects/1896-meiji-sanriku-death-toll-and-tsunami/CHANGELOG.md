@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-28 · Japanese edition navigation
+
+Linked 89 in-text source references to their bibliography entries. The full-width brackets and citation text are unchanged. The English manuscript, Japanese wording, evidence and independent review are unchanged.
+
 ## [1.0.0] - 2026-12-27
 ### Published (`ai-independently-verified`)
 - Promoted after Stage 5 Independent Adversarial Review (`PASS`, round 2, audited version 0.2.0).

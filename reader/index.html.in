@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Hidden History</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="#atlas" aria-label="Hidden History home">
+      <svg viewBox="-62 -56 124 112" aria-hidden="true">
+        <g stroke="currentColor" fill="none">
+          <circle r="26"/><circle r="23"/><circle r="20"/>
+          <g id="point"><path d="M0,-41 6,0 0,0Z" fill="currentColor"/><path d="M0,-41 -6,0 0,0Z"/></g>
+          <use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/>
+          <use href="#point" transform="rotate(270)"/>
+          <g transform="rotate(45) scale(.88 .87)">
+            <use href="#point"/><use href="#point" transform="rotate(90)"/>
+            <use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+          </g>
+          <circle r="6" fill="currentColor"/><circle r="3" fill="var(--paper)"/>
+        </g>
+        <g font-size="15" font-weight="bold" text-anchor="middle" fill="currentColor">
+          <text y="-43">N</text><text y="54">S</text><text x="-52" y="5">W</text><text x="51" y="5">E</text>
+        </g>
+      </svg>
+      Hidden History
+    </a>
+    <nav><a href="#method">Method</a><a href="studies.json" download title="Download study metadata, claims and sources as JSON">Data <span aria-hidden="true">↓</span></a></nav>
+  </header>
+  <noscript>Enable JavaScript for the atlas or <a href="studies.json">read the study data</a>.</noscript>
+  <main id="atlas">
+    <section class="index" aria-labelledby="count">
+      <div class="row">
+        <h1 id="count" aria-live="polite" tabindex="-1">Studies</h1>
+        <label class="selector"><select id="sort" aria-label="Sort studies"><option>Oldest first</option><option>Newest first</option><option>Title A–Z</option></select></label>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+        <input type="search" id="query" placeholder="Search studies" aria-label="Search studies, claims and sources">
+      </label>
+      <div id="results"></div>
+    </section>
+    <section class="visual" aria-label="Filter studies">
+      <div class="row">
+        <h2>World atlas</h2>
+        <label class="selector"><select id="country" aria-label="Present-day country"><option value="">All countries</option></select></label>
+      </div>
+      <figure>
+        <div id="map">
+          <svg id="chart" viewBox="0 0 360 180" aria-hidden="true">
+            <defs>
+              <pattern id="stippling" width="1.4" height="1.4" patternUnits="userSpaceOnUse">
+                <rect width="1.4" height="1.4" fill="#b4c2ce"/>
+                <path d="M.1 .1h.31v.31H.1zM.7 .9h.28v.34H.7z" fill="#4c6782"/>
+                <circle cx=".82" cy=".36" r=".2" fill="var(--paper)"/>
+              </pattern>
+            </defs>
+            <path id="land" fill="url(#stippling)" stroke="#879bad" stroke-width=".14" fill-rule="evenodd"/>
+            <path id="grid" fill="none" stroke="#71869a" stroke-width=".18"/>
+          </svg>
+          <div id="markers"></div>
+          <div id="axes" aria-hidden="true"></div>
+          <div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+        </div>
+        <figcaption><span id="caption">Present-day geography</span><button id="reset" hidden>Clear filters</button></figcaption>
+      </figure>
+      <div class="row time">
+        <h2>Timeline</h2><output id="period" for="from to"></output>
+      </div>
+      <div class="range">
+        <div class="track"><div id="selection"></div></div>
+        <div id="ticks" aria-hidden="true"></div>
+        <input id="from" aria-label="Earliest study year" type="range">
+        <input id="to" aria-label="Latest study year" type="range">
+      </div>
+    </section>
+  </main>
+  <main id="reader" hidden tabindex="-1"></main>
+  <dialog id="drawer" aria-labelledby="source-title">
+    <form method="dialog"><button aria-label="Close source">×</button></form>
+    <div id="reference"></div>
+  </dialog>
+  <footer>Research and review by AI. No human verification.</footer>
+  <!--PAGES-->
+  <script type="application/json" id="geography"><!--GEOGRAPHY--></script>
+  <script type="application/json" id="corpus"><!--STUDIES--></script>
+</body>
+</html>

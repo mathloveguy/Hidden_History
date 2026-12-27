@@ -18,6 +18,7 @@ Match levels:
               must still be checked visually).
 
 Advisory mode exits 0 by default; pass --strict to exit 1 on FUZZY/UNMATCHED.
+Use --context N to inspect both sides of each hit in the extracted text.
 """
 
 from __future__ import annotations
@@ -405,6 +406,7 @@ class MatchResult:
     diff_hint: str | None = None
     note: str | None = None
     locations: list[str] = field(default_factory=list)
+    context: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -418,6 +420,7 @@ class MatchResult:
             "matched_snippet": self.matched_snippet,
             "diff_hint": self.diff_hint,
             "note": self.note,
+            **({"context": self.context} if self.context else {}),
         }
 
 
@@ -1084,9 +1087,15 @@ def _slice_snippet(doc: RawDoc, start: int, end: int, offset_map: array) -> str:
     return _slice_exact_snippet(doc, raw_s, raw_e)
 
 
-def _slice_span_snippet(doc: RawDoc, kind: str, start: int, end: int) -> str:
-    raw_s, raw_e = doc.map_span_to_exact(kind, start, end)
-    return _slice_exact_snippet(doc, raw_s, raw_e)
+def _context_window(text: str, start: int, end: int, width: int) -> dict[str, Any]:
+    """Keep offsets in extracted text, even for normalized or folded matches."""
+    return {
+        "start": start, "end": end,
+        "before": text[max(0, start - width):start],
+        "match": text[start:end] if end - start <= 240 else text[start:start + 120] + "…" + text[end - 120:end],
+        "truncated": end - start > 240,
+        "after": text[end:end + width],
+    }
 
 
 def format_diff_hint(raw_folded: str, quote_folded: str, max_items: int = 5) -> str:
@@ -1753,11 +1762,18 @@ def match_quote_text(
     docs: list[RawDoc],
     threshold: float,
     index: CorpusIndex | None = None,
+    *,
+    spans: list[tuple[int, int]] | None = None,
 ) -> tuple[str, str | None, float | None, str | None, str | None, str | None]:
     """Match a single quote string against raw docs.
 
     Returns (status, matched_file, similarity, matched_snippet, diff_hint, note).
+    If supplied, spans receives half-open offsets for the winning hit only.
     """
+    if spans is None:
+        spans = []
+    else:
+        spans.clear()
     q_exact = quote.strip()
     q_norm = normalize_text(q_exact)
     q_folded = fold_norm_text(q_norm)
@@ -1774,6 +1790,7 @@ def match_quote_text(
         doc = docs[di]
         idx = doc.exact.find(q_exact)
         if idx != -1:
+            spans.append((idx, idx + len(q_exact)))
             snippet = re.sub(r"\s+", " ", doc.exact[idx : idx + len(q_exact)]).strip()
             return ("EXACT", doc.rel_path, 1.0, snippet[:240], None, None)
 
@@ -1783,7 +1800,8 @@ def match_quote_text(
             doc = docs[di]
             idx = doc.norm.find(q_norm)
             if idx != -1:
-                snippet = _slice_span_snippet(doc, "norm", idx, idx + len(q_norm))
+                spans.append(doc.map_span_to_exact("norm", idx, idx + len(q_norm)))
+                snippet = _slice_exact_snippet(doc, *spans[0])
                 return ("NORMALIZED", doc.rel_path, 1.0, snippet, None, None)
 
     # Tier 3: FOLDED across candidate docs (word boundaries preserved).
@@ -1791,7 +1809,8 @@ def match_quote_text(
         doc = docs[di]
         idx = doc.folded.find(q_folded)
         if idx != -1:
-            snippet = _slice_span_snippet(doc, "folded", idx, idx + len(q_folded))
+            spans.append(doc.map_span_to_exact("folded", idx, idx + len(q_folded)))
+            snippet = _slice_exact_snippet(doc, *spans[0])
             return ("FOLDED", doc.rel_path, 1.0, snippet, None, None)
 
     # Ellipsis-segmented fallback: match EVERY non-empty segment in order inside one doc.
@@ -1818,6 +1837,7 @@ def match_quote_text(
         best_seg_hit: tuple[str, str, str, str] | None = None
         for di in seg_indices:
             doc = docs[di]
+            segment_spans = []
             cur_pos = 0
             worst = "EXACT"
             first_snippet = ""
@@ -1836,6 +1856,7 @@ def match_quote_text(
                     ok = False
                     break
                 s_status, s_start, s_end, s_snip = seg_hit
+                segment_spans.append((s_start, s_end))
                 if prev_end is not None:
                     max_gap = max(max_gap, s_start - prev_end)
                 prev_end = s_end
@@ -1845,6 +1866,7 @@ def match_quote_text(
                     worst = s_status
                 cur_pos = s_end
             if ok and STATUS_RANK[worst] < best_seg_rank:
+                spans[:] = segment_spans
                 best_seg_rank = STATUS_RANK[worst]
                 gap_note = f" (max gap: {max_gap} chars)" if max_gap > 500 else ""
                 if max_gap > 2000:
@@ -1863,7 +1885,7 @@ def match_quote_text(
 
     # Space-insensitive compact match: word boundaries differ, so report as FUZZY
     # with an explicit diff hint rather than hiding edits inside FOLDED.
-    compact_hit: tuple[str, float, str, str, str] | None = None
+    compact_hit: tuple[str, float, str, str, str, int, int] | None = None
     if len(q_compact) >= 12:
         for doc in docs:
             idx = doc.folded_compact.find(q_compact)
@@ -1874,7 +1896,7 @@ def match_quote_text(
                 sim = difflib.SequenceMatcher(None, raw_folded_slice, q_folded, autojunk=False).ratio()
                 diff_hint = format_diff_hint(raw_folded_slice, q_folded)
                 note = "Matched only after removing spaces (check word boundaries / OCR split words)."
-                compact_hit = (doc.rel_path, sim, snippet, diff_hint, note)
+                compact_hit = (doc.rel_path, sim, snippet, diff_hint, note, raw_s, raw_e)
                 break
 
     # Tier 4: FUZZY across all docs (reuse SequenceMatcher seq2 cache across all docs/windows).
@@ -1893,11 +1915,13 @@ def match_quote_text(
         best_span = (0, 0)
 
     if compact_hit is not None and (best_doc is None or compact_hit[1] >= best_ratio):
-        rel_path, sim, snippet, diff_hint, note = compact_hit
+        rel_path, sim, snippet, diff_hint, note, raw_s, raw_e = compact_hit
+        spans.append((raw_s, raw_e))
         return ("FUZZY", rel_path, sim, snippet, diff_hint, note)
 
     if best_doc is not None and best_ratio >= threshold:
-        snippet = _slice_span_snippet(best_doc, "folded", best_span[0], best_span[1])
+        spans.append(best_doc.map_span_to_exact("folded", *best_span))
+        snippet = _slice_exact_snippet(best_doc, *spans[0])
         diff_hint = format_diff_hint(best_refined, q_folded)
         return ("FUZZY", best_doc.rel_path, best_ratio, snippet, diff_hint, None)
 
@@ -1917,7 +1941,10 @@ def check_draft_dir(
     threshold: float = 0.80,
     raw_subdirs: list[str] | None = None,
     max_file_mb: float | None = None,
+    context: int = 0,
 ) -> dict[str, Any]:
+    if context < 0:
+        raise ValueError("Context length must be nonnegative")
     base = raw_dir.resolve()
     files, raw_files_skipped = _iter_raw_files(
         base, raw_subdirs=raw_subdirs, max_file_mb=max_file_mb
@@ -1926,47 +1953,45 @@ def check_draft_dir(
     index = build_corpus_index(docs, raw_files_skipped=raw_files_skipped)
     occurrences = collect_draft_quotes(draft_dir, min_len=min_len)
 
-    # First evaluate blockquotes so nested inline quotes inside matched blockquotes
-    # can be suppressed to avoid noisy duplicates.
-    matched_bq_ids: set[int] = set()
-    bq_cache: dict[str, tuple[str, str | None, float | None, str | None, str | None, str | None]] = {}
-    for occ in occurrences:
-        if occ.kind == "blockquote" and occ.bq_id is not None:
-            key = normalize_text(occ.text)
-            if key not in bq_cache:
-                bq_cache[key] = match_quote_text(occ.text, docs, threshold=threshold, index=index)
-            if bq_cache[key][0] in {"EXACT", "NORMALIZED", "FOLDED"}:
-                matched_bq_ids.add(occ.bq_id)
+    # Cache literal strings only. Normalizing keys can silently classify a
+    # second spelling as EXACT merely because the first spelling matched.
+    texts = {doc.rel_path: doc.exact for doc in docs} if context else {}
+    cache: dict[str, MatchResult] = {}
 
+    def evaluate(occ: QuoteOccurrence) -> MatchResult:
+        key = occ.text.strip()
+        if key not in cache:
+            spans: list[tuple[int, int]] = []
+            status, path, sim, snippet, hint, note = match_quote_text(
+                key, docs, threshold=threshold, index=index, spans=spans
+            )
+            windows = []
+            if context and path is not None:
+                windows = [_context_window(texts[path], a, b, context) for a, b in spans]
+            cache[key] = MatchResult(
+                status=status, source_file=occ.source_file, location=occ.location, quote=occ.text,
+                matched_file=path, similarity=sim, matched_snippet=snippet,
+                diff_hint=hint, note=note, context=windows,
+            )
+        return cache[key]
+
+    # Suppress nested inline quotes only inside matched blockquotes.
+    matched_bq_ids = {
+        occ.bq_id for occ in occurrences
+        if occ.kind == "blockquote" and occ.bq_id is not None
+        and evaluate(occ).status in {"EXACT", "NORMALIZED", "FOLDED"}
+    }
     dedup: dict[str, MatchResult] = {}
     for occ in occurrences:
-        if occ.parent_bq_id is not None and occ.parent_bq_id in matched_bq_ids:
+        if occ.parent_bq_id in matched_bq_ids or not occ.text.strip():
             continue
-        key = normalize_text(occ.text)
-        if not key:
-            continue
-        if key in dedup:
-            if occ.location not in dedup[key].locations:
-                dedup[key].locations.append(occ.location)
-            continue
-        if key in bq_cache:
-            status, m_file, sim, snippet, diff_hint, note = bq_cache[key]
-        else:
-            status, m_file, sim, snippet, diff_hint, note = match_quote_text(
-                occ.text, docs, threshold=threshold, index=index
-            )
-        dedup[key] = MatchResult(
-            status=status,
-            source_file=occ.source_file,
-            location=occ.location,
-            quote=occ.text,
-            matched_file=m_file,
-            similarity=sim,
-            matched_snippet=snippet,
-            diff_hint=diff_hint,
-            note=note,
-            locations=[occ.location],
-        )
+        key = occ.text.strip()
+        if key not in dedup:
+            result = evaluate(occ)
+            result.source_file, result.location = occ.source_file, occ.location
+            dedup[key] = result
+        if occ.location not in dedup[key].locations:
+            dedup[key].locations.append(occ.location)
 
     results = list(dedup.values())
     counts = {name: 0 for name in STATUS_ORDER}
@@ -1977,6 +2002,8 @@ def check_draft_dir(
         "min_len": min_len,
         "threshold": threshold,
     }
+    if context:
+        settings["context"] = context
     if raw_subdirs:
         settings["raw_subdirs"] = list(raw_subdirs)
     if max_file_mb is not None:
@@ -2033,6 +2060,13 @@ def print_report(report: dict[str, Any]) -> None:
             print(f"[{status:<10}] {loc}{sim_str} | \"{quote}\"")
             if item["note"]:
                 print(f"             note: {item['note']}")
+
+        for window in item.get("context", []):
+            start, end = window["start"], window["end"]
+            display = " | ".join(json.dumps(window[field], ensure_ascii=False)
+                                 for field in ("before", "match", "after"))
+            suffix = " (middle of match shortened)" if window["truncated"] else ""
+            print(f"             text [{start}:{end}] {display}{suffix}")
 
     counts = report["counts"]
     print(
@@ -2095,6 +2129,10 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional path to write JSON results.",
     )
     parser.add_argument(
+        "--context", type=int, default=0, metavar="N",
+        help="Show N extracted characters before and after each matching span (default 0).",
+    )
+    parser.add_argument(
         "--strict",
         action="store_true",
         help="Exit 1 if any quote is FUZZY or UNMATCHED (default exits 0 in advisory mode).",
@@ -2140,6 +2178,7 @@ def main(argv: list[str] | None = None) -> int:
                 threshold=args.threshold,
                 raw_subdirs=args.raw_subdirs,
                 max_file_mb=args.max_file_mb,
+                context=args.context,
             )
         except (ValueError, FileNotFoundError) as exc:
             print(f"Error: {exc}", file=sys.stderr)

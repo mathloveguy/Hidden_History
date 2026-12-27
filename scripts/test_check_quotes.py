@@ -34,6 +34,53 @@ class CheckQuotesTests(unittest.TestCase):
     def tearDown(self) -> None:
         shutil.rmtree(self.tmpdir)
 
+    def test_context_reports_each_omission_boundary(self) -> None:
+        raw = "§1. The rule applies, except on appeal, until revoked. §2"
+        (self.raw_dir / "doc.txt").write_text(raw, encoding="utf-8")
+        (self.draft_dir / "manuscripts" / "en.md").write_text(
+            '"The rule applies […] until revoked." [P01]', encoding="utf-8"
+        )
+        out = io.StringIO()
+        report_path = self.tmpdir / "review.json"
+        with redirect_stdout(out):
+            rc = cli_main([str(self.draft_dir), "--context", "19", "--json", str(report_path)])
+        self.assertEqual(rc, 0)
+        self.assertIn("except on appeal", out.getvalue())
+        payload = json.loads(report_path.read_text(encoding="utf-8"))
+        first, last = payload["reports"][0]["quotes"][0]["context"]
+        self.assertEqual(first["before"], "§1. ")
+        self.assertEqual(first["after"], ", except on appeal,")
+        self.assertEqual(last["after"], " §2")
+        for hit in (first, last):
+            self.assertEqual(raw[hit["start"]:hit["end"]], hit["match"])
+
+    def test_distinct_dash_variants_keep_their_own_status(self) -> None:
+        literal = "The payment — for one season only."
+        variant = literal.replace("—", "-")
+        (self.raw_dir / "doc.txt").write_text("A " + literal + " B", encoding="utf-8")
+        (self.draft_dir / "manuscripts" / "en.md").write_text(
+            f'"{literal}"\n\n"{variant}"\n\n"{literal}"', encoding="utf-8"
+        )
+        report = check_draft_dir(self.draft_dir, self.raw_dir, context=2)
+        exact, normalized = report["quotes"]
+        self.assertEqual([exact["status"], normalized["status"]], ["EXACT", "NORMALIZED"])
+        self.assertEqual(len(exact["locations"]), 2)
+        self.assertEqual(normalized["context"][0]["match"], literal)
+        self.assertEqual(normalized["context"][0]["after"], " B")
+
+    def test_context_keeps_diacritics_and_matches_winning_source(self) -> None:
+        (self.raw_dir / "a.txt").write_text("Le traité signé ce matin", encoding="utf-8")
+        (self.raw_dir / "b.txt").write_text("Le traite signe ce matin, sauf avis.", encoding="utf-8")
+        (self.draft_dir / "manuscripts" / "en.md").write_text(
+            '"Le traite signe ce matin"\n\n"LE TRAITE SIGNE CE MATIN"', encoding="utf-8"
+        )
+        report = check_draft_dir(self.draft_dir, self.raw_dir, context=10)
+        exact, folded = report["quotes"]
+        self.assertEqual(exact["matched_file"], "b.txt")
+        self.assertEqual(exact["context"][0]["after"], ", sauf avi")
+        self.assertEqual(folded["status"], "FOLDED")
+        self.assertEqual(folded["context"][0]["match"], "Le traité signé ce matin")
+
     def test_exact_match_and_sibling_raw_default(self) -> None:
         (self.raw_dir / "doc.txt").write_text(
             "Article 1 states that peace and free passage are guaranteed.\n",

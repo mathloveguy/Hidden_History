@@ -90,6 +90,17 @@ See [../sources.md](../sources.md) and [../sources.yaml](../sources.yaml).
 
 
 class BuildManuscriptsTests(unittest.TestCase):
+    def test_proofs_cannot_inherit_release_declaration(self) -> None:
+        for status in ("author-claimed", "contested", "retracted", None):
+            meta = dict(SAMPLE_META, verification_status=status)
+            tex = build_latex_document(SAMPLE_MD, meta, SAMPLE_SOURCES, "en")
+            self.assertIn(status or "unclassified", tex)
+            self.assertNotIn("it passed an independent", tex)
+            self.assertIn("No human researcher has verified it", tex)
+        translated = build_latex_document(SAMPLE_MD, meta, SAMPLE_SOURCES, "und")
+        self.assertIn("AI translation", translated)
+        self.assertNotIn("Independent AI review covered", translated)
+
     def test_wide_tables_reserve_space_for_column_gaps(self) -> None:
         for ncols in (4, 5, 6, 8):
             with self.subTest(ncols=ncols):
@@ -108,6 +119,9 @@ class BuildManuscriptsTests(unittest.TestCase):
 
     def test_strip_internal_claim_tags(self) -> None:
         self.assertEqual(strip_internal_claim_tags("Finding (`C01`)"), "Finding")
+        self.assertEqual(strip_internal_claim_tags("Text [P01] [C01] [C02]."), "Text [P01].")
+        self.assertEqual(strip_internal_claim_tags("See [C01](claims.yaml)"), "See [C01](claims.yaml)")
+        self.assertEqual(strip_internal_claim_tags("“Code [C01]”"), "“Code [C01]”")
         self.assertEqual(strip_internal_claim_tags("Text (C01, C02)."), "Text.")
         self.assertEqual(strip_internal_claim_tags("Text (`C01`, `C02`) [P01]."), "Text [P01].")
 
@@ -115,6 +129,11 @@ class BuildManuscriptsTests(unittest.TestCase):
         tex = md_inline_to_latex('He wrote "exact words" [P01, p. 409].', "en", {"P01"})
         self.assertIn(r"\hyperlink{src:P01}{P01}", tex)
         self.assertIn("“exact words”", tex)
+
+    def test_fullwidth_references_preserve_brackets_and_locators(self) -> None:
+        tex = md_inline_to_latex("資料［P01, S02, p. 15］［注］", "ja", {"P01", "S02"})
+        self.assertIn(r"［\hyperlink{src:P01}{P01}, \hyperlink{src:S02}{S02}, p. 15］", tex)
+        self.assertIn("［注］", tex)
 
     def test_arabic_ltr_phrase_stays_grouped(self) -> None:
         out = wrap_scripts_in_plain("قال: Lord Cromer left Egypt اليوم.", "ar")
@@ -139,11 +158,50 @@ class BuildManuscriptsTests(unittest.TestCase):
         self.assertIn("Primary Sources", tex)
         self.assertIn("Reference Accounts Examined", tex)
 
+    def test_korean_and_dutch_editions_and_mixed_script_bibliography(self) -> None:
+        meta = dict(SAMPLE_META, slug="sample", ai_provenance={"minor_revision_models": ["example"]})
+        title = "가상 기록 漢字 かな・カナ⑴ ─"
+        sources = [{"id": "P01", "title": title}]
+        for lang, heading, translation, revision in (
+            ("ko", "참고문헌", "영어 원고를 AI가 번역", "경미한 수정"),
+            ("nl", "Literatuurlijst", "AI-vertaling van het Engelse manuscript", "kleine correcties"),
+        ):
+            with self.subTest(lang=lang):
+                md = f"# Sample\n\n한글 문장 [P01]\n\n## {heading}\n\nPlaceholder"
+                tex = build_latex_document(md, meta, sources, lang)
+                self.assertIn(translation, tex)
+                self.assertIn(revision, tex)
+                self.assertIn("한글 문장", tex)
+                self.assertIn(title, tex)
+                self.assertNotIn("Placeholder", tex)
+                self.assertIn("AppleMyungjo", tex)
+                self.assertIn("CJKspace=true", tex)
+                self.assertIn("Hiragino Mincho ProN W3", tex)
+        english = build_latex_document("# Sample\n\nText [P01]", meta, sources, "en")
+        self.assertIn("AppleMyungjo", english)
+        self.assertIn(r'\xeCJKDeclareCharClass{CJK}{"2474 -> "2487, "2500}', english)
+        self.assertIn(title, english)
+        self.assertNotIn("AppleMyungjo", build_latex_document("# Sample", meta, [], "en"))
+
     def test_localized_edition_includes_translation_clause_in_declaration(self) -> None:
         tex_fr = build_latex_document(SAMPLE_MD, SAMPLE_META, SAMPLE_SOURCES, "fr")
         self.assertIn("Déclaration relative à l'usage de l'IA.", tex_fr)
         self.assertIn("Cette édition française est une traduction réalisée par IA", tex_fr)
         self.assertIn("Références bibliographiques", tex_fr)
+
+    def test_italian_and_fallback_disclose_the_scope_of_review(self) -> None:
+        meta = dict(SAMPLE_META, ai_provenance={"minor_revision_models": ["Example model"]})
+        italian = build_latex_document(SAMPLE_MD, meta, SAMPLE_SOURCES, "it")
+        self.assertIn("Fonti e bibliografia", italian)
+        self.assertIn("La verifica indipendente ha riguardato il testo inglese", italian)
+        self.assertIn("Solo il revisore", italian)
+        maori = build_latex_document(SAMPLE_MD, meta, SAMPLE_SOURCES, "mi")
+        self.assertIn("Ngā tohutoro", maori)
+        self.assertIn("Nā te AI te tuhinga reo Pākehā i whakamāori", maori)
+        fallback = build_latex_document(SAMPLE_MD, SAMPLE_META, SAMPLE_SOURCES, "und")
+        self.assertIn("This edition is an AI translation", fallback)
+        english = build_latex_document(SAMPLE_MD, SAMPLE_META, SAMPLE_SOURCES, "en")
+        self.assertNotIn("This edition is an AI translation", english)
 
 
 class RecompileTeXTests(unittest.TestCase):
@@ -284,19 +342,54 @@ class RecompileTeXTests(unittest.TestCase):
         self.assertEqual((ms / "1880-sample-fr.tex").read_text(), "Existing fr edition")
         self.compile.assert_not_called()
 
-    def test_xelatex_disables_shell_escape_on_both_passes(self) -> None:
+    def compile_with_logs(self, *logs: str | None, generated_tex=None) -> tuple[bool, list[str]]:
         tex = self.project / "manuscripts/1880-sample-en.tex"
         pdf = tex.with_suffix(".pdf")
+        passes = iter(logs)
 
         def run(command, *, cwd, **kwargs):
             self.assertIn("-no-shell-escape", command)
+            log = next(passes)
+            if log is not None:
+                (cwd / tex.with_suffix(".log").name).write_text(log, encoding="utf-8")
             (cwd / pdf.name).write_bytes(b"%PDF-")
             return subprocess.CompletedProcess(command, 0)
 
         with patch("build_manuscripts.subprocess.run", side_effect=run) as compiler:
-            self.assertEqual(compile_tex_to_pdf(tex, pdf), (True, []))
+            result = compile_tex_to_pdf(tex, pdf, generated_tex=generated_tex)
         self.assertEqual(compiler.call_count, 2)
+        return result
+
+    def test_xelatex_disables_shell_escape_on_both_passes(self) -> None:
+        pdf = self.project / "manuscripts/1880-sample-en.pdf"
+        self.assertEqual(self.compile_with_logs("", ""), (True, []))
         self.assertEqual(pdf.read_bytes(), b"%PDF-")
+
+    def test_only_final_pass_glyphs_block_pdf_and_overfull_boxes_warn(self) -> None:
+        warning = r"Overfull \hbox (16.0pt too wide) in paragraph"
+        first = "Missing character: There is no あ (U+3042) in font Sample!"
+        self.assertEqual(self.compile_with_logs(first, warning), (True, [warning]))
+
+    def test_missing_glyphs_preserve_existing_pdf_and_report_distinct_characters(self) -> None:
+        pdf = self.project / "manuscripts/1880-sample-en.pdf"
+        pdf.write_bytes(b"existing PDF")
+        log = "Missing character: There is no က (U+1000) in font Sample!\n" * 9
+        log += "Missing character: There is no あ (U+3042) in font Sample!"
+        ok, messages = self.compile_with_logs("", log, generated_tex="New edition")
+        self.assertFalse(ok)
+        self.assertEqual(pdf.with_suffix(".tex").read_text(), "Existing en edition")
+        self.assertIn("10 missing glyph", messages[0])
+        self.assertEqual(messages[0].count("U+1000"), 1)
+        self.assertIn("U+3042", messages[0])
+        self.assertEqual(pdf.read_bytes(), b"existing PDF")
+
+    def test_missing_final_log_preserves_existing_pdf(self) -> None:
+        pdf = self.project / "manuscripts/1880-sample-en.pdf"
+        pdf.write_bytes(b"existing PDF")
+        ok, messages = self.compile_with_logs("First pass complete", None)
+        self.assertFalse(ok)
+        self.assertIn("final XeLaTeX log unavailable", messages[0])
+        self.assertEqual(pdf.read_bytes(), b"existing PDF")
 
 
 if __name__ == "__main__":

@@ -6,8 +6,9 @@ import io
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from review_inputs import compare, main
+from review_inputs import REVIEW_FILES, compare, main
 
 
 class ReviewInputsTest(unittest.TestCase):
@@ -71,6 +72,35 @@ class ReviewInputsTest(unittest.TestCase):
         for text in [b"", b"invalid", line * 2, digest + b"  raw/../x", digest + b"  /book"]:
             with self.subTest(text=text), self.assertRaises(ValueError):
                 compare(text, {})
+
+    def test_prepare_private_copy_without_prior_context(self):
+        root = self.study.parent
+        for name in REVIEW_FILES:
+            path = root / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_text(name)
+        (self.study / "HANDOFF.md").write_text("private notes")
+        (self.study / "VERIFICATION_REPORT.md").write_text("previous report")
+        dest = root / "workspace" / "round"
+        with patch("review_inputs.ROOT", root.resolve()):
+            self.assertEqual(self.invoke("--save", self.manifest, "--prepare", dest), 0)
+            self.assertEqual(self.invoke("--prepare", dest), 2)
+        expected = set(REVIEW_FILES) | {"raw/folio 1", "drafts/manuscripts/한글.md"}
+        self.assertEqual({str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()}, expected)
+        copy = dest / "raw/folio 1"
+        copy.write_bytes(b"changed")
+        self.assertEqual(self.raw.read_bytes(), b"abc")
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(main([str(dest), "--compare", str(self.manifest)]), 1)
+
+    def test_reject_public_destination_and_nested_manifest(self):
+        root = self.study.parent
+        with patch("review_inputs.ROOT", root.resolve()):
+            dest = root / "workspace" / "review"
+            self.assertEqual(self.invoke("--prepare", dest, "--save", dest / "manifest"), 2)
+            self.assertEqual(self.invoke("--prepare", root / "projects/round"), 2)
+            self.assertFalse(dest.exists())
+            self.assertFalse((root / "projects").exists())
 
 
 if __name__ == "__main__":
