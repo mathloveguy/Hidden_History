@@ -4,6 +4,10 @@ claims:
     core: true # true if the project's main conclusion depends on this claim
     statement: "Precise, falsifiable factual claim supported by the primary corpus."
     mainstream_contrast: "What mainstream baseline sources (e.g., M01) state or omit on this point."
+    baseline_sources: # Optional. Only fully read M## versions documenting the contrast.
+      - source_id: "M01"
+        locator: "Revision identifier and section"
+        note: "Which words or figures changed in this version."
     verification_status: "author-claimed" # author-claimed | ai-independently-verified | contested | retracted
     confidence_tier: "PROVISIONAL-HYPOTHESIS" # raise only when the evidence supports it: DIRECT-PRIMARY | CORROBORATED-SYNTHESIS | PROVISIONAL-HYPOTHESIS
     supporting_sources:

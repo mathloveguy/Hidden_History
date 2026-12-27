@@ -155,16 +155,17 @@ Strongest mainstream argument and archival limits.
         encoding="utf-8",
     )
 
+    report_dir = pkg if published else pkg.parent
+    (report_dir / "VERIFICATION_REPORT.md").write_text(
+        f"# Report — `{slug}`\n\n- **Verifier Model:** Anthropic Claude Sonnet 4\n- **Final Verdict:** `PASS`\n",
+        encoding="utf-8",
+    )
     if published:
         (pkg / "manuscripts" / f"{slug}-en.tex").write_text(
             "\\documentclass{article}\n\\begin{document}\nSample\\hypertarget{src:P01}{[P01]}\n\\hypertarget{src:M01}{[M01]}\n\\end{document}\n",
             encoding="utf-8",
         )
         (pkg / "manuscripts" / f"{slug}-en.pdf").write_bytes(b"%PDF-1.4\n% minimal test pdf\n%%EOF\n")
-        (pkg / "VERIFICATION_REPORT.md").write_text(
-            f"# Report — `{slug}`\n\n- **Verifier Model:** Anthropic Claude Sonnet 4\n- **Final Verdict:** `PASS`\n",
-            encoding="utf-8",
-        )
         (pkg / "CHANGELOG.md").write_text(
             "# Changelog\n\n## [1.0.0] - 2026-12-22\n- Promoted from `workspace/1800-sample-study/`.\n",
             encoding="utf-8",
@@ -254,6 +255,24 @@ class ValidateProjectTests(unittest.TestCase):
         self.assertFalse(res2.ok)
         self.assertTrue(any("Post-PASS disallowed edit" in e for e in res2.errors))
 
+    def test_compare_draft_preserves_verifier_original(self) -> None:
+        draft = make_valid_package(self.tmpdir / "workspace")
+        pub = make_valid_package(self.tmpdir / "projects", published=True)
+        original = draft.parent / "VERIFICATION_REPORT.md"
+        published = pub / original.name
+        for path in (original, published):
+            append_to(path, "\nAudit notes.\n\n**Final Verdict:** `PASS`\n")
+        result = validate_project(pub, mode="published", compare_draft=draft)
+        self.assertTrue(result.ok, result.errors)
+        replace_in(published, "Audit notes.", "Changed notes.")
+        result = validate_project(pub, mode="published", compare_draft=draft)
+        self.assertTrue(any("differs from the original" in e for e in result.errors), result.errors)
+        original.unlink()
+        result = validate_project(pub, mode="published", compare_draft=draft)
+        self.assertTrue(any("Missing original" in e for e in result.errors), result.errors)
+        # A public clone can still validate a release without private records.
+        self.assertTrue(validate_project(pub, mode="published").ok)
+
     def test_edition_links_do_not_exempt_unreviewed_claims(self) -> None:
         draft = make_valid_package(self.tmpdir / "workspace", published=False)
         pub = make_valid_package(self.tmpdir / "projects", published=True)
@@ -311,6 +330,59 @@ class ValidateProjectTests(unittest.TestCase):
         )
         res2 = validate_project(pkg, mode="draft")
         self.assertTrue(res2.ok, res2.errors)
+
+    def test_baseline_documents_the_contrast_only(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        path = pkg / "claims.yaml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        claim = data["claims"][0]
+        claim["baseline_sources"] = [{"source_id": "M01", "locator": "Revision 12345, lead"}]
+        path.write_text(yaml.safe_dump(data), encoding="utf-8")
+        result = validate_project(pkg, mode="draft")
+        self.assertTrue(result.ok, result.errors)
+        claim["supporting_sources"] = []
+        path.write_text(yaml.safe_dump(data), encoding="utf-8")
+        self.assertIn("supporting_sources", str(validate_project(pkg, mode="draft").errors))
+
+    def test_baseline_locator_and_source_validation(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        path = pkg / "claims.yaml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for refs in (None, "M01", [None], [{"source_id": "M01", "locator": " "}],
+                     [{"source_id": "P01", "locator": "p. 1"}],
+                     [{"source_id": "M99", "locator": "lead"}],
+                     [{"source_id": ["M01"], "locator": "lead"}]):
+            with self.subTest(refs=refs):
+                data["claims"][0]["baseline_sources"] = refs
+                path.write_text(yaml.safe_dump(data), encoding="utf-8")
+                self.assertIn("baseline", str(validate_project(pkg, mode="draft").errors))
+
+    def test_baseline_requires_inspection_of_the_whole_account(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        path = pkg / "claims.yaml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data["claims"][0]["baseline_sources"] = [{"source_id": "M01", "locator": "lead"}]
+        path.write_text(yaml.safe_dump(data), encoding="utf-8")
+        registry = pkg / "sources.yaml"
+        sources = yaml.safe_load(registry.read_text(encoding="utf-8"))
+        for level in ("excerpt", "metadata_only", "abstract_only"):
+            with self.subTest(level=level):
+                sources["sources"][1]["inspection_level"] = level
+                registry.write_text(yaml.safe_dump(sources), encoding="utf-8")
+                self.assertIn("requires full_text", str(validate_project(pkg, mode="draft").errors))
+
+    def test_bad_claim_values_return_diagnostics(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=False)
+        path = pkg / "claims.yaml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        claim = data["claims"][0]
+        claim["confidence_tier"] = []
+        for key in ("supporting_sources", "counter_or_nuance_sources"):
+            claim[key] = [{"source_id": {}, "locator": "p. 14"}]
+        path.write_text(yaml.safe_dump(data), encoding="utf-8")
+        errors = str(validate_project(pkg, mode="draft").errors)
+        for message in ("invalid confidence_tier", "unknown supporting source", "unknown counter_or_nuance"):
+            self.assertIn(message, errors)
 
     def test_tier4_mainstream_source_in_supporting_sources_fails(self) -> None:
         pkg = make_valid_package(self.tmpdir, published=False)
@@ -549,6 +621,20 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
             "unfilled template": "- **Final Verdict:** `PASS` | `PASS WITH MINOR REVISIONS` | `FAIL / REWORK`",
             "text after verdict": "- **Final Verdict:** `PASS` WITH MINOR REVISIONS",
             "two verdicts": "- **Final Verdict:** `PASS`\n- **Final Verdict:** `FAIL / REWORK`",
+            "conflicting footer": "- **Final Verdict:** `PASS`\n\n**Final Verdict:** `FAIL / REWORK`",
+            "duplicate header": "- **Final Verdict:** `PASS`\n- **Final Verdict:** `PASS`",
+            "duplicate failure": "- **Final Verdict:** `FAIL`\n\n**Final Verdict:** `FAIL`",
+            "quoted": "> **Final Verdict:** PASS",
+            "indented": "    **Final Verdict:** PASS",
+            "fenced": "~~~md\n- **Final Verdict:** PASS\n~~~",
+            "inline example": "Example **Final Verdict:** PASS",
+            "comment": "<!--\n- **Final Verdict:** PASS\n-->",
+            "unbalanced": "- **Final Verdict:** `PASS",
+            "other failure": "- **Final Verdict:** PASS\n**Verdict:** `FAIL / REWORK`",
+            "other conditional": "- **Verdict:** PASS WITH MINOR REVISIONS\n**Final Verdict:** PASS",
+            "plain conflicting line": "**Final Verdict:** PASS\nFinal verdict: FAIL",
+            "conflicting list entry": "**Final Verdict:** PASS\n* **Final verdict**: `REWORK`",
+            "conditional heading": "**Final Verdict:** PASS\n## Verdict: **PASS** WITH MINOR REVISIONS",
         }
         for name, text in reports.items():
             with self.subTest(name):
@@ -565,6 +651,15 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
                 replace_in(pkg / "VERIFICATION_REPORT.md", "`PASS`", verdict)
                 res = validate_project(pkg, mode="published")
                 self.assertTrue(res.ok, res.errors)
+
+    def test_verdict_ignores_fenced_example_and_header_pointer(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=True)
+        report = pkg / "VERIFICATION_REPORT.md"
+        replace_in(report, "- **Final Verdict:** `PASS`",
+                   "- **Verdict:** given on the last line.\n~~~\n**Final Verdict:** FAIL\n~~~")
+        append_to(report, "\n**Final Verdict:** PASS\n")
+        res = validate_project(pkg, mode="published")
+        self.assertTrue(res.ok, res.errors)
 
     def test_grouped_unknown_citation_fails(self) -> None:
         for idx, cite in enumerate(("[P01, P98]", "[P01; S97]", "[P01, Art. 3; P96]", "`[P98, p. 3]`", "`[P01, P98]`", "`[P01, p. 2; S97, p. 4]`")):
@@ -910,6 +1005,66 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
         res4 = validate_project(pkg3, mode="published")
         self.assertFalse(res4.ok)
         self.assertTrue(any("Unexpected file" in e for e in res4.errors), res4.errors)
+
+    def test_invalid_yaml_field_types_return_diagnostics(self) -> None:
+        for filename, keys, value in (
+            ("meta.yaml", ("narrative_target",), ["popular_reference"]),
+            ("meta.yaml", ("time_period", "start_year"), True),
+            ("meta.yaml", ("languages", "primary_sources"), [None]),
+            ("meta.yaml", ("languages", "manuscripts"), ["en", False]),
+            ("meta.yaml", ("ai_provenance", "verifier_models"), [{"name": "Claude"}]),
+            ("sources.yaml", ("sources",), 1),
+            ("sources.yaml", ("sources", 0, "tier"), {"tier": 1}),
+            ("sources.yaml", ("sources", 0, "canonical_url"), ["https://example.org/treaty"]),
+            ("claims.yaml", ("claims", 0, "verifier_notes"), []),
+            ("claims.yaml", ("claims", 0, "verifier_notes"), None),
+        ):
+            with self.subTest(field=keys):
+                pkg = make_valid_package(self.tmpdir, published=True)
+                path = pkg / filename
+                data = yaml.safe_load(path.read_text(encoding="utf-8"))
+                parent = data
+                for key in keys[:-1]:
+                    parent = parent[key]
+                parent[keys[-1]] = value
+                path.write_text(yaml.safe_dump(data), encoding="utf-8")
+                result = validate_project(pkg, mode="published")
+                self.assertTrue(any(keys[-1] in e for e in result.errors), result.errors)
+
+    @staticmethod
+    def _set_raw_yaml_value(path: Path, key: str, value: str) -> None:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        del data[key]
+        path.write_text(yaml.safe_dump(data) + f"{key}: {value}\n", encoding="utf-8")
+
+    def test_invalid_yaml_dates_return_diagnostics(self) -> None:
+        # Leave the value unquoted to exercise YAML's implicit timestamp conversion.
+        for value in ("2025-02-29", "2024-02-29 12:00:00"):
+            with self.subTest(value=value):
+                pkg = make_valid_package(self.tmpdir, published=True)
+                self._set_raw_yaml_value(pkg / "meta.yaml", "published_date", value)
+                result = validate_project(pkg, mode="published")
+                self.assertTrue(any("meta.yaml" in e for e in result.errors), result.errors)
+
+    def test_compare_draft_reports_malformed_yaml_on_either_side(self) -> None:
+        for side in ("published", "draft"):
+            for filename, key, value in (
+                ("meta.yaml", "languages", "["),
+                ("meta.yaml", "languages", "[en]"),
+                ("claims.yaml", "claims", "["),
+                ("claims.yaml", "claims", "[null]"),
+                ("claims.yaml", "claims", "[{id: C01, 2025: text}]"),
+            ):
+                with self.subTest(side=side, key=key, value=value):
+                    draft = make_valid_package(self.tmpdir / "workspace")
+                    pub = make_valid_package(self.tmpdir / "projects", published=True)
+                    target = pub if side == "published" else draft
+                    self._set_raw_yaml_value(target / filename, key, value)
+                    err = io.StringIO()
+                    with redirect_stderr(err), redirect_stdout(io.StringIO()):
+                        rc = cli_main([str(pub), "--mode", "published", "--compare-draft", str(draft)])
+                    self.assertEqual(rc, 1, err.getvalue())
+                    self.assertIn(filename, err.getvalue())
 
 
 if __name__ == "__main__":

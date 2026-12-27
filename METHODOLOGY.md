@@ -75,6 +75,7 @@ Never present a correction of popular accounts as a correction of what historian
   - `S01`, `S02`, ... for Secondary scholarly sources (Tier 3)
   - `M01`, `M02`, ... for dominant narrative baselines (Tier 4); when the target is academic consensus, document the baseline with `S##` sources
 - **Claim Traceability:** Every major assertion in `manuscripts/en.md` must map to a `C01`, `C02`, ... entry in `claims.yaml` linking supporting sources, counter-sources, confidence tier, and verification status.
+- **Reference history.** For a claim comparing a historical record with a popular account, describe changes in the account in `mainstream_contrast`. The optional `baseline_sources` list links that comparison to individual versions. Give each version its own fully read `M##` entry, a `source_id` and a precise `locator`. Keep the historical evidence in `supporting_sources`. A reference history cannot satisfy that requirement.
 
 ### 3.3 Source Criticism
 A primary source proves what a document says, not automatically what happened. Colonizers, courts, rebels, missionaries, and nationalists all had reasons to misreport.

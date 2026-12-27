@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-27 — Report formatting
+
+Restored the original closing verdict and its line breaks in the published verification report. The findings and the PASS decision are unchanged.
+
 ## [1.1.0] - 2026-12-26
 ### Publication Format & Multilingual Editions
 - Added human-readable academic-paper editions (`manuscripts/1909-gotzen-maji-maji-cotton-en.tex` and `manuscripts/1909-gotzen-maji-maji-cotton-en.pdf`) built via `scripts/build_manuscripts.py` with a complete, self-contained scholarly References section and a concise Declaration of Use of AI.

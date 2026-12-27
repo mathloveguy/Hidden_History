@@ -102,7 +102,14 @@ PUBLISHED_ROOT_FILES = {
 PUBLISHED_MARKDOWN_DIRS = {"manuscripts", "translations"}
 MANUSCRIPT_ALLOWED_SUFFIXES = {".md", ".tex", ".pdf"}
 
-VERDICT_LINE_RE = re.compile(r"\*\*Final Verdict:\*\*[ \t]*(.*)")
+VERDICT_LINE_RE = re.compile(r"^ {0,3}(?:- +)?\*\*Final Verdict:\*\*[ \t]*(.*)$", re.MULTILINE)
+OTHER_VERDICT_RE = re.compile(
+    # A failure still conflicts when the label uses a different heading,
+    # list marker, emphasis or capitalization. Only the canonical form grants PASS.
+    r"^ {0,3}(?:(?:[-+*]|#{1,6})[ \t]+)?(?:\*\*)?(?:Final[ \t]+)?Verdict"
+    r"(?:\*\*)?[ \t]*:[*` \t]*(?:FAIL|REWORK|PASS[*`]*[ \t]+WITH)\b",
+    re.MULTILINE | re.IGNORECASE,
+)
 VERIFIER_MODEL_LINE_RE = re.compile(r"\*\*Verifier Model(?:\(s\))?:\*\*[ \t]*(.*)")
 FAIL_CELL_RE = re.compile(r"\|[ \t]*[*`]*FAIL[*`]*[ \t]*(?=\|)")
 
@@ -155,7 +162,7 @@ class ValidationResult:
 
 
 def is_valid_iso_date(value: Any) -> bool:
-    if isinstance(value, date):
+    if type(value) is date:  # A YAML timestamp is a datetime, not a calendar date.
         return True
     if not isinstance(value, str) or not DATE_RE.match(value.strip()):
         return False
@@ -164,6 +171,11 @@ def is_valid_iso_date(value: Any) -> bool:
         return True
     except ValueError:
         return False
+
+
+def is_string_list(value: Any) -> bool:
+    """Allow an empty list, but require every supplied string to be nonblank."""
+    return isinstance(value, list) and all(isinstance(x, str) and x.strip() for x in value)
 
 
 def is_placeholder_persistent_id(value: Any) -> bool:
@@ -303,7 +315,8 @@ def load_yaml(path: Path, result: ValidationResult) -> Any | None:
         return None
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except yaml.YAMLError as exc:
+    except (yaml.YAMLError, ValueError, OverflowError) as exc:
+        # PyYAML also constructs dates while parsing unquoted scalars.
         result.error(f"YAML syntax error in {path.name}: {exc}")
         return None
     if not isinstance(data, dict):
@@ -363,17 +376,17 @@ def validate_meta(
         if not isinstance(val, str) or not val.strip():
             result.error(f"meta.yaml '{str_field}' must be a non-empty string")
 
-    if meta.get("finding_type") not in VALID_FINDING_TYPES:
-        result.error(
-            f"meta.yaml 'finding_type' must be one of {sorted(VALID_FINDING_TYPES)}; got {meta.get('finding_type')!r}"
-        )
-    if meta.get("narrative_target") not in VALID_NARRATIVE_TARGETS:
-        result.error(
-            f"meta.yaml 'narrative_target' must be one of {sorted(VALID_NARRATIVE_TARGETS)}; got {meta.get('narrative_target')!r}"
-        )
+    for key, choices in (
+        ("finding_type", VALID_FINDING_TYPES),
+        ("narrative_target", VALID_NARRATIVE_TARGETS),
+        ("confidence_tier", VALID_CONFIDENCE_TIERS),
+    ):
+        val = meta.get(key)
+        if not isinstance(val, str) or val not in choices:
+            result.error(f"meta.yaml '{key}' must be one of {sorted(choices)}; got {val!r}")
 
     status = meta.get("verification_status")
-    if status not in VALID_VERIFICATION_STATUSES:
+    if not isinstance(status, str) or status not in VALID_VERIFICATION_STATUSES:
         result.error(
             f"meta.yaml 'verification_status' must be one of {sorted(VALID_VERIFICATION_STATUSES)}; got {status!r}"
         )
@@ -384,14 +397,9 @@ def validate_meta(
     elif mode == "draft" and status != "author-claimed":
         result.warn(f"Draft meta.yaml has verification_status '{status}' (normally 'author-claimed')")
 
-    if meta.get("confidence_tier") not in VALID_CONFIDENCE_TIERS:
-        result.error(
-            f"meta.yaml 'confidence_tier' must be one of {sorted(VALID_CONFIDENCE_TIERS)}; got {meta.get('confidence_tier')!r}"
-        )
-
     for list_field in ("regions", "countries_modern", "tags"):
         val = meta.get(list_field)
-        if not isinstance(val, list) or not val or not all(isinstance(x, str) and x.strip() for x in val):
+        if not is_string_list(val) or not val:
             result.error(f"meta.yaml '{list_field}' must be a non-empty list of strings")
 
     tp = meta.get("time_period")
@@ -399,7 +407,7 @@ def validate_meta(
         result.error("meta.yaml 'time_period' must be a mapping with start_year, end_year, label")
     else:
         for yr_key in ("start_year", "end_year"):
-            if not isinstance(tp.get(yr_key), int):
+            if type(tp.get(yr_key)) is not int:  # Exclude booleans.
                 result.error(f"meta.yaml time_period.{yr_key} must be an integer")
         if (
             isinstance(tp.get("start_year"), int)
@@ -416,8 +424,9 @@ def validate_meta(
     else:
         for sub in ("manuscripts", "primary_sources", "secondary_sources"):
             val = langs.get(sub)
-            if not isinstance(val, list) or (sub != "secondary_sources" and not val):
-                result.error(f"meta.yaml languages.{sub} must be a list" + (" (non-empty)" if sub != "secondary_sources" else ""))
+            if not is_string_list(val) or (sub != "secondary_sources" and not val):
+                requirement = "a list" if sub == "secondary_sources" else "a non-empty list"
+                result.error(f"meta.yaml languages.{sub} must be {requirement} of language codes")
         if isinstance(langs.get("manuscripts"), list) and "en" not in langs["manuscripts"]:
             result.error("meta.yaml languages.manuscripts must include 'en'")
 
@@ -427,14 +436,14 @@ def validate_meta(
     else:
         drafting = prov.get("drafting_models")
         verifiers = prov.get("verifier_models")
-        if not isinstance(drafting, list) or not drafting or not all(isinstance(x, str) and x.strip() for x in drafting):
+        if not is_string_list(drafting) or not drafting:
             result.error("meta.yaml ai_provenance.drafting_models must be a non-empty list of model names")
-        if not isinstance(verifiers, list):
-            result.error("meta.yaml ai_provenance.verifier_models must be a list")
-        if mode == "published":
-            if not isinstance(verifiers, list) or not verifiers:
+        if not is_string_list(verifiers):
+            result.error("meta.yaml ai_provenance.verifier_models must be a list of model names")
+        elif mode == "published":
+            if not verifiers:
                 result.error("Published meta.yaml must record non-empty ai_provenance.verifier_models")
-            elif isinstance(drafting, list) and drafting:
+            elif is_string_list(drafting) and drafting:
                 draft_companies = {infer_company(m) for m in drafting}
                 verify_companies = {infer_company(m) for m in verifiers}
                 if None in draft_companies or None in verify_companies:
@@ -448,16 +457,16 @@ def validate_meta(
                         f"Independent verifier rule violated: drafting_models and verifier_models share company {sorted(known_overlap)}"
                     )
 
+    for date_field in ("published_date", "last_verified"):
+        val = meta.get(date_field)
+        if mode == "draft" and val is None:
+            continue
+        if not is_valid_iso_date(val):
+            result.error(f"meta.yaml must have a valid YYYY-MM-DD '{date_field}'")
+        # One day of slack covers time zones.
+        elif mode == "published" and date.fromisoformat(str(val).strip()) > date.today() + timedelta(days=1):
+            result.error(f"Published meta.yaml '{date_field}' is in the future: {val}")
     if mode == "published":
-        if not is_valid_iso_date(meta.get("published_date")):
-            result.error("Published meta.yaml must have a valid YYYY-MM-DD 'published_date'")
-        if not is_valid_iso_date(meta.get("last_verified")):
-            result.error("Published meta.yaml must have a valid YYYY-MM-DD 'last_verified'")
-        for date_field in ("published_date", "last_verified"):
-            val = meta.get(date_field)
-            # One day of slack covers time zones
-            if is_valid_iso_date(val) and date.fromisoformat(str(val).strip()) > date.today() + timedelta(days=1):
-                result.error(f"Published meta.yaml '{date_field}' is in the future: {val}")
         if str(meta.get("version", "")).startswith("0."):
             result.error(f"Published meta.yaml 'version' must be 1.0.0 or later; got {meta.get('version')!r}")
         if PENDING_TEXT_RE.search(str(meta.get("verification_summary", ""))):
@@ -516,7 +525,7 @@ def validate_sources(
                 result.error(f"sources.yaml [{sid}] missing required key '{key}'")
 
         tier = src.get("tier")
-        if tier not in VALID_TIERS:
+        if not isinstance(tier, str) or tier not in VALID_TIERS:
             result.error(f"sources.yaml [{sid}] invalid tier {tier!r}")
         else:
             if sid.startswith("P"):
@@ -538,11 +547,11 @@ def validate_sources(
                 result.error(f"sources.yaml [{sid}] '{req_str}' must be a non-empty string")
 
         date_val = src.get("date")
-        if date_val is None or str(date_val).strip() == "":
+        if type(date_val) not in (str, int, date) or not str(date_val).strip():
             result.error(f"sources.yaml [{sid}] 'date' must be non-empty")
 
         insp = src.get("inspection_level")
-        if insp not in VALID_INSPECTION_LEVELS:
+        if not isinstance(insp, str) or insp not in VALID_INSPECTION_LEVELS:
             result.error(
                 f"sources.yaml [{sid}] 'inspection_level' must be one of {sorted(VALID_INSPECTION_LEVELS)}; got {insp!r}"
             )
@@ -553,6 +562,9 @@ def validate_sources(
         url = src.get("canonical_url")
         pid = src.get("persistent_id")
         snap = src.get("snapshot_url")
+        for key in ("canonical_url", "persistent_id", "snapshot_url"):
+            if src.get(key) is not None and not isinstance(src[key], str):
+                result.error(f"sources.yaml [{sid}] '{key}' must be a string or null")
         pid_is_placeholder = is_placeholder_persistent_id(pid)
         if pid_is_placeholder:
             result.error(
@@ -564,11 +576,8 @@ def validate_sources(
             if not url_str.startswith(("http://", "https://")):
                 result.error(f"sources.yaml [{sid}] canonical_url must start with http:// or https://")
             else:
-                is_primary_or_secondary = (not is_tier4_source(src)) and (
-                    sid.startswith(("P", "S"))
-                    or tier in {"Tier 1", "Tier 2", "Tier 3"}
-                    or src.get("category") in {"primary", "secondary"}
-                )
+                # IDs have already been checked against the P/S/M schema.
+                is_primary_or_secondary = not is_tier4_source(src)
                 if is_primary_or_secondary and is_generic_root_url(url_str):
                     result.warn(
                         f"sources.yaml [{sid}] canonical_url '{url_str}' has a bare root path; "
@@ -590,7 +599,7 @@ def validate_sources(
 
     if not has_primary:
         result.error("sources.yaml must include at least one primary source (P##)")
-    if narrative_target in {"popular_reference", "official_or_textbook"} and not has_mainstream:
+    if narrative_target in ("popular_reference", "official_or_textbook") and not has_mainstream:
         result.error(
             f"sources.yaml must include at least one dominant narrative baseline (M##) for narrative_target='{narrative_target}'"
         )
@@ -609,10 +618,12 @@ def validate_claims(
     tier4_sources: set[str] | None = None,
     abstract_only_sources: set[str] | None = None,
     metadata_only_sources: set[str] | None = None,
+    full_text_sources: set[str] | None = None,
 ) -> tuple[set[str], set[str]]:
     tier4_ids = tier4_sources or set()
     abstract_ids = abstract_only_sources or set()
     metadata_ids = metadata_only_sources or set()
+    full_ids = full_text_sources or set()
     limited_ids = abstract_ids | metadata_ids
     claims = claims_data.get("claims")
     if not isinstance(claims, list) or not claims:
@@ -662,35 +673,62 @@ def validate_claims(
                 result.error(f"claims.yaml [{cid}] '{req_str}' must be a non-empty string")
 
         c_status = claim.get("verification_status")
-        if c_status not in VALID_VERIFICATION_STATUSES:
+        if not isinstance(c_status, str) or c_status not in VALID_VERIFICATION_STATUSES:
             result.error(f"claims.yaml [{cid}] invalid verification_status {c_status!r}")
         elif mode == "published" and c_status == "author-claimed":
             result.error(f"Published claims.yaml [{cid}] cannot remain 'author-claimed'")
-        if mode == "published" and PENDING_TEXT_RE.search(str(claim.get("verifier_notes", ""))):
+        notes = claim.get("verifier_notes")
+        if notes is not None and not isinstance(notes, str):
+            result.error(f"claims.yaml [{cid}] 'verifier_notes' must be a string or null")
+        elif mode == "published" and (not notes or not notes.strip()):
+            result.error(f"Published claims.yaml [{cid}] 'verifier_notes' must be non-empty")
+        elif mode == "published" and PENDING_TEXT_RE.search(notes):
             result.error(f"Published claims.yaml [{cid}] 'verifier_notes' still holds draft placeholder text")
 
         c_tier = claim.get("confidence_tier")
-        if c_tier not in VALID_CONFIDENCE_TIERS:
+        if not isinstance(c_tier, str) or c_tier not in VALID_CONFIDENCE_TIERS:
             result.error(f"claims.yaml [{cid}] invalid confidence_tier {c_tier!r}")
 
         if core is True:
-            if c_status in STATUS_RANK:
+            if isinstance(c_status, str) and c_status in STATUS_RANK:
                 core_statuses.append(c_status)
-            if c_tier in CONFIDENCE_RANK:
+            if isinstance(c_tier, str) and c_tier in CONFIDENCE_RANK:
                 core_tiers.append(c_tier)
+
+        # Optional locators document the reference work's own wording and revision
+        # history. These citations never enter the historical support calculation.
+        baseline = claim.get("baseline_sources", [])
+        if not isinstance(baseline, list):
+            result.error(f"claims.yaml [{cid}] 'baseline_sources' must be a list")
+        else:
+            for ref in baseline:
+                if not isinstance(ref, dict):
+                    result.error(f"claims.yaml [{cid}] baseline_sources entry must be a mapping")
+                    continue
+                sid = ref.get("source_id")
+                if not isinstance(sid, str) or sid not in source_ids or not sid.startswith("M"):
+                    result.error(f"claims.yaml [{cid}] baseline_sources requires a registered M## source, got {sid!r}")
+                elif sid not in full_ids:
+                    result.error(f"claims.yaml [{cid}] baseline_sources '{sid}' requires full_text inspection")
+                else:
+                    cited_sources.add(sid)
+                if not isinstance(ref.get("locator"), str) or not ref["locator"].strip():
+                    result.error(f"claims.yaml [{cid}] baseline source '{sid}' requires non-empty 'locator'")
 
         supp = claim.get("supporting_sources")
         if not isinstance(supp, list) or not supp:
             result.error(f"claims.yaml [{cid}] 'supporting_sources' must be a non-empty list")
         else:
+            supp_ids: set[str] = set()
             for ref in supp:
                 if not isinstance(ref, dict):
                     result.error(f"claims.yaml [{cid}] supporting_sources entry must be a mapping")
                     continue
                 sid = ref.get("source_id")
-                if sid not in source_ids:
+                if not isinstance(sid, str) or sid not in source_ids:
                     result.error(f"claims.yaml [{cid}] cites unknown supporting source '{sid}'")
                 else:
+                    supp_ids.add(sid)
                     cited_sources.add(sid)
                     if sid in tier4_ids or (isinstance(sid, str) and sid.startswith("M")):
                         result.error(
@@ -701,7 +739,6 @@ def validate_claims(
                 if not isinstance(ref.get("locator"), str) or not ref["locator"].strip():
                     result.error(f"claims.yaml [{cid}] supporting source '{sid}' requires non-empty 'locator'")
 
-            supp_ids = {ref.get("source_id") for ref in supp if isinstance(ref, dict)}
             if supp_ids and supp_ids <= abstract_ids:
                 result.warn(
                     f"claims.yaml [{cid}] rests only on sources read as abstracts {sorted(supp_ids)} "
@@ -727,7 +764,7 @@ def validate_claims(
                     result.error(f"claims.yaml [{cid}] counter_or_nuance_sources entry must be a mapping")
                     continue
                 sid = ref.get("source_id")
-                if sid not in source_ids:
+                if not isinstance(sid, str) or sid not in source_ids:
                     result.error(f"claims.yaml [{cid}] cites unknown counter_or_nuance source '{sid}'")
                 else:
                     cited_sources.add(sid)
@@ -741,8 +778,8 @@ def validate_claims(
                 f"Weakest-core-claim violation: meta.yaml verification_status is '{meta.get('verification_status')}', "
                 f"but weakest core claim is '{weakest_status}'"
             )
-        weakest_tier = min(core_tiers, key=lambda t: CONFIDENCE_RANK[t])
-        if meta.get("confidence_tier") != weakest_tier:
+        weakest_tier = min(core_tiers, key=CONFIDENCE_RANK.get, default=None)
+        if weakest_tier is not None and meta.get("confidence_tier") != weakest_tier:
             result.error(
                 f"Weakest-core-claim violation: meta.yaml confidence_tier is '{meta.get('confidence_tier')}', "
                 f"but weakest core claim is '{weakest_tier}'"
@@ -807,7 +844,8 @@ def validate_markdown_files(
             pdf_langs.add(lang_code)
 
     if meta and isinstance(meta.get("languages"), dict):
-        declared_ms = set(meta["languages"].get("manuscripts") or [])
+        languages = meta["languages"].get("manuscripts")
+        declared_ms = set(languages) if is_string_list(languages) else set()
         actual_ms = {p.stem for p in manuscript_files} | tex_langs | pdf_langs
         if declared_ms and declared_ms != actual_ms:
             result.error(
@@ -997,17 +1035,26 @@ def validate_markdown_files(
             result.error("Published project is missing VERIFICATION_REPORT.md")
         else:
             vr_text = vr_path.read_text(encoding="utf-8")
-            # Compare the whole line: an unfilled template also starts with `PASS`
-            verdicts = [m.group(1).strip() for m in VERDICT_LINE_RE.finditer(vr_text)]
+            # A template, quoted example or commented-out line cannot grant a PASS.
+            report_body = strip_fenced_code_blocks(vr_text)
+            report_body = re.sub(r"<!--.*?(?:-->|\Z)", "", report_body, flags=re.DOTALL)
+            verdicts = [m.group(1).strip() for m in VERDICT_LINE_RE.finditer(report_body)]
             if not verdicts:
                 result.error("VERIFICATION_REPORT.md does not contain a '**Final Verdict:**' line")
-            elif len(verdicts) > 1:
-                result.error(
-                    f"VERIFICATION_REPORT.md must contain exactly one '**Final Verdict:**' line; found {len(verdicts)}"
-                )
-            elif not re.fullmatch(r"[*`]*PASS[*`]*", verdicts[0]):
+            elif verdicts[0] not in {"PASS", "`PASS`", "**PASS**", "**`PASS`**"}:
                 result.error(
                     f"Published project requires unambiguous 'PASS' in VERIFICATION_REPORT.md; found {verdicts[0]!r}"
+                )
+            elif OTHER_VERDICT_RE.search(report_body) or (len(verdicts) > 1 and not (
+                # Some reports repeat the same header verdict as
+                # their closing line. Preserve the verifier's exact file.
+                len(verdicts) == 2
+                and verdicts[0] == verdicts[1]
+                and f"- **Final Verdict:** {verdicts[0]}" in report_body.splitlines()
+                and report_body.rstrip().splitlines()[-1] == f"**Final Verdict:** {verdicts[0]}"
+            )):
+                result.error(
+                    "VERIFICATION_REPORT.md contains conflicting or repeated verdicts"
                 )
             if FAIL_CELL_RE.search(vr_text):
                 result.error("VERIFICATION_REPORT.md contains a table cell marked FAIL")
@@ -1066,18 +1113,28 @@ def compare_published_against_draft(
         result.error(f"--compare-draft path does not exist: {draft_dir}")
         return
 
+    # The verifier's original sits next to drafts/, never inside it.
+    original = draft_dir.parent / "VERIFICATION_REPORT.md"
+    published = published_dir / original.name
+    if not original.is_file():
+        result.error(f"Missing original verification report: {original}")
+    elif published.is_file() and published.read_bytes() != original.read_bytes():
+        result.error("Published VERIFICATION_REPORT.md differs from the original verification report")
+
     # 1. meta.yaml allowed diff
-    pub_meta = yaml.safe_load((published_dir / "meta.yaml").read_text(encoding="utf-8"))
-    drf_meta = yaml.safe_load((draft_dir / "meta.yaml").read_text(encoding="utf-8"))
+    pub_meta = load_yaml(published_dir / "meta.yaml", result)
+    drf_meta = load_yaml(draft_dir / "meta.yaml", result)
     if isinstance(pub_meta, dict) and isinstance(drf_meta, dict):
         all_keys = set(pub_meta.keys()) | set(drf_meta.keys())
-        for k in sorted(all_keys):
+        for k in sorted(all_keys, key=str):
             if k in ALLOWED_META_POST_PASS_KEYS:
                 continue
             if k == "languages":
-                p_langs = pub_meta.get("languages") or {}
-                d_langs = drf_meta.get("languages") or {}
-                if (
+                p_langs = pub_meta.get("languages")
+                d_langs = drf_meta.get("languages")
+                if not isinstance(p_langs, dict) or not isinstance(d_langs, dict):
+                    result.error("Cannot compare meta.yaml languages: expected mappings")
+                elif (
                     p_langs.get("primary_sources") != d_langs.get("primary_sources")
                     or p_langs.get("secondary_sources") != d_langs.get("secondary_sources")
                 ):
@@ -1086,22 +1143,29 @@ def compare_published_against_draft(
             if pub_meta.get(k) != drf_meta.get(k):
                 result.error(f"Post-PASS modification disallowed in meta.yaml key '{k}'")
         # Also verify ai_provenance.drafting_models unchanged
-        if (pub_meta.get("ai_provenance") or {}).get("drafting_models") != (
-            drf_meta.get("ai_provenance") or {}
-        ).get("drafting_models"):
+        pub_prov = pub_meta.get("ai_provenance")
+        drf_prov = drf_meta.get("ai_provenance")
+        if not isinstance(pub_prov, dict) or not isinstance(drf_prov, dict):
+            result.error("Cannot compare meta.yaml ai_provenance: expected mappings")
+        elif pub_prov.get("drafting_models") != drf_prov.get("drafting_models"):
             result.error("Post-PASS modification disallowed in meta.yaml ai_provenance.drafting_models")
 
     # 2. claims.yaml allowed diff
-    pub_claims = yaml.safe_load((published_dir / "claims.yaml").read_text(encoding="utf-8"))
-    drf_claims = yaml.safe_load((draft_dir / "claims.yaml").read_text(encoding="utf-8"))
+    pub_claims = load_yaml(published_dir / "claims.yaml", result)
+    drf_claims = load_yaml(draft_dir / "claims.yaml", result)
     if isinstance(pub_claims, dict) and isinstance(drf_claims, dict):
-        p_list = pub_claims.get("claims") or []
-        d_list = drf_claims.get("claims") or []
-        if len(p_list) != len(d_list):
+        p_list = pub_claims.get("claims")
+        d_list = drf_claims.get("claims")
+        if not isinstance(p_list, list) or not isinstance(d_list, list):
+            result.error("Cannot compare claims.yaml: expected lists of claims")
+        elif len(p_list) != len(d_list):
             result.error("Post-PASS modification disallowed: number of claims in claims.yaml changed")
         else:
-            for pc, dc in zip(p_list, d_list):
-                for k in sorted(set(pc.keys()) | set(dc.keys())):
+            for i, (pc, dc) in enumerate(zip(p_list, d_list), 1):
+                if not isinstance(pc, dict) or not isinstance(dc, dict):
+                    result.error(f"Cannot compare claims.yaml entry #{i}: expected mappings")
+                    continue
+                for k in sorted(set(pc) | set(dc), key=str):
                     if k in ALLOWED_CLAIM_POST_PASS_KEYS:
                         continue
                     if pc.get(k) != dc.get(k):
@@ -1246,7 +1310,9 @@ def validate_project(
     claim_ids: set[str] = set()
     claims_cited_sources: set[str] = set()
     if claims_data is not None:
-        sources_list = (sources_data or {}).get("sources") or []
+        sources_list = (sources_data or {}).get("sources")
+        if not isinstance(sources_list, list):
+            sources_list = []  # validate_sources already reported the malformed list.
         claim_ids, claims_cited_sources = validate_claims(
             claims_data,
             meta,
@@ -1254,6 +1320,11 @@ def validate_project(
             mode,
             result,
             tier4_sources=tier4_sources,
+            full_text_sources={
+                src["id"]
+                for src in sources_list
+                if isinstance(src, dict) and isinstance(src.get("id"), str) and src.get("inspection_level") == "full_text"
+            },
             abstract_only_sources={
                 src["id"]
                 for src in sources_list
@@ -1310,7 +1381,7 @@ def main(argv: list[str] | None = None) -> int:
         "--compare-draft",
         type=Path,
         default=None,
-        help="Compare published project against its verified workspace/<slug>/drafts/ directory (single project_dir only)",
+        help="Compare with workspace/<slug>/drafts/ and its sibling VERIFICATION_REPORT.md (one project only)",
     )
     parser.add_argument(
         "--check-git",
