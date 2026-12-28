@@ -1,0 +1,53 @@
+slug: "1870-moret-law-compensation"
+title: "Who Was to Be Paid For: Compensation and Patronage in Spain's Moret Law of 1870"
+subtitle: "A flat figure of 125 pesetas for every freed slave, set against the articles printed in the Gaceta de Madrid"
+
+finding_type: "Type B"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "CORROBORATED-SYNTHESIS"
+
+regions:
+  - "Caribbean"
+  - "Europe"
+countries_modern:
+  - "Cuba"
+  - "Puerto Rico"
+  - "Spain"
+time_period:
+  start_year: 1870
+  end_year: 1872
+  label: "The Moret Law and its 1872 regulation"
+
+languages:
+  manuscripts:
+    - "en"
+    - "es"
+  primary_sources:
+    - "es"
+  secondary_sources:
+    - "es"
+    - "en"
+
+tags:
+  - "slavery"
+  - "abolition"
+  - "Cuba"
+  - "Puerto Rico"
+  - "Moret Law"
+  - "compensation"
+
+version: "1.0.0"
+published_date: "2026-12-28"
+last_verified: "2026-12-28"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.1.1, 2026-12-28). The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models: ["claude-sonnet-5-6 (Anthropic)"]
+  verifier_models:
+    - "GPT-6 Codex (gpt-6.3-astra), OpenAI"
+
+summary: >
+  Selected English, French and Russian Wikipedia revisions state that owners were paid 125 pesetas for each slave
+  freed under Spain's Moret Law of 1870. The law printed in the Gaceta de Madrid attaches that sum to one group,
+  frees slaves aged sixty without indemnity to owners, and places the children freed under Articles 1 and 2 under the
+  patronage of the mother's owners.

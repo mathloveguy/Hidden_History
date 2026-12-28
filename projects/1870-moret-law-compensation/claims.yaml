@@ -1,0 +1,81 @@
+claims:
+  - id: "C01"
+    core: true
+    statement: >
+      The law printed in the Gaceta de Madrid on 6 July 1870 does not set a payment of 125 pesetas for each slave
+      it frees. Article 2 attaches that sum to slaves born from 17 September 1868 until the law's publication, whom
+      the State acquires by paying their owners. Article 4 declares slaves aged sixty at publication, and those who
+      later reach sixty, free without indemnity to their owners. Article 3 declares free those who served under the
+      Spanish flag or in any way aided the troops during the insurrection in Cuba, and those already declared free by
+      the superior governor of Cuba; it provides indemnity at the slave's value to owners who stayed loyal and none
+      where they belonged to the insurgents.
+    mainstream_contrast: >
+      English revision 1302846922, French revision 238035441 and Russian revision 155371248 each state a payment of
+      125 pesetas for each slave freed under the law.
+    baseline_sources:
+      - source_id: "M01"
+        locator: "History, second (last) paragraph"
+      - source_id: "M02"
+        locator: "Historique, last paragraph"
+      - source_id: "M03"
+        locator: "Компенсация"
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "No. 187, p. 2, Articles 2, 3 and 4"
+        note: "Article 2 names the 125 pesetas and its group. Article 4 excludes indemnity. Article 3 uses the slave's value."
+      - source_id: "P02"
+        locator: "No. 237, p. 569, Articles 22, 25 and 30"
+        note: "Article 22 has values assessed case by case. Article 25 pays a further, narrow case under Article 3 at 1,500 pesetas for each slave. Article 30 reserves to owners, without naming a sum, indemnities in one Puerto Rican census case."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "Articles 6, 11 and 16"
+        note: "Article 6 mentions prior indemnity in connection with patronage and refers to Article 11. Article 16 provides a tax for the indemnities the law will give rise to. Neither sets 125 pesetas for every freed slave."
+      - source_id: "S02"
+        locator: "English translation and Spanish transcription, Articles 2 and 6"
+        note: "A public translation of Article 6 refers the indemnity to Article 2. The gazette prints art. 11. The same page shows the Article 2 date window."
+      - source_id: "M04"
+        locator: "Section «La ley», first paragraph"
+        note: "The Spanish article states no figure."
+      - source_id: "S01"
+        locator: "p. 39 n. 34"
+        note: "Specialist scholarship already quotes the sum with its Article 2 restriction."
+    verifier_notes: "Stage 5 round 1 (2026-12-28): supported as a textual finding; bounded revisions re-checked and passed. See VERIFICATION_REPORT.md sections 4 and 8."
+
+  - id: "C02"
+    core: true
+    statement: >
+      The freedom the law gives children under Articles 1 and 2 is subject to patronage. Articles 6 to 9 place the children covered by
+      Articles 1 and 2 under the patronage of the mother's owners, allow the patron to use their labour without pay
+      until age eighteen, as the ordinary rule give them half of a free man's wage from eighteen, with half of that
+      reserved for them, and end patronage at twenty-two. Article 10 ends the existing patronage earlier in stated
+      cases, which does not necessarily end patronage. The 1872 regulation requires the full wage where the patron's
+      fault or negligence left the child without training. The Article 2 group begins with births
+      from 17 September 1868.
+    mainstream_contrast: >
+      English revision 1302846922 says the law granted freedom to children born after 18 September 1868 and has no
+      mention of patronage anywhere. French revision 238035441 does not mention patronage either. Russian revision
+      155371248 does describe it.
+    baseline_sources:
+      - source_id: "M01"
+        locator: "History, second (last) paragraph, first sentence; whole article for the absence of patronage"
+      - source_id: "M02"
+        locator: "Whole article for the absence of patronage"
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "No. 187, p. 2, Articles 1, 2 and 6 to 11"
+        note: "The articles state the patronage conditions and the date of 17 September 1868."
+    counter_or_nuance_sources:
+      - source_id: "P02"
+        locator: "No. 237, Article 6 duties 3, 6 and 10 (p. 568); Articles 40, 44 and 45 (p. 569)"
+        note: "Reassignment or board protection after early termination, approval and limits on transfer and renunciation, and the full-wage exception."
+      - source_id: "M03"
+        locator: "Патронат"
+        note: "Another popular reference does report patronage, so the omission is not universal."
+      - source_id: "S01"
+        locator: "pp. 29–55"
+        note: "Patronage could be transferred, and Cuban families used that transfer. The article studies this in notarial records."
+    verifier_notes: "Stage 5 round 1 (2026-12-28): the account of later rules was qualified on the verifier's request; re-checked and passed. See VERIFICATION_REPORT.md sections 4, 7 and 8."

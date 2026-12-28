@@ -50,10 +50,18 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 | [1858-atlantic-cable-queen-message](projects/1858-atlantic-cable-queen-message/) | Sixty-Seven Minutes: The Queen's Message on the 1858 Atlantic Cable | North Atlantic (Ireland & Newfoundland, August 1858) | [en](projects/1858-atlantic-cable-queen-message/manuscripts/1858-atlantic-cable-queen-message-en.pdf) · [fr](projects/1858-atlantic-cable-queen-message/manuscripts/1858-atlantic-cable-queen-message-fr.pdf) | Type C | `ai-independently-verified` | `PROVISIONAL-HYPOTHESIS` | 2026-12-24 |
 | [1839-coringa-cyclone-death-toll](projects/1839-coringa-cyclone-death-toll/) | The 1839 Coringa Cyclone: What the Death Figures Rest On | Godavari delta, India (1839–1840) | [en](projects/1839-coringa-cyclone-death-toll/manuscripts/1839-coringa-cyclone-death-toll-en.pdf) · [te](projects/1839-coringa-cyclone-death-toll/manuscripts/1839-coringa-cyclone-death-toll-te.pdf) · [hi](projects/1839-coringa-cyclone-death-toll/manuscripts/1839-coringa-cyclone-death-toll-hi.pdf) | Type A | `ai-independently-verified` | `PROVISIONAL-HYPOTHESIS` | 2026-12-24 |
 | [1740-south-carolina-literacy-clause](projects/1740-south-carolina-literacy-clause/) | South Carolina's 1740 literacy clause: a ban on teaching writing | South Carolina, United States (1740–1834) | [en](projects/1740-south-carolina-literacy-clause/manuscripts/1740-south-carolina-literacy-clause-en.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
+| [1870-moret-law-compensation](projects/1870-moret-law-compensation/) | Who Was to Be Paid For: Compensation and Patronage in Spain's Moret Law of 1870 | Caribbean & Europe (1870–1872) | [en](projects/1870-moret-law-compensation/manuscripts/1870-moret-law-compensation-en.pdf) · [es](projects/1870-moret-law-compensation/manuscripts/1870-moret-law-compensation-es.pdf) | Type B | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-28 |
 
 ---
 
 ## Project Summaries
+
+### [1870-moret-law-compensation](projects/1870-moret-law-compensation/) — Who Was to Be Paid For: Compensation and Patronage in Spain's Moret Law of 1870
+*`Type B` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-28)*
+
+Three reference articles say that Spain paid owners 125 pesetas for each slave freed by the Moret Law. The printed law attaches that sum to one group, the children born in a stated window, frees slaves aged sixty with no indemnity to owners, and places the children it declares free under the patronage of the mother's owners. The study reports what the law and its 1872 regulation prescribed, not what was paid or how the rules were carried out.
+
+[English manuscript](projects/1870-moret-law-compensation/manuscripts/en.md) · [Sources](projects/1870-moret-law-compensation/sources.md) · [Claims](projects/1870-moret-law-compensation/claims.yaml) · [Independent report](projects/1870-moret-law-compensation/VERIFICATION_REPORT.md)
 
 ### [1842-mines-collieries-act-clauses](projects/1842-mines-collieries-act-clauses/) — Who Could Still Work Underground? The Mines and Collieries Act 1842
 *`Type A` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-27)*
