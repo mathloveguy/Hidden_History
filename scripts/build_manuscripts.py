@@ -48,6 +48,8 @@ MINOR_REVISION_NOTES: dict[str, str] = {
     "zh": "审查中提出的小幅修改由与审查模型同属一家公司的模型完成，仅由原审查模型复核，未经其他公司的模型复核。",
     "hi": "समीक्षक के सुझाव पर उसी कंपनी के एक मॉडल ने छोटे सुधार किए। केवल मूल समीक्षक ने इन सुधारों की "
           "दोबारा जाँच की। किसी अन्य कंपनी के मॉडल ने इनकी जाँच नहीं की।",
+    "bn": "পর্যালোচনার চাওয়া ছোট সংশোধনগুলো পর্যালোচকের নিজের কোম্পানির একটি মডেল প্রয়োগ করেছে; "
+          "কেবল সেই পর্যালোচকই আবার যাচাই করেছে, অন্য কোম্পানির আর কোনো যাচাই হয়নি।",
     "it": "Un modello della stessa azienda del revisore ha apportato le piccole correzioni richieste. "
           "Solo il revisore le ha controllate, senza un ulteriore esame da parte di un’altra azienda.",
     "en": "Small corrections requested by that review were applied by a model from the reviewer's own company "
@@ -431,6 +433,28 @@ LANG_META: dict[str, dict[str, str]] = {
         "refs_snapshot": "ఆర్కైవ్ నకలు",
         "rtl": "false",
     },
+    "bn": {
+        "decl_title": "কৃত্রিম বুদ্ধিমত্তা (AI) ব্যবহারের ঘোষণা।",
+        "decl_body": (
+            "বিষয় নির্বাচন ও নথি অনুসন্ধান থেকে বিশ্লেষণ, রচনা ও সংশোধন পর্যন্ত এই সমগ্র গবেষণা কোনো মানব লেখকের "
+            "হস্তক্ষেপ ছাড়াই সম্পূর্ণভাবে এআই এজেন্টরা করেছে। প্রকাশের আগে এটি অন্য এক কোম্পানির এআই মডেলের স্বাধীন "
+            "সমালোচনামূলক পর্যালোচনায় উত্তীর্ণ হয়েছে; তবে কোনো মানব গবেষক এটি যাচাই করেননি। পাঠকদের উদ্ধৃত "
+            "প্রাথমিক উৎসগুলো নিজে মিলিয়ে দেখতে অনুরোধ করা হচ্ছে।"
+        ),
+        "decl_trans": (
+            "এই বাংলা সংস্করণটি ইংরেজি পাণ্ডুলিপির এআই অনুবাদ; সব প্রাথমিক উৎসের উদ্ধৃতি মূল ভাষায় অবিকল রাখা হয়েছে। "
+            "স্বাধীন এআই পর্যালোচনা ইংরেজি সংস্করণের ওপর করা হয়েছিল।"
+        ),
+        "refs_heading": "তথ্যসূত্র ও গ্রন্থপঞ্জি",
+        "refs_primary": "প্রাথমিক উৎস",
+        "refs_secondary": "গৌণ গবেষণা সাহিত্য",
+        "refs_baseline": "পরীক্ষিত প্রচলিত বিবরণ",
+        "refs_locator": "অবস্থান/পৃষ্ঠা",
+        "refs_pid": "স্থায়ী শনাক্তকারী",
+        "refs_accessed": "দেখার তারিখ",
+        "refs_snapshot": "সংরক্ষিত অনুলিপি",
+        "rtl": "false",
+    },
     "hi": {
         "decl_title": "कृत्रिम बुद्धिमत्ता (AI) के उपयोग की घोषणा।",
         "decl_body": (
@@ -477,7 +501,7 @@ REF_HEADING_RE = re.compile(
     r"^##\s+(?:\d+\.\s*)?(?:References|Bibliography|Références(?:\s+bibliographiques)?|"
     r"Referencias(?:\s+bibliográficas)?|Quellen-\s+und\s+Literaturverzeichnis|Marejeleo|"
     r"Mga\s+Sanggunian|Referans|参考文献|참고\s*문헌|Literatuurlijst|ကိုးကားချက်များ|المصادر\s+والمراجع|ఆధారాలు\s+మరియు\s+గ్రంథసూచి|"
-    r"संदर्भ\s+एवं\s+ग्रंथसूची)\s*$",
+    r"संदर्भ\s+एवं\s+ग्रंथसूची|তথ্যসূত্র\s+ও\s+গ্রন্থপঞ্জি)\s*$",
     re.IGNORECASE,
 )
 INTERNAL_PROV_HEADING_RE = re.compile(
@@ -596,7 +620,7 @@ def wrap_scripts_in_plain(text: str, doc_lang: str) -> str:
             parts.append(escape_latex(text[pos:]))
         return "".join(parts)
 
-    if doc_lang in {"te", "hi"}:
+    if doc_lang in {"te", "hi", "bn"}:
         latin_run_re = re.compile(
             r"([A-Za-z\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§][A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§.,:;?!'’\"“”()\[\]\-–—/+%&=#_~ ]*[A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§)\]'’\"”.,:;?!]|[A-Za-z\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§])"
         )
@@ -650,7 +674,7 @@ def format_citation_group(
     rendered = left + "".join(parts) + right
     if doc_lang == "ar":
         return rf"\textenglish{{\citemark{{{rendered}}}}}"
-    if doc_lang in {"te", "hi"}:
+    if doc_lang in {"te", "hi", "bn"}:
         return rf"{{\latinfont\citemark{{{rendered}}}}}"
     return rf"\citemark{{{rendered}}}"
 
@@ -684,7 +708,7 @@ def md_inline_to_latex(text: str, doc_lang: str, valid_ids: set[str]) -> str:
             u_esc = escape_url(url)
             if doc_lang == "ar":
                 out.append(rf"\textenglish{{\url{{{u_esc}}}}}")
-            elif doc_lang in {"te", "hi"}:
+            elif doc_lang in {"te", "hi", "bn"}:
                 out.append(rf"{{\latinfont\url{{{u_esc}}}}}")
             else:
                 out.append(rf"\url{{{u_esc}}}")
@@ -710,7 +734,7 @@ def md_inline_to_latex(text: str, doc_lang: str, valid_ids: set[str]) -> str:
                 esc = escape_latex(body)
                 if doc_lang == "ar":
                     out.append(rf"\textenglish{{\codetag{{{esc}}}}}")
-                elif doc_lang in {"te", "hi"}:
+                elif doc_lang in {"te", "hi", "bn"}:
                     out.append(rf"{{\latinfont\codetag{{{esc}}}}}")
                 else:
                     out.append(rf"\codetag{{{esc}}}")
@@ -1034,6 +1058,9 @@ def render_table_latex(
     hdr_row = " & ".join(rf"\textbf{{{md_inline_to_latex(h, doc_lang, valid_ids)}}}" for h in headers) + r" \\"
 
     lines = [
+        # Break before a table rather than inside it: a break pending when longtable
+        # starts can print its head above the preceding section heading.
+        r"\needspace{8\baselineskip}",
         r"\begin{small}",
         *([rf"\setlength{{\tabcolsep}}{{{0.045 / (ncols - 1):.5f}\textwidth}}"] if wide else []),
         rf"\begin{{longtable}}{{{spec}}}",
@@ -1083,7 +1110,7 @@ def render_bibliography_latex(sources: list[dict[str, Any]], doc_lang: str) -> s
         def _lat(s: str) -> str:
             if doc_lang == "ar":
                 return rf"\textenglish{{{s}}}"
-            if doc_lang in {"te", "hi"}:
+            if doc_lang in {"te", "hi", "bn"}:
                 return rf"{{\latinfont {s}}}"
             return s
 
@@ -1113,7 +1140,7 @@ def render_bibliography_latex(sources: list[dict[str, Any]], doc_lang: str) -> s
         body = " ".join(chunks)
         if doc_lang == "ar":
             return rf"\item[\hypertarget{{src:{sid}}}{{\textenglish{{\textbf{{[{sid}]}}}}}}] {body}"
-        if doc_lang in {"te", "hi"}:
+        if doc_lang in {"te", "hi", "bn"}:
             return rf"\item[\hypertarget{{src:{sid}}}{{{{\latinfont\textbf{{[{sid}]}}}}}}] {body}"
         return rf"\item[\hypertarget{{src:{sid}}}{{\textbf{{[{sid}]}}}}] {body}"
 
@@ -1248,6 +1275,9 @@ def build_latex_document(
             preamble.append(rf"\newfontfamily\arabicfont{amiri_spec}")
             preamble.append(r"\TeXXeTstate=1")
             preamble.append(r"\newcommand{\RLArabic}[1]{{\arabicfont\beginR #1\endR}}")
+    elif lang == "bn":
+        preamble.append(r"\setmainfont[Script=Bengali,Scale=1.02]{Kohinoor Bangla}")
+        preamble.append(rf"\newfontfamily\latinfont{libertinus_spec}")
     elif lang == "hi":
         preamble.append(r"\setmainfont[Script=Devanagari,Scale=1.02]{Kohinoor Devanagari}")
         preamble.append(rf"\newfontfamily\latinfont{libertinus_spec}")
@@ -1320,7 +1350,7 @@ def build_latex_document(
         r"\definecolor{quotebg}{HTML}{F7F8FA}",
         r"\definecolor{citecolor}{HTML}{1D4B7A}",
         r"\color{ink}",
-        r"\setstretch{1.22}" if lang not in {"ar", "te", "hi", "zh", "ja", "my", "ko"} else r"\setstretch{1.32}",
+        r"\setstretch{1.22}" if lang not in {"ar", "te", "hi", "bn", "zh", "ja", "my", "ko"} else r"\setstretch{1.32}",
         r"\setlength{\parskip}{0.48em}",
         r"\setlength{\parindent}{0pt}",
         r"\emergencystretch=3em",
@@ -1358,7 +1388,7 @@ def build_latex_document(
 
     hdr_title = wrap_scripts_in_plain(short_title, lang)
     series = "Hidden History" if verified else "Hidden History · " + escape_latex(status)
-    series_hdr = rf"\textenglish{{{series}}}" if is_rtl else (rf"{{\latinfont {series}}}" if lang in {"te", "hi"} else series)
+    series_hdr = rf"\textenglish{{{series}}}" if is_rtl else (rf"{{\latinfont {series}}}" if lang in {"te", "hi", "bn"} else series)
 
     preamble.extend([
         rf"\fancyhead[L]{{\footnotesize\itshape\color{{muted}}{hdr_title}}}",
@@ -1374,7 +1404,7 @@ def build_latex_document(
     date_tex = (
         rf"\textenglish{{{escape_latex(pub_date)}}}"
         if is_rtl
-        else (rf"{{\latinfont {escape_latex(pub_date)}}}" if lang in {"te", "hi"} else escape_latex(pub_date))
+        else (rf"{{\latinfont {escape_latex(pub_date)}}}" if lang in {"te", "hi", "bn"} else escape_latex(pub_date))
     )
 
     doc: list[str] = [
