@@ -1,0 +1,203 @@
+claims:
+- id: C01
+  core: true
+  statement: The five pages offered under an 1885 gallery label contain chapter 67 dated 1886. Their modern
+    citation associates 1923 with chapter 71. The original is chapter 71 of 1885 and the 1923 control
+    is chapter 38.
+  mainstream_contrast: The teaching link has a defensible period assignment but the file lacks a coherent
+    edition reference. The separate teacher guide distinguishes the periods.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF p. 1, scan and two labels
+    note: Editorial layers and correct printed page span.
+  - source_id: M02
+    locator: Head Tax, Documents
+    note: The precise link.
+  - source_id: M03
+    locator: pp. 5–6 and 9–12
+    note: Periodization, examples and source instruction.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 207, 212
+    note: Chapter and short title.
+  - source_id: P02
+    locator: pp. 214, 219
+    note: Parallel chapter and short title.
+  - source_id: P03
+    locator: pp. 975–979
+    note: Physical witness inside the teaching file.
+  - source_id: P04
+    locator: title and p. 975
+    note: Imprint and separate opening.
+  - source_id: P14
+    locator: p. 301
+    note: Heading and assent of the later act.
+  counter_or_nuance_sources:
+  - source_id: P05
+    locator: p. 692, opening
+    note: The yearbook distinguishes the original and the revision.
+  verifier_notes: 'Stage 5 (2026-12-29): supported after minor revisions. See VERIFICATION_REPORT.md.'
+- id: C02
+  core: true
+  statement: Twenty-one revised sections refer back to 23 of the 24 original sections. Two combine references.
+    The new §13 deals with return, §15 with revenue and §20 with the residual penalty.
+  mainstream_contrast: The date on the school caption does not tell a reader which section numbers will
+    work. The old §13 concerns presence and residence.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF pp. 1–5
+    note: Pages supplied without a map.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 208–212, §§1–24
+    note: Original controls, commencement, section subjects.
+  - source_id: P02
+    locator: pp. 214–219, art. 1–24
+    note: Original French page map.
+  - source_id: P03
+    locator: pp. 975–979, all source notes, especially p. 978 §13
+    note: Concordance, partial use of §13 and no note to §23. Notice and surrender required, fee for issue
+      of leave certificate.
+  - source_id: P12
+    locator: preamble and §§2–4
+    note: Independent references in amending chapter.
+  counter_or_nuance_sources:
+  - source_id: P05
+    locator: p. 692
+    note: Different dates by vessel origin.
+  - source_id: S01
+    locator: p. 23
+    note: Correctly uses 14 for the original return rule.
+  verifier_notes: 'Stage 5 (2026-12-29): supported after minor revisions. See VERIFICATION_REPORT.md.'
+- id: C03
+  core: true
+  statement: For the same committee business on 16 June 1887 the English Senate journal names subsection
+    2 of section 13 and the French names article 20. Neither the revised §13(2) nor the bill’s proposed
+    §13(2) contains the specified English pair of words.
+  mainstream_contrast: A terminology change or the older numbering by itself cannot make the operation
+    work on these English texts. The contradictory witness is in the parliamentary record, not an inference
+    about what the lesson intended.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF pp. 4–5
+    note: These are the actual pages at which to test the reference.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P08
+    locator: p. 214
+    note: English omission, insertion and report.
+  - source_id: P09
+    locator: p. 214
+    note: French omission, insertion and report.
+  - source_id: P03
+    locator: pp. 978–979
+    note: Lost certificate and penalty language.
+  - source_id: P07
+    locator: both pages, clause 3
+    note: Distinct proposed subsection with minimum penalties.
+  - source_id: P10
+    locator: pp. 446–449
+    note: Debate repeats English reference even after removal.
+  - source_id: P15
+    locator: pp. 1019–1020, arts. 17–20
+    note: French article 20 is the residual penalty; arts. 17–20 contain the same French words.
+  counter_or_nuance_sources:
+  - source_id: P01
+    locator: pp. 210–212, §§13–14, 19–20
+    note: Old numbering fails too.
+  - source_id: P03
+    locator: pp. 978–979, §§17–20
+    note: Evasion and certificate use carry maxima and allow both penalties under §17. The residual condition
+      matters.
+  - source_id: P01
+    locator: p. 211, §16
+    note: Original evasion provision.
+  - source_id: P02
+    locator: p. 218, art. 16
+    note: French parallel.
+  - source_id: P10
+    locator: p. 308, pp. 447–449, 493–494
+    note: Earlier comparison with §17. Abbott on the original law and “those frauds, described in the
+      Act” (p. 447), a $500 maximum (p. 448), De Boucherville on both penalties and Abbott on forgery and
+      personation. A further numbering problem on p. 494.
+  verifier_notes: 'Stage 5 (2026-12-29): supported after minor revisions. See VERIFICATION_REPORT.md.'
+- id: C04
+  core: true
+  statement: Both assented texts direct the deletion in revised section 20. Neither includes the proposed
+    return deadline. The recorded divisions do not by themselves supply the wording sent between houses.
+  mainstream_contrast: The later act can be read against the school scan. The date labels alone would
+    send the reader to different texts.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF pp. 2–5
+    note: The section references in the final act fit this numbering.
+  - source_id: M03
+    locator: pp. 10–12
+    note: Use of sources to address consequences.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P07
+    locator: pp. 1–2
+    note: Three-month condition and four clauses.
+  - source_id: P08
+    locator: pp. 187, 214, 236–237
+    note: Committee, concurrence and third reading.
+  - source_id: P09
+    locator: pp. 187, 214, 236–237
+    note: French parallel.
+  - source_id: P11
+    locator: pp. 91, 197, 334, 355, index xxiv
+    note: Commons passage without amendment and later handling of the Senate amendments.
+  - source_id: P15
+    locator: pp. 1019–1020, art. 20
+    note: French text of the provision from which the enacted words are struck.
+  - source_id: P12
+    locator: entire c. 35
+    note: Enacted English amendment and three other provisions.
+  - source_id: P13
+    locator: entire ch. 35
+    note: Corresponding French amendment.
+  counter_or_nuance_sources:
+  - source_id: P10
+    locator: pp. 295–296, 308, 350, 353, 447–449, 493–494 and 504–505
+    note: Extension proposed, limits debated, first clause, penalty and withdrawal.
+  - source_id: S01
+    locator: pp. 23–24 and 26 n. 17
+    note: Prior account of extension and withdrawal, other changes.
+  verifier_notes: 'Stage 5 (2026-12-29): supported after minor revisions. See VERIFICATION_REPORT.md.'
+- id: C05
+  core: false
+  statement: Huang Sic Chen’s printed statement argues for commercial reciprocity and describes travel
+    to British Columbia. The railway provision in 1887 concerns passage between two points outside Canada.
+  mainstream_contrast: Entry and through travel need to be distinguished even when discussed under the
+    same period heading.
+  baseline_sources:
+  - source_id: M03
+    locator: pp. 5, 9–12
+    note: Period label and varied experiences.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P06
+    locator: pp. 161–163
+    note: Consular argument and destinations.
+  - source_id: P12
+    locator: §2
+    note: Railway route and conditions.
+  - source_id: P13
+    locator: art. 2
+    note: French parallel.
+  counter_or_nuance_sources:
+  - source_id: P10
+    locator: p. 505
+    note: Advocacy for the carrying trade.
+  - source_id: P03
+    locator: pp. 976–977, §§8–9
+    note: Charge with specific exemptions.
+  verifier_notes: 'Stage 5 (2026-12-29): supported after minor revisions. See VERIFICATION_REPORT.md.'

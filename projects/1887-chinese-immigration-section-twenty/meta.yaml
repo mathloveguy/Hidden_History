@@ -1,0 +1,31 @@
+slug: "1887-chinese-immigration-section-twenty"
+title: "Which Section Did the Senate Mean?"
+subtitle: "A school document and two records of Canada’s 1887 amendment to the Chinese Immigration Act"
+finding_type: "Type C"
+narrative_target: "official_or_textbook"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+regions: ["North America"]
+countries_modern: ["Canada"]
+time_period:
+  start_year: 1885
+  end_year: 1887
+  label: "1885–1887, with later editions and teaching materials"
+languages:
+  manuscripts: [en, fr]
+  primary_sources: [en, fr]
+  secondary_sources: [en]
+tags: [migration, chinese-canadian-history, head-tax, legislative-history, education, textual-criticism]
+version: "1.0.0"
+published_date: "2026-12-29"
+last_verified: "2026-12-29"
+verification_summary: "Independent cross-company verification: PASS on 2026-12-29 after six minor revisions (audited version 0.1.0, revisions re-checked in 0.1.1)."
+ai_provenance:
+  drafting_models:
+    - "OpenAI GPT-6 (Codex)"
+  minor_revision_models:
+    - "Claude Sonnet 5.6 (Anthropic)"
+  verifier_models:
+    - "Claude Sonnet 5.6 (Anthropic)"
+summary: >
+  A school file labelled 1885 reproduces an 1886 revision. Its section numbers help test a disagreement between the English and French Senate journals for 16 June 1887. One points to a lost certificate, the other to a penalty. Both versions of the enacted amendment identify section 20.

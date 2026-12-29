@@ -52,10 +52,18 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 | [1740-south-carolina-literacy-clause](projects/1740-south-carolina-literacy-clause/) | South Carolina's 1740 literacy clause: a ban on teaching writing | South Carolina, United States (1740–1834) | [en](projects/1740-south-carolina-literacy-clause/manuscripts/1740-south-carolina-literacy-clause-en.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
 | [1870-moret-law-compensation](projects/1870-moret-law-compensation/) | Who Was to Be Paid For: Compensation and Patronage in Spain's Moret Law of 1870 | Caribbean & Europe (1870–1872) | [en](projects/1870-moret-law-compensation/manuscripts/1870-moret-law-compensation-en.pdf) · [es](projects/1870-moret-law-compensation/manuscripts/1870-moret-law-compensation-es.pdf) | Type B | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-28 |
 | [1598-ulsan-drowned-thousands](projects/1598-ulsan-drowned-thousands/) | The "several thousand" dead of Ulsan: two entries in the Seonjo Annals | East Asia (1597–1598) | [en](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-en.pdf) · [ko](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-ko.pdf) · [ja](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-ja.pdf) · [zh](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-zh.pdf) | Type A | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
+| [1887-chinese-immigration-section-twenty](projects/1887-chinese-immigration-section-twenty/) | Which Section Did the Senate Mean? | North America (1885–1887) | [en](projects/1887-chinese-immigration-section-twenty/manuscripts/1887-chinese-immigration-section-twenty-en.pdf) · [fr](projects/1887-chinese-immigration-section-twenty/manuscripts/1887-chinese-immigration-section-twenty-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 
 ---
 
 ## Project Summaries
+
+### [1887-chinese-immigration-section-twenty](projects/1887-chinese-immigration-section-twenty/) — Which Section Did the Senate Mean?
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-29)*
+
+A document in British Columbia's Grade 9 history materials reproduces the Chinese Immigration Act under an 1885 caption with a 1923 citation, but the pages come from the 1886 revision. Following the 1887 amendment into that text, the English Senate journal directs a deletion to section 13(2), where the words to be cut do not appear, while the French journal names article 20; both assented texts specify section 20. How the two records came to agree remains open, and no record from Chinese residents was found or examined.
+
+[English manuscript](projects/1887-chinese-immigration-section-twenty/manuscripts/en.md) · [Sources](projects/1887-chinese-immigration-section-twenty/sources.md) · [Claims](projects/1887-chinese-immigration-section-twenty/claims.yaml) · [Independent report](projects/1887-chinese-immigration-section-twenty/VERIFICATION_REPORT.md)
 
 ### [1598-ulsan-drowned-thousands](projects/1598-ulsan-drowned-thousands/) — The "several thousand" dead of Ulsan: two entries in the Seonjo Annals
 *`Type A` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-29)*
