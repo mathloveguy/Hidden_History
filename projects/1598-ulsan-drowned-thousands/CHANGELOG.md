@@ -9,4 +9,5 @@
 - **Report header:** after the `PASS`, the same verifier session added one `Verifier Model` header line required by the project validator; no other character of the report changed.
 - **Known limitations:** no Japanese primary source was inspected, and the study does not establish how many people died. It compares the wording of Joseon Annals entries with one Japanese Wikipedia sentence.
 - **Localized editions:** The Korean, Japanese and Chinese papers are AI translations (Anthropic Claude) of the verified English edition and were not independently audited.
+- **Korean, Japanese and Chinese editions corrected (2026-12-29):** a separate Codex (OpenAI GPT-6) session compared them with the English. Errors of meaning, names and source labels were fixed, including a Ming commander's surname in the Japanese edition, and the papers rebuilt. This was a translation check, not a verification; the English text is unchanged.
 - **Disclaimer:** Independently verified by an isolated AI verifier; not verified by any human.
