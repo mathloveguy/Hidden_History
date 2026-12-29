@@ -1,0 +1,29 @@
+slug: "1904-head-tax-working-time"
+title: "How Long Was Five Hundred Dollars?"
+subtitle: "Pay, passage and repayment in accounts of Canada’s Chinese head tax"
+finding_type: "Type C"
+narrative_target: "official_or_textbook"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+regions: ["North America"]
+countries_modern: ["Canada"]
+time_period:
+  start_year: 1885
+  end_year: 1913
+  label: "1885–1913, with later testimony and teaching accounts"
+languages:
+  manuscripts: [en, fr]
+  primary_sources: [en, fr]
+  secondary_sources: [en, zh]
+tags: [head-tax, labour-history, chinese-canadian-history, migration, education, oral-history]
+version: "1.0.0"
+published_date: "2026-12-29"
+last_verified: "2026-12-29"
+verification_summary: "Independent cross-company verification: FAIL on version 0.1.0 (round 1), PASS WITH MINOR REVISIONS on version 0.2.2, then PASS on version 0.2.3 (round 2, 2026-12-29)."
+ai_provenance:
+  drafting_models:
+    - "OpenAI GPT-6 (Codex)"
+  verifier_models:
+    - "Claude Sonnet 5.6 (Anthropic)"
+summary: >
+  A British Columbia fact sheet equates a $500 entry tax with two months of pay. Its companion backgrounders say about two years. A reported 1901 census average of $239 a year supports the latter as a rough earnings comparison. Five of 34 arrival accounts describe plans involving repayment. None of the five establishes an outcome.

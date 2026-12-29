@@ -1,0 +1,45 @@
+source_id,locator,status,basis,tax_dollars,divisor,divisor_unit,quotient_numerator,quotient_denominator,quotient_rounded,result_unit,condition
+M01,p. 1,implied,two months,500,2,months,250,1,250.00,dollars per paid month,500 divided by two
+P06,H 206,earlier comparator,Chinese surface hands,500,1,dollars per ten-hour day,500,1,500.00,paid days,April 1903 report before assent or commencement
+P03,p. 71,reported before,packing fish,500,25,dollars per month,20,1,20.00,paid months,lower cash endpoint with food
+P03,p. 71,reported before,packing fish,500,40,dollars per month,25,2,12.50,paid months,upper cash endpoint with food
+P03,p. 71,reported later,packing fish,500,60,dollars per month,25,3,8.33,paid months,lower endpoint taking the earlier unit forward
+P03,p. 71,reported later,packing fish,500,70,dollars per month,50,7,7.14,paid months,upper endpoint taking the earlier unit forward
+P03,p. 73 no. 24,someone else,uncle working as a cook,500,50,dollars per month,10,1,10.00,paid months,one of two alternatives for the uncle
+P03,p. 73 no. 24,someone else,uncle working as a cook,500,60,dollars per month,25,3,8.33,paid months,other alternative for the uncle
+P03,p. 73 no. 30,prospective,expected earnings,500,70,dollars per month,50,7,7.14,paid months,one of two alternatives
+P03,p. 73 no. 30,prospective,expected earnings,500,80,dollars per month,25,4,6.25,paid months,other alternative
+P03,p. 73 no. 33,retrospective,reported Canadian earnings,500,30,dollars per month,50,3,16.67,paid months,work unspecified
+P03,p. 73 no. 34,retrospective,Montreal laundry context,500,300,dollars per year,5,3,1.67,years of stated earnings,no assumption of twelve months of work or of wage employment
+M02,pp. 31 and 63,implied,about two years,500,2,years,250,1,250.00,dollars per year,exact two-year benchmark
+P09,p. 366,budget,Huang Sic Chen,500,300,dollars per year,5,3,1.67,years of earnings,twelve times $25 before winter deduction
+P09,p. 366,budget,Huang Sic Chen,500,225,dollars per year,20,9,2.22,years of earnings,subtract $75 for three winter months
+P09,"pp. viii, xi and 366",budget,Huang Sic Chen,500,43,dollars per year,500,43,11.63,years of balance,Gray infers a rebuttal to the remittance charge in the Chinese merchants’ report. Also subtract $182 costs and assume entire appendix balance saved (Gray p. xi prints $45)
+S03,p. 9,reported average,adult Chinese immigrant men,500,239,dollars per year,500,239,2.09,years of earnings,1901 census as reported by Kim without replication
+P08,p. 140,season sum,Ewen & Co. 1897,500,164.18,dollars per season,25000,8209,3.05,season sums,monthly averages per man with changing headcounts excluding other work
+P08,p. 140,season sum,Ewen & Co. 1898,500,98.30,dollars per season,5000,983,5.09,season sums,monthly averages per man with changing headcounts excluding other work
+P08,p. 140,season sum,Ewen & Co. 1899,500,75.00,dollars per season,20,3,6.67,season sums,monthly averages per man with changing headcounts excluding other work
+P08,p. 140,season sum,Ewen & Co. 1900,500,84.93,dollars per season,50000,8493,5.89,season sums,monthly averages per man with changing headcounts excluding other work
+P08,pp. 140 and 165,hypothetical,Ewen & Co.,500,225.48,dollars per year,12500,5637,2.22,years of earnings,6 times $37.58 (1898) assuming six full 26-day months and no other pay. This exceeds all four season sums
+P08,pp. 140 and 165,hypothetical,Ewen & Co.,500,240.90,dollars per year,5000,2409,2.08,years of earnings,6 times $40.15 (1900) assuming six full 26-day months and no other pay. This exceeds all four season sums
+P08,p. 135,reported,experts,500,35,dollars per month,100,7,14.29,paid months,provisions charged separately
+P08,p. 135,reported,experts,500,45,dollars per month,100,9,11.11,paid months,provisions charged separately
+P08,p. 140,schedule note,Ewen & Co.,500,35,dollars per month,100,7,14.29,paid months,own board and pay only for time worked
+P08,p. 140,schedule note,Ewen & Co.,500,75,dollars per month,20,3,6.67,paid months,own board and pay only for time worked
+P08,pp. 140 and 165,standardized,Ewen & Co.,500,37.58,dollars per month,25000,1879,13.30,paid months,endpoints for 26 days across 1897–1900
+P08,pp. 140 and 165,standardized,Ewen & Co.,500,40.15,dollars per month,10000,803,12.45,paid months,endpoints for 26 days across 1897–1900
+P08,pp. 141–142,testimony,can makers,500,50,dollars per month,10,1,10.00,paid months,Mar Chan before the increase
+P08,pp. 141–142,testimony,can makers,500,60,dollars per month,25,3,8.33,paid months,Mar Chan before the increase
+P03,p. 70,before any tax,labourer,500,20,dollars per month,25,1,25.00,paid months,King retrospective
+P03,p. 70,before any tax,labourer,500,40,dollars per month,25,2,12.50,paid months,King retrospective
+P03,p. 70,before any tax,servant,500,10,dollars per month,50,1,50.00,paid months,King retrospective reading month forward
+P03,p. 70,before any tax,servant,500,30,dollars per month,50,3,16.67,paid months,King retrospective reading month forward
+S01,p. 101,before 1901,butchering,500,35,dollars per month,100,7,14.29,paid months,monthly end of mixed units
+S01,pp. 105–106,by 1901,cannery,500,35,dollars per month,100,7,14.29,paid months,p. 106 sequence begins at lower endpoint
+S01,pp. 105–106,by 1901,cannery,500,50,dollars per month,10,1,10.00,paid months,p. 106 sequence begins at lower endpoint
+S01,p. 106,1905,cannery,500,40,dollars per month,25,2,12.50,paid months,Stacey wage sequence
+S01,p. 106,1905,cannery,500,48,dollars per month,125,12,10.42,paid months,Stacey wage sequence
+S01,p. 106,by 1906,cannery,500,65,dollars per month,100,13,7.69,paid months,monthly unit carried forward
+S02,pp. 125–126,before and after,cannery,500,15,dollars per month,100,3,33.33,paid months,in order reported and no witness match assumed
+S02,pp. 125–126,before and after,cannery,500,30,dollars per month,50,3,16.67,paid months,in order reported and no witness match assumed
+S01,p. 101,before 1901,butchering,500,1,dollars per day,500,1,500.00,paid days,daily end of mixed units

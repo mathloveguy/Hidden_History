@@ -55,10 +55,18 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 | [1887-chinese-immigration-section-twenty](projects/1887-chinese-immigration-section-twenty/) | Which Section Did the Senate Mean? | North America (1885–1887) | [en](projects/1887-chinese-immigration-section-twenty/manuscripts/1887-chinese-immigration-section-twenty-en.pdf) · [fr](projects/1887-chinese-immigration-section-twenty/manuscripts/1887-chinese-immigration-section-twenty-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 | [1864-calcutta-cyclone-loss-figures](projects/1864-calcutta-cyclone-loss-figures/) | What Rs 99,200 Counted: Loss Figures for the 1864 Calcutta Cyclone | South Asia (1864–1866) | [en](projects/1864-calcutta-cyclone-loss-figures/manuscripts/1864-calcutta-cyclone-loss-figures-en.pdf) · [bn](projects/1864-calcutta-cyclone-loss-figures/manuscripts/1864-calcutta-cyclone-loss-figures-bn.pdf) | Type A | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-29 |
 | [1903-chinese-immigration-section-six](projects/1903-chinese-immigration-section-six/) | The Refund and the Missing Clause | North America (1887–1921) | [en](projects/1903-chinese-immigration-section-six/manuscripts/1903-chinese-immigration-section-six-en.pdf) · [fr](projects/1903-chinese-immigration-section-six/manuscripts/1903-chinese-immigration-section-six-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
+| [1904-head-tax-working-time](projects/1904-head-tax-working-time/) | How Long Was Five Hundred Dollars? | North America (1885–1913) | [en](projects/1904-head-tax-working-time/manuscripts/1904-head-tax-working-time-en.pdf) · [fr](projects/1904-head-tax-working-time/manuscripts/1904-head-tax-working-time-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 
 ---
 
 ## Project Summaries
+
+### [1904-head-tax-working-time](projects/1904-head-tax-working-time/) — How Long Was Five Hundred Dollars?
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-29)*
+
+A British Columbia school fact sheet equates Canada’s $500 Chinese head tax with two months of pay; its companion backgrounders say about two years. A reported 1901 census average of $239 a year supports about two years as a rough comparison with gross earnings. Five of 34 arrival accounts in a 1908 report describe plans involving repayment, and none shows an outcome, so the time actually taken to repay cannot be established.
+
+[English manuscript](projects/1904-head-tax-working-time/manuscripts/en.md) · [Sources](projects/1904-head-tax-working-time/sources.md) · [Claims](projects/1904-head-tax-working-time/claims.yaml) · [Independent report](projects/1904-head-tax-working-time/VERIFICATION_REPORT.md)
 
 ### [1903-chinese-immigration-section-six](projects/1903-chinese-immigration-section-six/) — The Refund and the Missing Clause
 *`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-29)*

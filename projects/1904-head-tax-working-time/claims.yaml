@@ -1,0 +1,181 @@
+claims:
+- id: C01
+  core: false
+  statement: The Chinese Immigration Act, 1903, printed in English and French, dates assent to July 1903 and
+    commencement to January 1904. Its entry charge of $500 has exceptions.
+  mainstream_contrast: The two school dates can refer to different milestones. Neither year alone settles
+    the duration.
+  baseline_sources:
+  - source_id: M01
+    locator: p. 1, fourth bullet
+    note: Uses 1904.
+  - source_id: M02
+    locator: pp. 30–31, 63
+    note: Uses 1903.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 105–106, assent and §§1–2, 6
+    note: Dates and opening obligation.
+  - source_id: P02
+    locator: pp. 105–106, assent and arts. 2, 6
+    note: Same dates and amount in French.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: pp. 69–70
+    note: The commissioner separates the fiscal periods.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C02
+  core: true
+  statement: Two paid months for $500 would require $250 per month. None of the selected monthly rates reaches
+    that amount. About two years is a plausible scale for gross earnings, given a winter-adjusted $225 budget
+    and a reported $239 census average. Neither establishes household recovery time.
+  mainstream_contrast: The sheet implies $250 per month. The two backgrounders imply roughly $250 per year.
+    The magazine pairs two months with $50. The larger sum is called “many years’ wages”, a looser and apparently longer measure than the backgrounders’ about two years.
+  baseline_sources:
+  - source_id: M01
+    locator: p. 1, bullets 3–5
+    note: Explicitly $500 and two months.
+  - source_id: M02
+    locator: pp. 31, 63
+    note: Qualified comparison to two years.
+  - source_id: M03
+    locator: p. 6
+    note: Different amount associated with two months.
+  - source_id: M04
+    locator: Documents, Fact Sheet
+    note: Link to M01.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P01
+    locator: p. 106, §6
+    note: Charge for comparison.
+  - source_id: P03
+    locator: pp. 70–71, especially Yip Sang
+    note: King distinguishes pre-tax labourer pay ($20–40 monthly), small earlier charges, a sharp drop then
+      rise in payer counts, initially bleak recovery and subsequent wage growth. Yip Sang reports packing
+      rates implying 12.5–20 and about 7.14–8.33 paid months if the unit carries over.
+  - source_id: P06
+    locator: H 206, printed note and Wages paid
+    note: $1 for ten hours gives 500 paid shifts and 5000 hours at the earlier rate.
+  - source_id: P08
+    locator: pp. 135–136, 140–143 Exhibit 52 and Mar Chan, 165–166
+    note: Experts $35–45 monthly, advances and provisions. Mar Chan reports earlier wage growth, can makers
+      at $50–60 and different guarantees. The company note gives $35–75. Six assumed full months at $37.58–40.15
+      yield $225.48–240.90. Both amounts exceed the sums of monthly averages per man for 1897–1900
+      ($164.18, $98.30, $75.00 and $84.93 respectively). Headcounts vary. The sums track no individual
+      and omit other work.
+  - source_id: P09
+    locator: Gray, ch. I, pp. viii, xi and Appendix C, pp. 363, 366
+    note: Huang Sic Chen starts at $300, deducts $75 for winter and $182 in expenses, leaving $43. Gray prints
+      $45 despite $300 less $257. The appendix balance agrees with subtraction. The intermediate $225 implies
+      2.22 years. Gray says the Chinese statement containing the budget represented Chinese merchants and infers that the budget answered
+      the charge of large remittances. High expenses and a low balance would favour that defence.
+  - source_id: S03
+    locator: pp. 1, 9 opening paragraph
+    note: Unreplicated working-paper estimate for adult Chinese immigrant men in the 1901 census. $500 divided
+      by $239 gives 2.09 years.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: p. 73, ordinals 24, 30, 33, 34
+    note: Different roles of earners, plans and time units.
+  - source_id: P04
+    locator: p. 95
+    note: Same reported packing comparison, explicit day for other work.
+  - source_id: S01
+    locator: pp. 101, 105–106, 109 nn. 13–18
+    note: Earlier butchering $1 daily to $35 monthly. By 1901 $35–50 monthly implies 10–14.29 paid months.
+      Sequence $35, $40–48, $65. Initial contractor bid failed on Fraser. Note 18 includes the 1900–01 Labour
+      Gazette and 1909 labour report.
+  - source_id: S02
+    locator: pp. 125–126 and 358, nn. 62–66
+    note: A different pair of cannery wages in a later reading of the inquiry. Neither worker nor task can
+      be aligned securely.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C03
+  core: false
+  statement: The report counts 35 Chinese witnesses overall and numbers 34 arrival entries. The department
+    mentions 33 statements, omits part of King’s explanation and prints a daily unit for Yip Sang’s $2.50
+    in other work where the earlier sentence gives none.
+  mainstream_contrast: This is a comparison of related government texts. The fact sheet makes no claim about
+    witness counts or Yip Sang’s testimony.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P03
+    locator: pp. 11, 13, 70–73
+    note: Yip Sang said he would bring people in large numbers without a tax. Both wage comparisons are his.
+      No witness roster is inferred.
+  - source_id: P04
+    locator: pp. 92, 95–96
+    note: Dots omit pre-tax wages and recruitment interest. Recovery passage retained. Daily unit and summary
+      count.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: p. 72, ordinal 17
+    note: Compressed entry supplies no detail of its own. Could affect how statements were counted.
+  - source_id: P07
+    locator: p. 1, opening
+    note: A narrower press account. No crosswalk.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C04
+  core: true
+  statement: Five of the 34 printed entries attach explicit multi-year expectations to repayment or a combined
+    goal. Only no. 9 pairs $500 explicitly with its own horizon. A contemporary news story gives a generalized
+    four-year account for tax and travel.
+  mainstream_contrast: The more cautious backgrounder separates borrowing from pay. A Chinese reference entry
+    distinguishes two wage years from three to five work years for repayment. The individual stories cannot
+    establish a universal period.
+  baseline_sources:
+  - source_id: M02
+    locator: p. 31
+    note: Refers to loans for passage and tax.
+  - source_id: M05
+    locator: History, first paragraph
+    note: Distinct durations with no individual outcomes.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P03
+    locator: pp. 72–73, all entries, especially 9, 12, 24, 26, 27
+    note: No. 24 combines two aims and reports $1,500 left by his father. Four horizons remain without it.
+  - source_id: P07
+    locator: p. 1, fifth column, Vancouver dispatch through the final paragraph
+    note: Only three had cash (maximum $10). The frequent reply leaves bargaining ahead despite promised work.
+      The four years cover both expenses in a composite account.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: pp. 72–73, nos. 1, 17, 21, 25, 30
+    note: Own funds, compression, unallocated assistance and projected earnings.
+  - source_id: P05
+    locator: p. 3
+    note: Land sale in retrospective testimony.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C05
+  core: false
+  statement: In the interview transcript Quan recalls $500, fare of about $200 and a sale of land. His earlier
+    monthly figure concerns Hong Kong.
+  mainstream_contrast: Family help could take different forms. This is a statement about the transcript.
+  baseline_sources:
+  - source_id: M01
+    locator: p. 1, fifth bullet
+    note: Waiting for relatives or friends.
+  - source_id: M02
+    locator: p. 31
+    note: Loans and duration.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P05
+    locator: pp. 1–3, especially p. 3 from the Hong Kong questions through first Canadian work
+    note: Interview setting, named locations and order of replies.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: pp. 72–73
+    note: The earlier inquiry records different means of raising funds.
+  - source_id: P07
+    locator: p. 1
+    note: The newspaper emphasizes promised work.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
