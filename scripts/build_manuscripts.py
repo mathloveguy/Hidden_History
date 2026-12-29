@@ -1274,6 +1274,14 @@ def build_latex_document(
             preamble.append(r"\TeXXeTstate=1")
             preamble.append(r"\newcommand{\RLArabic}[1]{{\arabicfont\beginR #1\endR}}")
 
+    if need_cjk:
+        # Rare Han characters in source quotations (e.g. U+6E30) can be missing
+        # from the main CJK font; STSong is used only for those glyphs.
+        preamble.extend([
+            r"\xeCJKsetup{AutoFallBack=true}",
+            r"\setCJKfallbackfamilyfont{\CJKrmdefault}{STSong}",
+        ])
+
     if need_cjk and re.search(r"[\u2474-\u2487\u2500]", md_text + src_blob + subtitle):
         # Japanese series numbers and horizontal rules can be literal title text.
         preamble.append(r'\xeCJKDeclareCharClass{CJK}{"2474 -> "2487, "2500}')

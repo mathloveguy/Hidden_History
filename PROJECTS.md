@@ -51,10 +51,18 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 | [1839-coringa-cyclone-death-toll](projects/1839-coringa-cyclone-death-toll/) | The 1839 Coringa Cyclone: What the Death Figures Rest On | Godavari delta, India (1839–1840) | [en](projects/1839-coringa-cyclone-death-toll/manuscripts/1839-coringa-cyclone-death-toll-en.pdf) · [te](projects/1839-coringa-cyclone-death-toll/manuscripts/1839-coringa-cyclone-death-toll-te.pdf) · [hi](projects/1839-coringa-cyclone-death-toll/manuscripts/1839-coringa-cyclone-death-toll-hi.pdf) | Type A | `ai-independently-verified` | `PROVISIONAL-HYPOTHESIS` | 2026-12-24 |
 | [1740-south-carolina-literacy-clause](projects/1740-south-carolina-literacy-clause/) | South Carolina's 1740 literacy clause: a ban on teaching writing | South Carolina, United States (1740–1834) | [en](projects/1740-south-carolina-literacy-clause/manuscripts/1740-south-carolina-literacy-clause-en.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-24 |
 | [1870-moret-law-compensation](projects/1870-moret-law-compensation/) | Who Was to Be Paid For: Compensation and Patronage in Spain's Moret Law of 1870 | Caribbean & Europe (1870–1872) | [en](projects/1870-moret-law-compensation/manuscripts/1870-moret-law-compensation-en.pdf) · [es](projects/1870-moret-law-compensation/manuscripts/1870-moret-law-compensation-es.pdf) | Type B | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-28 |
+| [1598-ulsan-drowned-thousands](projects/1598-ulsan-drowned-thousands/) | The "several thousand" dead of Ulsan: two entries in the Seonjo Annals | East Asia (1597–1598) | [en](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-en.pdf) · [ko](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-ko.pdf) · [ja](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-ja.pdf) · [zh](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-zh.pdf) | Type A | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 
 ---
 
 ## Project Summaries
+
+### [1598-ulsan-drowned-thousands](projects/1598-ulsan-drowned-thousands/) — The "several thousand" dead of Ulsan: two entries in the Seonjo Annals
+*`Type A` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-29)*
+
+A Japanese Wikipedia sentence gives Yang Hao's account in the Joseon Annals "several thousand" Japanese burned or drowned at Ulsan. The cited memorial says they cannot be counted and gives no number. A matching figure appears in another entry, where an officer sent by Commander Ma reports the drowning of Japanese who came by water. The study does not estimate how many died, and it inspected no Japanese primary source.
+
+[English manuscript](projects/1598-ulsan-drowned-thousands/manuscripts/en.md) · [Sources](projects/1598-ulsan-drowned-thousands/sources.md) · [Claims](projects/1598-ulsan-drowned-thousands/claims.yaml) · [Independent report](projects/1598-ulsan-drowned-thousands/VERIFICATION_REPORT.md)
 
 ### [1870-moret-law-compensation](projects/1870-moret-law-compensation/) — Who Was to Be Paid For: Compensation and Patronage in Spain's Moret Law of 1870
 *`Type B` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-28)*

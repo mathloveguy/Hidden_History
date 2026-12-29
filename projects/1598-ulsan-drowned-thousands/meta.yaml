@@ -1,0 +1,50 @@
+slug: "1598-ulsan-drowned-thousands"
+title: "The \"several thousand\" dead of Ulsan: two entries in the Seonjo Annals"
+subtitle: "A figure attributed to Yang Hao's account that the cited memorial does not contain"
+
+finding_type: "Type A"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+
+regions:
+  - "East Asia"
+countries_modern:
+  - "South Korea"
+  - "Japan"
+  - "China"
+time_period:
+  start_year: 1597
+  end_year: 1598
+  label: "The first siege of Ulsan, turn of the lunar years 1597 and 1598"
+
+languages:
+  manuscripts: ["en", "ko", "ja", "zh"]
+  primary_sources:
+    - "lzh"
+  secondary_sources:
+    - "ja"
+    - "ko"
+
+tags:
+  - "Ulsan"
+  - "Imjin War"
+  - "Joseon Annals"
+  - "Yang Hao"
+  - "casualty figures"
+
+version: "1.0.0"
+published_date: "2026-12-29"
+last_verified: "2026-12-29"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on version 0.2.2, 2026-12-29). The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "claude-sonnet-5-6 (Anthropic)"
+  verifier_models:
+    - "GPT-6 Codex (gpt-6.3-astra), OpenAI"
+
+summary: >
+  A Japanese Wikipedia sentence attributes to Yang Hao, through the Joseon Annals,
+  that the Japanese burned and drowned at Ulsan were countless, "several thousand".
+  The memorial gives no number. The figure matches another entry, where an officer
+  sent by Commander Ma reports the drowning of Japanese who came by water.

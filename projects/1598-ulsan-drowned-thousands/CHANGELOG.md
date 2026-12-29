@@ -1,0 +1,12 @@
+# Changelog
+
+## [1.0.0] - 2026-12-29
+### Published (`ai-independently-verified`)
+- Promoted after independent cross-company verification (`PASS`, round 3, audited version 0.2.2).
+- **Models:** research, drafting and revision by Claude Sonnet 5.6 (Anthropic); verification by Codex, GPT-6 (`gpt-6.3-astra`, OpenAI), in a session with no drafting role.
+- **Earlier verdicts:** two earlier rounds were `FAIL / REWORK`. Both upheld the core distinction and found no fabricated quotation; the draft was reworked. The maintainer allowed a third round, with an unscanned 40-character quotation replaced by a summary.
+- **Minor revisions:** round 3 gave `PASS WITH MINOR REVISIONS` on version 0.2.1 (two fragments of original text lacking English treatment). Version 0.2.2 was edited by Claude Sonnet 5.6, the drafting company, and the OpenAI verifier re-checked the exact difference.
+- **Report header:** after the `PASS`, the same verifier session added one `Verifier Model` header line required by the project validator; no other character of the report changed.
+- **Known limitations:** no Japanese primary source was inspected, and the study does not establish how many people died. It compares the wording of Joseon Annals entries with one Japanese Wikipedia sentence.
+- **Localized editions:** The Korean, Japanese and Chinese papers are AI translations (Anthropic Claude) of the verified English edition and were not independently audited.
+- **Disclaimer:** Independently verified by an isolated AI verifier; not verified by any human.
