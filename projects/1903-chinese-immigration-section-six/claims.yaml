@@ -1,0 +1,364 @@
+claims:
+- id: C01
+  core: false
+  statement: The two acts set entry charges of $100 and $500 respectively, subject to exceptions. Their
+    printed commencement dates are 1 January 1901 and 1 January 1904. The intervening chapter examined
+    replaces section 24.
+  mainstream_contrast: Both files allow readers to distinguish the year in the title from the effective
+    date.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF pp. 2–3
+    note: Separate date prompts.
+  - source_id: M02
+    locator: PDF pp. 5–6
+    note: Separate date prompts.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P01
+    locator: pp. 215–216, §§2, 6
+    note: Earlier date and amount.
+  - source_id: P02
+    locator: pp. 221–222, arts. 2, 6
+    note: French parallel.
+  - source_id: P03
+    locator: pp. 105–106, §§2–3, 6
+    note: Later date, repeals and amount.
+  - source_id: P04
+    locator: pp. 105–106, arts. 2–3, 6
+    note: French parallel.
+  - source_id: P05
+    locator: p. 67, §1
+    note: Allocation of revenue, not a replacement section 6.
+  counter_or_nuance_sources: []
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C02
+  core: true
+  statement: Both 1903 selections omit the destination of departure, the twelve months from arrival in
+    Canada and surrender of the section 13 certificate. The statutes require satisfactory evidence from
+    the person who paid the tax. Before the cut, the French lesson identifies the recipient
+    as the person paying the Chinese person and drops the express quality test.
+  mainstream_contrast: The extracts do show a possible refund and departure together. The English retains
+    the payer of the tax. The French lesson identifies the recipient as the person paying the Chinese person.
+    Their preceding selections about
+    return after registration concern another provision.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF pp. 1–4, especially p. 3 final item
+    note: Marked as excerpts on p. 1. Selection stops after master.
+  - source_id: M02
+    locator: PDF pp. 4–7, especially p. 6 last item
+    note: A second b follows c. The amount, terms for the attendant and earlier marriage rule
+      are reworded. Naming both employer and master suggests an English model. Neither file
+      establishes the direction of transmission.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P03
+    locator: pp. 106, 109, §6(d) and §13
+    note: The taxpayer supplies satisfactory evidence. Read through the departure, timing and certificate
+      requirements.
+  - source_id: P04
+    locator: pp. 106–107, 109, arts. 6(d), 13
+    note: The charge is in piastres. The British subject is travelling in Canada. The payer paid
+      the duty. Page 107 requires satisfactory proof and names the master alone.
+  - source_id: P01
+    locator: p. 216, §6
+    note: Earlier list ends at c.
+  - source_id: P02
+    locator: pp. 222–223, art. 6 including paragraph 4
+    note: Earlier French list ends at c. Compare the wording for the wife on p. 223 with M02 p. 5.
+  counter_or_nuance_sources:
+  - source_id: M03
+    locator: Document 14, PDF p. 16, 1903 item d
+    note: The Regina English excerpt also ends at master.
+  - source_id: M04
+    locator: Document 14, PDF p. 16, 1903 item d
+    note: The French excerpt ends at maître with an ellipsis but retains the taxpayer and
+      satisfactory proof. The endpoint alone cannot identify a source.
+  - source_id: P03
+    locator: p. 107, §6(3) and p. 110, §18
+    note: Other routes and clocks cannot complete this clause.
+  - source_id: P03
+    locator: p. 105, §4(c) and p. 106, §6(d)
+    note: Context qualifies the transport definition of master. The antecedent in the return phrase is uncertain.
+  - source_id: P04
+    locator: pp. 105–107, arts. 4(c) and 6(d)
+    note: Article 4(c) uses capitaine and conducteur. Article 6(d) uses maître.
+  - source_id: P19
+    locator: Chapter 95, pp. 1736–1737 and 1740, §§7–8 and 20–21
+    note: No attendant paragraph in the revised English list. See C09 for the chapter-wide comparison.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C03
+  core: true
+  statement: For a wife of Chinese origin married to a person not of Chinese origin, both 1900 impressions
+    and the English 1903 impression add that the children take the father’s nationality for statutory
+    purposes. The French 1903 paragraph ends with the wife.
+  mainstream_contrast: Both lessons include the family paragraph in the 1900 material and omit the whole
+    paragraph for 1903. Neither claims a repeal.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF pp. 2–4
+    note: Shows earlier family clause and later separate 1923 text.
+  - source_id: M02
+    locator: PDF pp. 5–7
+    note: Shows earlier family clause and later separate 1923 text.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P01
+    locator: p. 217, §6(4)
+    note: Both subjects.
+  - source_id: P02
+    locator: p. 223, art. 6(4)
+    note: Both subjects.
+  - source_id: P03
+    locator: p. 107, §6(4)
+    note: Coordinated second clause and marginal cue.
+  - source_id: P04
+    locator: p. 107, art. 6(4)–(5)
+    note: Full stop and transition to merchants.
+  - source_id: P09
+    locator: p. 107, PDF p. 179
+    note: Same English reading.
+  - source_id: P19
+    locator: Chapter 95, pp. 1735–1736, §3
+    note: Later English continuation with the children (C09). No French revision reading inferred.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: pp. 105–106, §§4(d), 6(b)–(c)
+    note: Origin and named classes cannot be inferred from nationality alone.
+  - source_id: P04
+    locator: pp. 105–106, arts. 4(d), 6(b)–(c)
+    note: Children appear in other provisions.
+  - source_id: P11
+    locator: Image 1293 and p. 2 (image 1296)
+    note: The unsigned English summary lists no family change. Its silence cannot explain the French print.
+  - source_id: S01
+    locator: p. 56
+    note: Family categories discussed in historical scholarship.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C04
+  core: false
+  statement: The 1887 provision expressly pairs a rule about duty for the specified wife with a nationality
+    attribution. The selected family paragraphs in 1900 and 1903 use nationality language.
+  mainstream_contrast: The extracts for 1900 illustrate attribution but do not print this 1887 comparison.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF pp. 1–2
+    note: Moves from 1885 to 1900.
+  - source_id: M02
+    locator: PDF pp. 4–5
+    note: Same selection boundary.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P06
+    locator: c. 35, §1
+    note: Express rule about duty.
+  - source_id: P07
+    locator: c. 35, art. 1
+    note: French counterpart.
+  - source_id: P01
+    locator: p. 217, §6(4)
+    note: Nationality.
+  - source_id: P02
+    locator: p. 223, art. 6(4)
+    note: Nationality.
+  - source_id: P03
+    locator: p. 107, §6(4)
+    note: Nationality.
+  - source_id: P04
+    locator: p. 107, art. 6(4)
+    note: Nationality.
+  counter_or_nuance_sources:
+  - source_id: S01
+    locator: p. 56 and notes 12–13
+    note: Marriage and occupation already discussed.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C05
+  core: false
+  statement: The published teaching sheet attributes to Fred Soon a recollection of three weeks
+    in the immigration building, administrative hurdles for his father and a $500 head tax. Its editors place his
+    Vancouver arrival in 1921 and cite Opening Doors (2011).
+  mainstream_contrast: The selection gives one person's retrospective account. It leaves the payer
+    unidentified and supplies no case under either special provision.
+  baseline_sources: []
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P08
+    locator: PDF p. 1, Fred Soon heading and first account, p. 2 source credit
+    note: DIRECT-PRIMARY applies solely to the contents of the inspected sheet. The interview date
+      is unstated. No independent evidence here for an event in 1921 or for the identity of the payer.
+  counter_or_nuance_sources:
+  - source_id: P03
+    locator: p. 106, §6(d)
+    note: No basis to assign this role to Soon or his father.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C06
+  core: true
+  statement: The first-reading and House-passed English prints contain the family continuation and move
+    from c to subsection 2. On 18 June the Senate committee approved inserting d. The Senate agreed to
+    the amendments, passed the amended bill on 23 June and sought concurrence. The Commons agreed on 3
+    July. The insertion already identifies the payer of the charge and carries the journey, time and certificate
+    requirements.
+  mainstream_contrast: The selections show part of the added provision without the other conditions. They
+    omit the family paragraph for 1903. The records distinguish what entered through this amendment from
+    what was already in the English bill.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF pp. 2–4
+    note: The 1903 extract ends in d.
+  - source_id: M02
+    locator: PDF pp. 5–7
+    note: The corresponding final entry is labelled b.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P10
+    locator: images 463–464, 470
+    note: Bill number, opening list, family clause and wrapper.
+  - source_id: P11
+    locator: images 1295–1297
+    note: House heading, point of insertion at p. 2 line 33 and family clause before merchant provision.
+  - source_id: P12
+    locator: pp. 226–227, 246
+    note: Committee text and votes, report, agreement and third reading.
+  - source_id: P13
+    locator: pp. 226–227, 246
+    note: French instruction points to p. 2 line 41. Same decisions.
+  - source_id: P14
+    locator: p. 359
+    note: English wording and concurrence.
+  - source_id: P15
+    locator: p. 359
+    note: French wording and concurrence.
+  - source_id: P03
+    locator: pp. 105–107
+    note: Date of assent, refund and family provision.
+  - source_id: P04
+    locator: pp. 105–107
+    note: French enactment, including a different ending to the family provision.
+  counter_or_nuance_sources:
+  - source_id: P13
+    locator: p. 226
+    note: No full text of the French family paragraph in the amendment.
+  - source_id: P11
+    locator: p. 2, §6(3)
+    note: There was already a distinct student refund. The addition concerns attendants.
+  - source_id: P19
+    locator: Chapter 95, pp. 1736–1737, §7
+    note: The inserted item has no counterpart in this later English list. The student refund remains (C09).
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C07
+  core: false
+  statement: The English and French reports of the debate already describe a visitor before reporting
+    a discussion of residence and another visitor formulation. The precise oral sequence cannot be recovered
+    by treating the examples as a record of amendments.
+  mainstream_contrast: The reports raise a question about the scope of the proposal. Neither teaching
+    lesson needs to settle the sequence of speeches.
+  baseline_sources: []
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P16
+    locator: p. 435, cols. 1–2
+    note: Templeman, Bowell and Macdonald, then the renewed visitor formula and agreement.
+  - source_id: P17
+    locator: pp. 480–481
+    note: French parallel, first passage at right on p. 480 and continuation at left on p. 481.
+  counter_or_nuance_sources:
+  - source_id: P12
+    locator: p. 226
+    note: Formal text and result.
+  - source_id: P13
+    locator: p. 226
+    note: French formal text differs in wording from the debate report.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C08
+  core: false
+  statement: In the English bill with a first-reading wrapper, section 6 specifies $500 and section 11
+    still gives $100 for the specified other means of entry. In the House-passed print and the two enacted
+    texts both sections specify $500. An unsigned English note describes a consolidation with just
+    three changes to amounts in sections 6, 7 and 8 and separately questions section 11. Its $100
+    section 7 penalty fits the first print. The passed bill and Act give $200.
+  mainstream_contrast: The exercise about the amount concerns an enacted text. The first print of the
+    bill examined here is a poor substitute for that text.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF p. 3
+    note: Prompts about the amount and commencement.
+  - source_id: M02
+    locator: PDF p. 6
+    note: Parallel prompts.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P10
+    locator: pp. 2–4 and wrapper, images 464–466 and 470
+    note: Sections 6, 7, 8 and 11 give $500, $100, $500 and $100 respectively.
+  - source_id: P11
+    locator: Unsigned typescript image 1293 and pp. 2–4, images 1296–1298
+    note: The writer lists a tax increase, reduced excess passenger penalty and increased landing
+      penalty, then suggests $500 in §11. The passed print has $200 in §7 and $500 in §§6, 8 and 11.
+  - source_id: P01
+    locator: pp. 216–217, §§6–8
+    note: Earlier $100 charge and two $200 penalties.
+  - source_id: P03
+    locator: pp. 106–108, §§6–8 and 11
+    note: Enacted charge and penalties agree with the House print.
+  - source_id: P04
+    locator: pp. 106–109, arts. 6–8 and 11
+    note: French charge and penalties.
+  counter_or_nuance_sources:
+  - source_id: P12
+    locator: pp. 226–227
+    note: The attendant insertion goes beyond the unsigned summary. No authorship, date or influence inferred.
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'
+- id: C09
+  core: true
+  statement: The revision took effect on 31 January 1907 with the whole 1903 chapter listed for
+    repeal. English chapter 95 keeps the family rule including the children in §3. Section 7
+    moves from (c) to subsection 2. No equivalent of the 1903 attendant refund occurs in this
+    English chapter. French chapter 95 was not seen.
+    This study did not search the annual statutes of 1904–1906 for intervening amendments to section 6.
+  mainstream_contrast: The lessons move from 1903 to 1923. The revision separates the later
+    histories of two provisions the classroom selections leave incomplete or unseen.
+  baseline_sources:
+  - source_id: M01
+    locator: PDF pp. 3–4
+    note: End of 1903 and next selection.
+  - source_id: M02
+    locator: PDF pp. 6–7
+    note: Corresponding transition.
+  verification_status: ai-independently-verified
+  confidence_tier: DIRECT-PRIMARY
+  supporting_sources:
+  - source_id: P03
+    locator: Printed pp. 105–107 and 109, §§2, 6 and 13
+    note: Commencement provision and English terms for family, attendant, student and certificate comparisons.
+  - source_id: P18
+    locator: Printed pp. ix–xii, §§3–9 and 15, and pp. xiii–xv
+    note: Commencement, repeal, status of tables, safeguards and rule for differences in effect.
+  - source_id: P19
+    locator: Title leaf and printed pp. 1735–1742, entire c. 95, §§1–32
+    note: Follow §3 across pp. 1735–1736 and §7 across pp. 1736–1737. Checked the balance of
+      the chapter for relocation, including §8 on certificates, §19 on transit and §§20–21 on re-entry.
+  - source_id: P20
+    locator: Schedule A, pp. 2941 and 2956, 3 Edward VII c. 8
+    note: The ditto mark in the extent column continues whole-Act repeal.
+  counter_or_nuance_sources:
+  - source_id: P21
+    locator: Errata PDF 11 and printed pp. 2961, 2995, 3001 and 3071
+    note: Only spent §2 singled out in the first table. The second maps §6 to §§3, 4 and 7.
+      Neither establishes verbatim survival. The listed corrections for volume II concern other pages.
+  - source_id: P22
+    locator: Printed pp. 333–334, §§1–2
+    note: Retroactive change to Schedule A lists 3 Edward VII c. 40 and leaves c. 8 untouched.
+  - source_id: P23
+    locator: Printed pp. 191–193, especially §§2–4
+    note: Changes item c and the student rule. New §7(4) permits payment at destination under
+      conditions. It supplies no equivalent of 1903 §6(d).
+  verifier_notes: 'Stage 5 round 2 (2026-12-29): supported. See VERIFICATION_REPORT.md.'

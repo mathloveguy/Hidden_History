@@ -54,10 +54,18 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 | [1598-ulsan-drowned-thousands](projects/1598-ulsan-drowned-thousands/) | The "several thousand" dead of Ulsan: two entries in the Seonjo Annals | East Asia (1597–1598) | [en](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-en.pdf) · [ko](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-ko.pdf) · [ja](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-ja.pdf) · [zh](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-zh.pdf) | Type A | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 | [1887-chinese-immigration-section-twenty](projects/1887-chinese-immigration-section-twenty/) | Which Section Did the Senate Mean? | North America (1885–1887) | [en](projects/1887-chinese-immigration-section-twenty/manuscripts/1887-chinese-immigration-section-twenty-en.pdf) · [fr](projects/1887-chinese-immigration-section-twenty/manuscripts/1887-chinese-immigration-section-twenty-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 | [1864-calcutta-cyclone-loss-figures](projects/1864-calcutta-cyclone-loss-figures/) | What Rs 99,200 Counted: Loss Figures for the 1864 Calcutta Cyclone | South Asia (1864–1866) | [en](projects/1864-calcutta-cyclone-loss-figures/manuscripts/1864-calcutta-cyclone-loss-figures-en.pdf) · [bn](projects/1864-calcutta-cyclone-loss-figures/manuscripts/1864-calcutta-cyclone-loss-figures-bn.pdf) | Type A | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-29 |
+| [1903-chinese-immigration-section-six](projects/1903-chinese-immigration-section-six/) | The Refund and the Missing Clause | North America (1887–1921) | [en](projects/1903-chinese-immigration-section-six/manuscripts/1903-chinese-immigration-section-six-en.pdf) · [fr](projects/1903-chinese-immigration-section-six/manuscripts/1903-chinese-immigration-section-six-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 
 ---
 
 ## Project Summaries
+
+### [1903-chinese-immigration-section-six](projects/1903-chinese-immigration-section-six/) — The Refund and the Missing Clause
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-29)*
+
+Two classroom selections on Canada’s head tax stop before the conditions for refunding it in the case of a visiting British subject’s attendant, and the French lesson also changes who is identified as the possible recipient and drops the express standard of proof. Both 1900 prints and the English 1903 print give the children of a specified couple their father’s nationality, while the French 1903 paragraph ends with the wife. The English revision in force from 1907 keeps the children and has no counterpart to the refund. The study claims no motive or effect, and the French 1906 chapter was not seen.
+
+[English manuscript](projects/1903-chinese-immigration-section-six/manuscripts/en.md) · [Sources](projects/1903-chinese-immigration-section-six/sources.md) · [Claims](projects/1903-chinese-immigration-section-six/claims.yaml) · [Independent report](projects/1903-chinese-immigration-section-six/VERIFICATION_REPORT.md)
 
 ### [1864-calcutta-cyclone-loss-figures](projects/1864-calcutta-cyclone-loss-figures/) — What Rs 99,200 Counted: Loss Figures for the 1864 Calcutta Cyclone
 *`Type A` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-29)*

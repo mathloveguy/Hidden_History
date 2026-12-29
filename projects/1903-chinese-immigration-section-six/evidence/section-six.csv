@@ -1,0 +1,39 @@
+comparison,source,language,locator,observation,scope
+family,P06,en,1887 c.35 s.1,Wife covered by express duty provision and nationality attribution,No children clause in this section
+family,P07,fr,1887 c.35 art.1,Wife covered by express duty provision and nationality attribution,No children clause in this article
+family,P01,en,1900 p.217 s.6(4),Wife assigned husband's nationality and children father's,Only the specified marriage
+family,P02,fr,1900 p.223 art.6(4),Wife assigned husband's nationality and children father's,Only the specified marriage
+family,P03,en,1903 p.107 s.6(4),Wife assigned husband's nationality and children father's,Only the specified marriage
+family,P09,en,1903 p.107 PDF 179,Same English child clause as P03,Additional image of the same wording
+family,P04,fr,1903 p.107 art.6(4),Wife assigned husband's nationality and paragraph ends,Paragraph 5 follows in same column
+family,M01,en,PDF 2–3,Marriage paragraph given under 1900 only,Selection does not assert repeal
+family,M02,fr,PDF 5–6,Marriage rule rephrased under 1900 only,Selection does not assert repeal
+refund,P01,en,1900 p.216 s.6,Opening list ends at c,Subsection 2 follows
+refund,P02,fr,1900 pp.222–223 art.6,Opening list ends at c,Paragraph 2 follows on next page
+refund,P05,en,1902 p.67 s.1,Replaces section 24 on revenue,No change to section 6 in this chapter
+refund,P03,en,1903 pp.106 and 109,Taxpayer supplies satisfactory evidence for possible refund,Leaving port of entry with employer or master on return to China within twelve months from arrival in Canada and surrendering section 13 certificate
+refund,P04,fr,1903 pp.106–107 and 109,Taxpayer supplies satisfactory evidence for possible refund,About to re-embark at port of entry with master to return to China within twelve months from arrival in Canada and surrendering section 13 certificate
+refund,M01,en,PDF 3,Taxpayer furnishes satisfactory evidence and extract stops after master,Does not give the rest of paragraph d
+refund,M02,fr,PDF 6,Possible recipient is the person paying the Chinese person. Lesson requires evidence without express quality test and extract stops after master,Classroom rendering marked b after c. Both employer and master where P04 names only the master
+refund,M03,en,PDF 16,Taxpayer supplies satisfactory evidence and extract ends at master,Regina Document 14 item d
+refund,M04,fr,PDF 16,Taxpayer supplies satisfactory proof and extract ends at maître followed by an ellipsis,Regina Document 14 item d. Endpoint alone cannot identify a source
+bill,P10,en,images 463–464 and 470,First-reading date 3 April 1903 on wrapper. List ends at c. Students in 3 and children in 4,Bill 82. English text only
+bill,P11,en,images 1295–1297,House-passed print. Item c ends at p. 2 line 33. Students in 3 and children in 4,Merchant provision starts p. 3
+insertion,P12,en,pp. 226–227 and 246,18 June insert d at p. 2 line 33 after two failed proposals. Amendments agreed. Amended bill passed 23 June,"Taxpayer, satisfactory evidence, return towards China, twelve months from arrival and certificate"
+insertion,P13,fr,pp. 226–227 and 246,18 June insert d at p. 2 line 41. Amendments agreed. Amended bill passed 23 June,Same events as P12. No full text of family paragraph here
+concurrence,P14,en,p. 359,3 July. Insertion at p. 2 line 33 and separate landing amendment agreed,Both amendments printed. No new text for subsection 4
+concurrence,P15,fr,p. 359,3 July. Insertion at p. 2 line 41 and separate landing amendment agreed,Same decisions as P14. No new text for subsection 4
+debate,P16,en,p. 435,Visitor formulation before and after question about residence,Debate report and hypothetical case
+debate,P17,fr,pp. 480–481,Visitor formulation before and after question about residence,Parallel report of the same discussion
+amount,P10,en,pp. 2 and 4,Section 6 $500 and section 11 $100,Proposal only
+amount,P11,en,pp. 2 and 4,Sections 6 and 11 both $500,House-passed print
+amount,P03,en,pp. 106 and 108,Sections 6 and 11 both $500,Enacted text subject to exceptions
+amount,P04,fr,pp. 106 and 108–109,Articles 6 and 11 both $500,Parallel enactment
+bill,P11,en,image 1293,"Unsigned English note lists changes only in §§6, 7 and 8 and separately queries §11",Section 7 penalty $100 fits P10 p. 3. P11 p. 3 gives $200. No family change listed
+commencement,P18,en,pp. ix–xv,Revision in force 31 January 1907,Sections 3–9 and 15. Tables are finding aids. Earlier matters protected
+family,P19,en,pp. 1735–1736 c. 95 §3,Wife and children retained across page turn,English only
+refund,P19,en,pp. 1735–1742 c. 95,Section 7 moves from c to subsection 2. No attendant refund in chapter,Distinguish diplomatic servants and student refund and return to Canada under §§20–21
+repeal,P20,en,Schedule A pp. 2941 and 2956,Whole 1903 chapter 8 by ditto mark,Third column. No motive or date of last use. Annual statutes of 1904–1906 not searched for amendments to section 6
+tables,P21,en,Appendices I and II pp. 2995 and 3071,"Spent §2 singled out. Old §6 traced to §§3, 4 and 7",Check text beyond opening pages
+repeal,P22,en,1907 c. 44 pp. 333–334,Retroactive schedule amendment names 1903 chapter 40,No entry for 1903 chapter 8
+refund,P23,en,1908 c. 14 pp. 191–193,New §7(4) permits payment at destination subject to regulations,Separate from student provision and former attendant item

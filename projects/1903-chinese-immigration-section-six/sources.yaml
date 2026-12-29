@@ -1,0 +1,610 @@
+sources:
+- id: P01
+  tier: Tier 1
+  type: statute
+  title: An Act respecting and restricting Chinese Immigration.
+  author_or_issuer: Parliament of Canada
+  date: '1900-07-18'
+  language: en
+  repository: Canadian Museum of Immigration at Pier 21
+  call_number_or_locator: 63–64 Victoria, c. 32, §§2–4, 6–8. Printed pp. 215–217, i-30825-001 and 002, especially
+    p. 217 (chapter p. 3). §18, p. 220, image i-30825-004.
+  canonical_url: https://pier21.ca/amendment-1900
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20250819010912/http://pier21.ca/amendment-1900
+  accessed_date: '2026-12-29'
+  license_status: Historical statutory text, limited excerpts for criticism. No reuse of scan or claim
+    to image rights.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Parliament directed this text to officials and those subject to immigration controls. The print
+    documents the rule. Implementation requires other evidence. Section 6 moves from (c) to subsection
+    2. The family paragraph follows the student provision. Same enactment as P02.
+- id: P02
+  tier: Tier 1
+  type: statute
+  title: Acte concernant et restreignant l’immigration chinoise.
+  author_or_issuer: Parliament of Canada
+  date: '1900-07-18'
+  language: fr
+  repository: Canadian Museum of Immigration at Pier 21
+  call_number_or_locator: 63–64 Victoria, c. 32, arts. 2–4, 6. Printed pp. 221–223, i-30833-001 and 002,
+    especially p. 223 (chapter p. 3).
+  canonical_url: https://quai21.ca/Amendement%201900
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20240211102336/http://quai21.ca/Amendement%201900
+  accessed_date: '2026-12-29'
+  license_status: Historical statutory text, limited excerpts for criticism. No reuse of scan or claim
+    to image rights.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Parliament directed this text to officials and those subject to immigration controls. The print
+    documents the rule. Implementation requires other evidence. Use the chapter number on the page. The
+    gallery labels the images as chapter 35. Article 6(4) continues beyond the wife to the children. Parallel
+    to P01.
+- id: P03
+  tier: Tier 1
+  type: statute
+  title: An Act respecting and restricting Chinese immigration.
+  author_or_issuer: Parliament of Canada
+  date: '1903-07-10'
+  language: en
+  repository: Canadian Museum of Immigration at Pier 21
+  call_number_or_locator: 3 Edward VII, c. 8, §§2–4, 6–8, 11, 13, 18. Printed pp. 105–111, i-33325-001 to
+    004, especially pp. 106–107, 109–110.
+  canonical_url: https://pier21.ca/amendment-1903
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20240212191359/http://pier21.ca/amendment-1903
+  accessed_date: '2026-12-29'
+  license_status: Historical statutory text, limited excerpts for criticism. No reuse of scan or claim
+    to image rights.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Parliament directed this text to officials and those subject to immigration controls. The print
+    documents the rule. Implementation requires other evidence. Read beyond master in (d). Subsection
+    4 has both the body clause and a marginal cue. Same enactment as P04, same wording checked in P09.
+- id: P04
+  tier: Tier 1
+  type: statute
+  title: Acte concernant l’immigration chinoise et visant à la restreindre.
+  author_or_issuer: Parliament of Canada
+  date: '1903-07-10'
+  language: fr
+  repository: Canadian Museum of Immigration at Pier 21
+  call_number_or_locator: 3 Édouard VII, c. 8, arts. 2–4, 6–8, 11, 13. Printed pp. 105–109, i-30828-001
+    to 003, especially pp. 106–107.
+  canonical_url: https://quai21.ca/Amendement%201903
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20240211102356/http://quai21.ca/Amendement%201903
+  accessed_date: '2026-12-29'
+  license_status: Historical statutory text, limited excerpts for criticism. No reuse of scan or claim
+    to image rights.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Parliament directed this text to officials and those subject to immigration controls. The print
+    documents the rule. Implementation requires other evidence. Read the page turn at the end of p. 106
+    once, without repeating the catchword. On p. 107, paragraph 4 ends at mari before 5. Parallel to P03.
+    No inference about other impressions.
+- id: P05
+  tier: Tier 1
+  type: statute
+  title: An Act to amend the Chinese Immigration Act, 1900.
+  author_or_issuer: Parliament of Canada
+  date: '1902-05-15'
+  language: en
+  repository: Internet Archive via Wikimedia Commons
+  call_number_or_locator: 2 Edward VII, c. 5, §1. Printed p. 67, PDF p. 163 of the volume, 9th Parliament,
+    2nd session, chapters 1–37.
+  canonical_url: https://upload.wikimedia.org/wikipedia/commons/2/2d/Acts_of_the_Parliament_of_Canada_%289th_Parliament%2C_2nd_Session%2C_Chapter_1-37%29%2C_1902_%28IA_actsofparl1902v01cana%29.pdf
+  persistent_id: 'Internet Archive: actsofparl1902v01cana'
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical statutory text, limited excerpts for criticism. No reuse of scan or claim
+    to image rights.
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Parliament directed this text to officials and those subject to immigration controls. The print
+    documents the rule. Implementation requires other evidence. Single amendment replacing section 24,
+    dealing with revenue allocation. Inspection level is for the chapter.
+- id: P06
+  tier: Tier 1
+  type: statute
+  title: An Act to amend “The Chinese Immigration Act.”
+  author_or_issuer: Parliament of Canada
+  date: '1887-06-23'
+  language: en
+  repository: Canadian Museum of Immigration at Pier 21
+  call_number_or_locator: Chapter 35, §1. Image i-30830-001, left leaf. Chapter 36 at right is a separate
+    act.
+  canonical_url: https://pier21.ca/amendment-1887
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20260613021432/https://pier21.ca/amendment-1887
+  accessed_date: '2026-12-29'
+  license_status: Historical statutory text, limited excerpts for criticism. No reuse of scan or claim
+    to image rights.
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Parliament directed this text to officials and those subject to immigration controls. The print
+    documents the rule. Implementation requires other evidence. Unlike the later comparison paragraph,
+    the provision expressly addresses the duty. Same enactment as P07.
+- id: P07
+  tier: Tier 1
+  type: statute
+  title: Acte modifiant l’Acte de l’immigration chinoise.
+  author_or_issuer: Parliament of Canada
+  date: '1887-06-23'
+  language: fr
+  repository: Canadian Museum of Immigration at Pier 21
+  call_number_or_locator: Chapitre 35, art. 1. Image i-33476-001, single leaf.
+  canonical_url: https://quai21.ca/amendment-1887fr
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20260713223247/http://quai21.ca/amendment-1887fr
+  accessed_date: '2026-12-29'
+  license_status: Historical statutory text, limited excerpts for criticism. No reuse of scan or claim
+    to image rights.
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Parliament directed this text to officials and those subject to immigration controls. The print
+    documents the rule. Implementation requires other evidence. The text pairs the treatment of duty with
+    attribution of nationality. Same enactment as P06.
+- id: P08
+  tier: Tier 2
+  type: oral_history
+  title: 'Quote Sheet: 1885–1922'
+  author_or_issuer: Fred Soon, as excerpted by Bamboo Shoots
+  date: n.d.
+  language: en
+  repository: Open School BC, Bamboo Shoots
+  call_number_or_locator: Archive Package, 1885–1922 (Head Tax), PDF pp. 1–2. Fred Soon, first account
+    on p. 1. Editorial source line on p. 2.
+  canonical_url: https://www.openschool.bc.ca/bambooshoots/teacher/gr10/resources/L2/Quote%20Sheet_1885-1922.pdf
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20260819053600/https://www.openschool.bc.ca/bambooshoots/teacher/gr10/resources/L2/Quote%20Sheet_1885-1922.pdf
+  accessed_date: '2026-12-29'
+  license_status: Copyrighted (citation and brief critical excerpt only)
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Soon recalls his childhood arrival for a later audience. The school editors place it in Vancouver
+    in 1921 and cite Opening Doors (2011). The recording date is unstated. Only the two-page educational selection was inspected. His
+    account describes confinement and his father’s difficulties with official procedures. It cannot establish who paid, the legal basis of payment or a refund.
+- id: P09
+  tier: Tier 1
+  type: statute
+  title: An Act respecting and restricting Chinese immigration.
+  author_or_issuer: Parliament of Canada
+  date: '1903-07-10'
+  language: en
+  repository: Internet Archive via Wikimedia Commons
+  call_number_or_locator: 3 Edward VII, c. 8, §6(4). Printed p. 107, PDF p. 179 in the volume, 9th Parliament,
+    3rd session, chapters 1–74.
+  canonical_url: https://upload.wikimedia.org/wikipedia/commons/3/35/Acts_of_the_Parliament_of_Canada_%289th_Parliament%2C_3rd_Session%2C_Chapter_1-74%29%2C_1903_%28IA_actsofparl1903v01cana%29.pdf
+  persistent_id: 'Internet Archive: actsofparl1903v01cana'
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical statutory text, limited excerpts for criticism. No reuse of scan or claim
+    to image rights.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Parliament directed this text to officials and those subject to immigration controls. The print
+    documents the rule. Implementation requires other evidence. Separate digital presentation of the English
+    text on the printed page, not an independent legislative decision or necessarily a separate printing.
+    Compare P03.
+- id: P10
+  tier: Tier 1
+  type: bill
+  title: 'Senate and House of Commons Bills, 9th Parliament, 3rd Session : A-Z, 2-272'
+  author_or_issuer: Parliament of Canada
+  date: '1903-04-03'
+  language: en
+  repository: Canadian Parliamentary Historical Resources
+  call_number_or_locator: Bill 82, An Act respecting and restricting Chinese immigration. Images 463–470.
+    Title on first leaf, §§6–8 and 11 on pp. 2–4, first-reading date on wrapper (image 470).
+  canonical_url: https://parl.canadiana.ca/view/oop.bills_SOCHOC_0903_1
+  persistent_id: ark:/69429/m01j9765dx1b
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical parliamentary print. Cited and paraphrased for textual criticism. No image
+    reproduced or rights to scans asserted.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Parliamentary print for legislators. The date identifies the reading specified on the wrapper,
+    not the date of printing. Compare the amounts within this proposal before comparing it with P11. No
+    authority for what a traveller paid.
+- id: P11
+  tier: Tier 1
+  type: bill
+  title: 'House of Commons Bills, 9th Parliament, 3rd Session : 2-116'
+  author_or_issuer: House of Commons of Canada
+  date: '1903'
+  language: en
+  repository: Canadian Parliamentary Historical Resources
+  call_number_or_locator: Bill 82, An Act respecting and restricting Chinese immigration. Images 1295–1301,
+    especially heading on first leaf, §§6–8 on pp. 2–3 and §11 on p. 4 (images 1296–1298). Adjacent typescript
+    at image 1293.
+  canonical_url: https://parl.canadiana.ca/view/oop.bills_HOC_0903_1
+  persistent_id: ark:/69429/m00k2697314c
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical parliamentary print. Cited and paraphrased for textual criticism. No image
+    reproduced or rights to scans asserted.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: This print announces House passage to parliamentary readers. At p. 2 line 33 compare the insertion
+    point in P12 and P14. The unsigned English typescript describes a consolidation of 1900 c. 32 and 1902 c. 5 with only three changes in amounts (tax in §6, penalties in §§7–8). It separately questions $100 in §11. Its $100 penalty under §7 fits P10 p. 3. Here the printed bill has $200. The note gives no family change or French wording. Its author, date and effect are unknown.
+- id: P12
+  tier: Tier 1
+  type: parliamentary_journal
+  title: 'Senate Journals, 9th Parliament, 3rd Session : Vol. 38'
+  author_or_issuer: Senate of Canada
+  date: '1903'
+  language: en
+  repository: Canadian Parliamentary Historical Resources
+  call_number_or_locator: Bill 82, 18 June, pp. 226–227 (images 226–227), and 23 June, p. 246 (image 246).
+  canonical_url: https://parl.canadiana.ca/view/oop.SOC_0903_38_01
+  persistent_id: ark:/69429/m0qb9v11zw3n
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical parliamentary print. Cited and paraphrased for textual criticism. No image
+    reproduced or rights to scans asserted.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Formal record for the chamber and public. On 18 June distinguish the two unsuccessful proposals
+    on section 6 from the insertion agreed to in committee. Read the report and subsequent third reading
+    separately. P13 records the same proceedings.
+- id: P13
+  tier: Tier 1
+  type: parliamentary_journal
+  title: 'Journaux du Sénat, 9e Législature, 3e Session : Vol. 38'
+  author_or_issuer: Senate of Canada
+  date: '1903'
+  language: fr
+  repository: Canadian Parliamentary Historical Resources
+  call_number_or_locator: Bill 82, 18 June, pp. 226–227 (images 223–224), and 23 June, p. 246 (image 243).
+  canonical_url: https://parl.canadiana.ca/view/oop.SDC_0903_38_01
+  persistent_id: ark:/69429/m0pr7mp4zz77
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical parliamentary print. Cited and paraphrased for textual criticism. No image
+    reproduced or rights to scans asserted.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: French record of the proceedings in P12 for legislators and public readers. Its instruction for
+    item d refers to a different line number. It supplies the insertion, not the full French bill or a
+    transcript of the speeches.
+- id: P14
+  tier: Tier 1
+  type: parliamentary_journal
+  title: 'House of Commons Journals, 9th Parliament, 3rd Session : Vol. 38'
+  author_or_issuer: House of Commons of Canada
+  date: '1903-07-03'
+  language: en
+  repository: Canadian Parliamentary Historical Resources
+  call_number_or_locator: 3 July, p. 359 (image 371), consideration of the Senate amendments on Chinese
+    immigration, between printing and naturalization business.
+  canonical_url: https://parl.canadiana.ca/view/oop.HOC_0903_38_01
+  persistent_id: ark:/69429/m0zs2k64f815
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical parliamentary print. Cited and paraphrased for textual criticism. No image
+    reproduced or rights to scans asserted.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Record of House decisions for members and the public. The entry gives the inserted paragraph,
+    a separate amendment on landing and concurrence. Paired with P15. It does not reproduce the whole
+    bill.
+- id: P15
+  tier: Tier 1
+  type: parliamentary_journal
+  title: 'Journaux de la Chambre des communes, 9e Législature, 3e Session : Vol. 38'
+  author_or_issuer: House of Commons of Canada
+  date: '1903-07-03'
+  language: fr
+  repository: Canadian Parliamentary Historical Resources
+  call_number_or_locator: 3 July, p. 359 (image 371), Bill 82, amendments from the Senate.
+  canonical_url: https://parl.canadiana.ca/view/oop.CDC_0903_38_01
+  persistent_id: ark:/69429/m01c1td9r72z
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical parliamentary print. Cited and paraphrased for textual criticism. No image
+    reproduced or rights to scans asserted.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: French record of the same House business as P14. Compare the point of insertion, recipient of
+    the refund and conditions with P13. The adoption here concerns the amendments, not a separate vote
+    on family nationality.
+- id: P16
+  tier: Tier 1
+  type: parliamentary_debates
+  title: 'Senate Debates, 9th Parliament, 3rd Session : Vol. 1'
+  author_or_issuer: Senate of Canada
+  date: '1903-06-18'
+  language: en
+  repository: Canadian Parliamentary Historical Resources
+  call_number_or_locator: 18 June, p. 435, both columns (image 438). Exchanges on the proposed paragraph
+    d immediately before clause 8.
+  canonical_url: https://parl.canadiana.ca/view/oop.debates_SOC0903_01
+  persistent_id: ark:/69429/m02v2c827k0h
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical parliamentary print. Cited and paraphrased for textual criticism. No image
+    reproduced or rights to scans asserted.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Printed account of debate for legislators and the public. The hypotheticals test how far the
+    proposal might reach. They are neither rulings nor proof of a payment. P17 covers the same discussion.
+    Check the recorded decision in P12.
+- id: P17
+  tier: Tier 1
+  type: parliamentary_debates
+  title: 'Débats du Sénat, 9e Législature, 3e Session : Vol. 1'
+  author_or_issuer: Senate of Canada
+  date: '1903-06-18'
+  language: fr
+  repository: Canadian Parliamentary Historical Resources
+  call_number_or_locator: 18 June, pp. 480–481 (images 483–484), right column to left column. Paragraph
+    d and transition to article 8.
+  canonical_url: https://parl.canadiana.ca/view/oop.debates_SDC0903_01
+  persistent_id: ark:/69429/m0w37kp7z67f
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical parliamentary print. Cited and paraphrased for textual criticism. No image
+    reproduced or rights to scans asserted.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: French account for parliamentary and public readers. The wording here differs from the formal
+    record P13. Compare speakers and sequence with P16. The two reports cannot establish which words were
+    spoken first.
+- id: P18
+  tier: Tier 1
+  type: statute_and_proclamation
+  title: The Revised Statutes of Canada, 1906, vol. I. An Act respecting the Revised Statutes, 1906, and
+    Proclamation
+  author_or_issuer: Canada, Parliament and Crown
+  date: '1907'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Ottawa, Samuel Edward Dawson. Title leaf (1906 imprint), PDF 7. Act, printed
+    pp. ix–xii (PDF 15–18), especially §§3–9 and 15. Proclamation, pp. xiii–xv (PDF 19–21).
+  canonical_url: https://archive.org/download/revisedstatuteso01cana/revisedstatuteso01cana.pdf
+  persistent_id: ark:/13960/t7xk8f988
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical government print. Citation and paraphrase only. No rights asserted in the
+    digital images.
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Read both instruments in full. The proclamation dated 25 January 1907 and the Act assented to
+    on 30 January specify 31 January 1907 for commencement. They tell officials and the public how the
+    revision takes effect. Read §4 with Schedule A and the protections for earlier matters. Section 3(2)
+    excludes the commissioners’ tables and editorial references from the statutory text.
+- id: P19
+  tier: Tier 1
+  type: statute
+  title: The Revised Statutes of Canada, 1906, vol. II, c. 95. An Act respecting and restricting Chinese
+    Immigration.
+  author_or_issuer: Canada
+  date: '1907'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Ottawa, Samuel Edward Dawson. Title leaf (1907 imprint), PDF 7. Printed pp.
+    1735–1742 (PDF 853–860), §§1–32. Family rule across pp. 1735–1736, tax and exemptions across pp. 1736–1737,
+    re-entry on p. 1740.
+  canonical_url: https://archive.org/download/revisedstatuteso02cana/revisedstatuteso02cana.pdf
+  persistent_id: ark:/13960/t9x06742k
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical government print. Citation and paraphrase only. No rights asserted in the
+    digital images.
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Read the entire English chapter, issued for officials and those subject to immigration controls.
+    The revision is styled 1906. Section 3 retains the children. Item (c) in §7 leads into subsection
+    2. No counterpart of the attendant refund appears elsewhere in this chapter. Neither motive nor administrative
+    effect follows. French c. 95 was not seen.
+- id: P20
+  tier: Tier 1
+  type: statutory_schedule
+  title: The Revised Statutes of Canada, 1906, vol. III. Schedule A
+  author_or_issuer: Canada
+  date: '1906'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Ottawa, Samuel Edward Dawson. Title leaf (1906 imprint), PDF 7. Schedule A,
+    printed p. 2941 (heading, PDF 1081) and p. 2956 (PDF 1096), 3 Edward VII, 1903, c. 8, third column.
+  canonical_url: https://archive.org/download/revisedstatuteso03cana/revisedstatuteso03cana.pdf
+  persistent_id: ark:/13960/t8ff3wq57
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical government print. Citation and paraphrase only. No rights asserted in the
+    digital images.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Read the heading and the page containing the entry. The schedule specifies the extent of repeal
+    for users of the revision. Follow the ditto marks to the whole-Act entry above. Read with P18 §§4–9
+    and P22. This entry cannot establish when a provision was last applied.
+- id: P21
+  tier: Tier 1
+  type: consolidation_tables
+  title: The Revised Statutes of Canada, 1906, vol. IV. Errata and Appendices I–II
+  author_or_issuer: Canada, revision commissioners’ tables
+  date: '1906'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: Ottawa, Samuel Edward Dawson. Title leaf (1906 imprint), PDF 7. Errata, PDF
+    11. Appendix I, printed pp. 2961 and 2995 (PDF 13 and 47). Appendix II, pp. 3001 and 3071 (PDF 53
+    and 123). See 3 Edward VII, 1903, c. 8 in each table, especially the right half of p. 3071.
+  canonical_url: https://archive.org/download/revisedstatuteso04cana/revisedstatuteso04cana.pdf
+  persistent_id: ark:/13960/t9q241r65
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical government print. Citation and paraphrase only. No rights asserted in the
+    digital images.
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Read the errata leaf, table headings and relevant rows. For readers tracing former enactments,
+    Appendix I singles out spent §2 and Appendix II maps §6 to §§3, 4 and 7 of c. 95. Finding aids only
+    under P18 §3(2). The volume II errata here list pp. 1017 and 1241. Other corrections remain possible.
+- id: P22
+  tier: Tier 1
+  type: statute
+  title: An Act to amend Schedule A to the Revised Statutes, 1906.
+  author_or_issuer: Parliament of Canada
+  date: '1907-04-27'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: 6–7 Edward VII, c. 44, §§1–2. Printed pp. 333–334, PDF 475–476 of the 1907 annual
+    volume, 10th Parliament, 3rd session, vol. I.
+  canonical_url: https://archive.org/download/actsofparl1907v01cana/actsofparl1907v01cana.pdf
+  persistent_id: ark:/13960/t5cc3tr66
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical government print. Citation and paraphrase only. No rights asserted in the
+    digital images.
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Read the entire English chapter. Parliament instructs users of the schedule to apply a provincial
+    exception retroactively to listed entries. Its 3 Edward VII entry is c. 40. The list leaves the c.
+    8 row untouched.
+- id: P23
+  tier: Tier 1
+  type: statute
+  title: An Act to amend the Chinese Immigration Act.
+  author_or_issuer: Parliament of Canada
+  date: '1908-07-20'
+  language: en
+  repository: Internet Archive
+  call_number_or_locator: 7–8 Edward VII, c. 14, §§1–6. Printed pp. 191–193, PDF 457–459 of the 1908 annual
+    volume, 10th Parliament, 4th session, vol. I. See §§2–4 on pp. 191–192.
+  canonical_url: https://archive.org/download/actsofparl1908v01cana/actsofparl1908v01cana.pdf
+  persistent_id: ark:/13960/t53f7km5r
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Historical government print. Citation and paraphrase only. No rights asserted in the
+    digital images.
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Read the entire English chapter. Parliament changes the exemption list and student provision
+    and authorizes payment at a different Canadian destination under conditions. For officials and entrants,
+    the new numbered §7(4) concerns when and where to pay. It supplies no attendant refund or evidence
+    about individual payments.
+- id: S01
+  tier: Tier 3
+  type: book_chapter
+  title: A Preliminary Sketch of Chinese Women and Work in British Columbia 1858-1950
+  author_or_issuer: Tamara Adilman
+  date: '1984'
+  language: en
+  repository: Crossing Fonds, digitized chapter
+  call_number_or_locator: In B. K. Latham and R. J. Pazdro, eds., Not Just Pin Money (Victoria, Camosun
+    College). Printed p. 56 (PDF p. 4), notes 12–13.
+  canonical_url: https://omeka.crossingfonds.com/files/original/f8dd0a073779c7f1fee4b124268d3b9e0a8c9ead.pdf
+  persistent_id: ISBN 978-0-9691844-0-9 (volume), OCLC 12550657
+  snapshot_url: null
+  accessed_date: '2026-12-29'
+  license_status: Copyrighted (citation and brief critical excerpt only)
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: Historical essay on work and settlement. Its discussion of marriage and occupation motivates
+    the comparison. It is not used for tax chronology. Identifiers refer to the collected volume and can
+    be checked in the Labour Studies Index record PJMEM4XT at https://labourstudies.ca/lsi/PJMEM4XT.
+- id: M01
+  tier: Tier 4
+  type: teaching_resource
+  title: Anti-Chinese Immigration Laws in Canada, 1885-1967
+  author_or_issuer: Chinese Canadian Women 1923–1967
+  date: n.d.
+  language: en
+  repository: Multicultural History Society of Ontario
+  call_number_or_locator: Chinese Canadian Women 1923–1967, six-page handout. PDF pp. 1–4, especially
+    pp. 2–3, bottom of the 1903 selection.
+  canonical_url: https://mhso.ca/chinesecanadianwomen/en/downloads/education/immigration_laws_handout.pdf
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20251205110204/http://www.mhso.ca/chinesecanadianwomen/en/downloads/education/immigration_laws_handout.pdf
+  accessed_date: '2026-12-29'
+  license_status: Copyrighted (citation and brief critical excerpt only)
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: A classroom selection with questions. Page 1 announces excerpts. No claim to reproduce the entire
+    statute. The 1900 marriage provision is on p. 2. The PDF creation metadata is dated 2011, not proof
+    of publication. Shared educational project with M02.
+- id: M02
+  tier: Tier 4
+  type: teaching_resource
+  title: '« Toute personne d’origine ou de descendance chinoise … » : lois antichinoises sur l’immigration
+    au Canada, 1885-1967'
+  author_or_issuer: Femmes chinoises-canadiennes 1923–1967
+  date: n.d.
+  language: fr
+  repository: Multicultural History Society of Ontario
+  call_number_or_locator: Eleven-page lesson. PDF pp. 1–3 (directions), 4–7 (selections), 10–11 (scenarios).
+    Compare p. 5 with the lower part of p. 6.
+  canonical_url: https://www.mhso.ca/chinesecanadianwomen/fr/downloads/education/Immigration_laws_complete2_FR.pdf
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20250904034843/https://www.mhso.ca/chinesecanadianwomen/fr/downloads/education/Immigration_laws_complete2_FR.pdf
+  accessed_date: '2026-12-29'
+  license_status: Copyrighted (citation and brief critical excerpt only)
+  inspection_level: full_text
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: The lesson rewords the official French. Compare the marriage rule on p. 5 with P02 p. 223 and the charge and final item on p. 6 with P04 pp. 106–107. A second (b) follows c. The lesson identifies the recipient as the person paying the Chinese person and omits the express quality test for proof. The employer and master alternatives suggest a possible English model like M01. The endpoint also occurs in M03 and M04. Neither file documents the source of the rendering. PDF creation metadata dates from 2011 and cannot establish publication.
+- id: M03
+  tier: Tier 4
+  type: teaching_resource
+  title: White Women’s Labour Law Historical Document Collection
+  author_or_issuer: Loststories.ca
+  date: n.d.
+  language: en
+  repository: Loststories.ca
+  call_number_or_locator: Regina, Document 14, PDF pp. 15–16, especially p. 16, 1903 item (d).
+  canonical_url: https://loststories.ca/regina/en/Historical_Document_Collection.pdf
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20250731171124/https://loststories.ca/regina/en/Historical_Document_Collection.pdf
+  accessed_date: '2026-12-29'
+  license_status: Copyrighted (citation and paraphrase only)
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: The English excerpt retains the taxpayer and satisfactory evidence. It ends at master without a closing mark before the 1923 selection. The Regina English extract repeats wording, cuts and a copying slip found in the handout, so the two English extracts should be treated as one selection.
+- id: M04
+  tier: Tier 4
+  type: teaching_resource
+  title: Collection de documents historiques sur le droit du travail des femmes blanches
+  author_or_issuer: Loststories.ca
+  date: n.d.
+  language: fr
+  repository: Loststories.ca
+  call_number_or_locator: Regina, Document 14, PDF pp. 15–16, especially p. 16, 1903 item (d).
+  canonical_url: https://loststories.ca/regina/fr/historique.pdf
+  persistent_id: null
+  snapshot_url: https://web.archive.org/web/20250804080640/https://loststories.ca/regina/fr/historique.pdf
+  accessed_date: '2026-12-29'
+  license_status: Copyrighted (citation and paraphrase only)
+  inspection_level: excerpt
+  ocr_or_scan_checked: true
+  verified_excerpt_original: null
+  notes: The French excerpt names the person who paid the tax and expressly requires satisfactory proof. An ellipsis follows maître before the 1923 selection. This shared endpoint cannot identify the source of M02.

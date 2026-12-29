@@ -1,0 +1,36 @@
+slug: "1903-chinese-immigration-section-six"
+title: "The Refund and the Missing Clause"
+subtitle: "Reading section 6 of Canada’s Chinese Immigration Act across two languages and two classroom texts"
+finding_type: "Type C"
+narrative_target: "official_or_textbook"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+regions:
+  - "North America"
+countries_modern:
+  - "Canada"
+time_period:
+  start_year: 1887
+  end_year: 1921
+  label: "1887–1921, centred on the 1900 and 1903 Acts and the 1906 revision"
+languages:
+  manuscripts: [en, fr]
+  primary_sources: [en, fr]
+  secondary_sources: [en, fr]
+tags: [chinese-canadian-history, head-tax, immigration, bilingual-legislation, family-history, teaching-sources]
+version: "1.0.0"
+published_date: "2026-12-29"
+last_verified: "2026-12-29"
+verification_summary: "Independent cross-company verification: FAIL on version 0.1.0 (round 1), PASS WITH MINOR REVISIONS on version 0.2.1, then PASS on version 0.2.2 (round 2, 2026-12-29)."
+ai_provenance:
+  drafting_models:
+    - "OpenAI GPT-6 (Codex)"  # Original drafting and substantive rework
+  verifier_models:
+    - "Claude Sonnet 5.6 (Anthropic)"
+summary: >
+  Two classroom selections omit conditions on a head-tax refund. The French lesson also
+  changes how the recipient is identified and drops the express standard of proof.
+  Both 1900 prints and the English 1903 print assign the children of a specified couple
+  their father’s nationality. The French 1903 paragraph ends with the wife.
+  The English revision in force from 31 January 1907 retains the children in chapter 95
+  and has no counterpart there to the attendant refund.
