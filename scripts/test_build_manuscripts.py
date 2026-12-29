@@ -101,6 +101,15 @@ class BuildManuscriptsTests(unittest.TestCase):
         self.assertIn("AI translation", translated)
         self.assertNotIn("Independent AI review covered", translated)
 
+    def test_short_tables_reserve_room_for_every_row(self) -> None:
+        def reserved(count: int) -> int:
+            tex = render_table_latex(["Place", "Deaths"], ["l", "r"], [["Midnapore", "33,012"]] * count, "en", set())
+            return int(re.search(r"needspace\{(\d+)\\baselineskip", tex)[1])
+
+        self.assertEqual(reserved(2), 8)
+        self.assertGreaterEqual(reserved(9), 14)
+        self.assertEqual(reserved(40), 8)
+
     def test_wide_tables_reserve_space_for_column_gaps(self) -> None:
         for ncols in (4, 5, 6, 8):
             with self.subTest(ncols=ncols):
@@ -198,6 +207,17 @@ class BuildManuscriptsTests(unittest.TestCase):
         self.assertIn(r'\xeCJKDeclareCharClass{CJK}{"2474 -> "2487, "2500}', english)
         self.assertIn(title, english)
         self.assertNotIn("AppleMyungjo", build_latex_document("# Sample", meta, [], "en"))
+
+    def test_bengali_passages_get_a_bengali_font_in_any_edition(self) -> None:
+        for lang in ("en", "bn"):
+            tex = build_latex_document('# Sample\n\n> "সরকারি মতে।"', SAMPLE_META, SAMPLE_SOURCES, lang)
+            self.assertIn(r"\newfontfamily\bengalifont", tex)
+        self.assertNotIn("bengalifont", build_latex_document(SAMPLE_MD, SAMPLE_META, SAMPLE_SOURCES, "en"))
+
+    def test_fractions_in_indic_editions_use_the_latin_font(self) -> None:
+        for lang in ("bn", "hi", "te"):
+            out = wrap_scripts_in_plain("at 60½ lakhs", lang)
+            self.assertIn(r"{\latinfont at 60½ lakhs}", out)
 
     def test_localized_edition_includes_translation_clause_in_declaration(self) -> None:
         tex_fr = build_latex_document(SAMPLE_MD, SAMPLE_META, SAMPLE_SOURCES, "fr")

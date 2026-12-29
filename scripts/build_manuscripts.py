@@ -489,6 +489,7 @@ CJK_RE = re.compile(r"[\u3000-\u303F\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uFF0
 KANA_RE = re.compile(r"[\u3040-\u30FF]")
 HANGUL_RE = re.compile(r"[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7FF]")
 MYANMAR_RE = re.compile(r"[\u1000-\u109F]")
+BENGALI_RE = re.compile(r"[\u0980-\u09FF]")
 ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")
 
 # Citation patterns: [P01], [P01, p. 155], [P01; S02], [P01, pp. 405–410]
@@ -626,8 +627,10 @@ def wrap_scripts_in_plain(text: str, doc_lang: str) -> str:
         return "".join(parts)
 
     if doc_lang in {"te", "hi", "bn"}:
+        # Fractions such as "60½" sit inside quoted English and are missing
+        # from the Indic main fonts, so they travel with the Latin run.
         latin_run_re = re.compile(
-            r"([A-Za-z\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§][A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§.,:;?!'’\"“”()\[\]\-–—/+%&=#_~ ]*[A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§)\]'’\"”.,:;?!]|[A-Za-z\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§])"
+            r"([A-Za-z\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§][A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§¼½¾.,:;?!'’\"“”()\[\]\-–—/+%&=#_~ ]*[A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§¼½¾)\]'’\"”.,:;?!]|[A-Za-z\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§¼½¾])"
         )
         parts = []
         pos = 0
@@ -1045,12 +1048,14 @@ def render_table_latex(
     scale = usable / sum(weights)
 
     col_specs: list[str] = []
+    col_chars: list[int] = []  # rough characters per line in each column
     for c in range(ncols):
         frac = weights[c] * scale
         if wide:
             # Blend content weights with equal widths. Long citations in one
             # column would otherwise squeeze short numeric columns too far.
             frac = (frac + usable / ncols) / 2
+        col_chars.append(max(1, int(95 * frac)))
         al = aligns[c] if c < len(aligns) else "l"
         if al == "r":
             col_specs.append(rf">{{\raggedleft\arraybackslash}}p{{{frac:.3f}\textwidth}}")
@@ -1062,10 +1067,20 @@ def render_table_latex(
     spec = "@{}" + "".join(col_specs) + "@{}"
     hdr_row = " & ".join(rf"\textbf{{{md_inline_to_latex(h, doc_lang, valid_ids)}}}" for h in headers) + r" \\"
 
+    # Keep a short table on one page: a break just after its head strands the head
+    # and prints it again on the next page.
+    reserve = 8
+    if len(rows) <= 14:
+        text_lines = sum(
+            max(1, *(-(-len(cell) // col_chars[c]) for c, cell in enumerate(row[:ncols])))
+            for row in rows
+        )
+        reserve = max(reserve, min(24, text_lines + len(rows) // 8 + 4))
+
     lines = [
         # Break before a table rather than inside it: a break pending when longtable
         # starts can print its head above the preceding section heading.
-        r"\needspace{8\baselineskip}",
+        rf"\needspace{{{reserve}\baselineskip}}",
         r"\begin{small}",
         *([rf"\setlength{{\tabcolsep}}{{{0.045 / (ncols - 1):.5f}\textwidth}}"] if wide else []),
         rf"\begin{{longtable}}{{{spec}}}",
@@ -1344,6 +1359,24 @@ def build_latex_document(
             r"\XeTeXinterchartoks 4095 \myanmarclass={\bgroup\myanmarfont}",
             r"\XeTeXinterchartoks \myanmarclass 0={\egroup}",
             r"\XeTeXinterchartoks \myanmarclass 4095={\egroup}",
+        ])
+
+    if BENGALI_RE.search(md_text + src_blob + subtitle):
+        # Bengali passages can appear in any edition, including inside spans
+        # set in the Latin font, so switch fonts by character class.
+        preamble.extend([
+            r"\newfontfamily\bengalifont[Script=Bengali,Scale=1.02]{Kohinoor Bangla}",
+            r"\XeTeXinterchartokenstate=1",
+            r"\newXeTeXintercharclass\bengaliclass",
+            r"\newcount\bengalichar",
+            r'\bengalichar="0980',
+            r'\loop\XeTeXcharclass\bengalichar=\bengaliclass \ifnum\bengalichar<"09FF \advance\bengalichar by 1 \repeat',
+            r'\XeTeXcharclass"0964=\bengaliclass \XeTeXcharclass"0965=\bengaliclass',
+            r'\XeTeXcharclass"200C=\bengaliclass \XeTeXcharclass"200D=\bengaliclass',
+            r"\XeTeXinterchartoks 0 \bengaliclass={\bgroup\bengalifont}",
+            r"\XeTeXinterchartoks 4095 \bengaliclass={\bgroup\bengalifont}",
+            r"\XeTeXinterchartoks \bengaliclass 0={\egroup}",
+            r"\XeTeXinterchartoks \bengaliclass 4095={\egroup}",
         ])
 
     # Classic scholarly journal palette & spacing
