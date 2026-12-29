@@ -1,0 +1,50 @@
+slug: "1864-calcutta-cyclone-loss-figures"
+title: "What Rs 99,200 Counted: Loss Figures for the 1864 Calcutta Cyclone"
+subtitle: "An engineer's early estimate for some buildings reported as the storm's total damage, and death figures set against the 1866 report"
+
+finding_type: "Type A"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "CORROBORATED-SYNTHESIS"
+
+regions:
+  - "South Asia"
+countries_modern:
+  - "India"
+  - "Bangladesh"
+time_period:
+  start_year: 1864
+  end_year: 1866
+  label: "The cyclone of 5 October 1864 and the reports on it"
+
+languages:
+  manuscripts: ["en", "bn"]
+  primary_sources:
+    - "en"
+  secondary_sources:
+    - "en"
+    - "bn"
+
+tags:
+  - "cyclone"
+  - "Calcutta"
+  - "Midnapore"
+  - "disaster figures"
+  - "storm surge"
+
+version: "1.0.0"
+published_date: "2026-12-29"
+last_verified: "2026-12-29"
+verification_summary: "Independent cross-company verification, round 2: PASS WITH MINOR REVISIONS on version 0.4.0, then PASS on the revised version 0.5.0 (2026-12-29). Round 1, on version 0.1.0, ended in FAIL."
+ai_provenance:
+  drafting_models:
+    - "claude-sonnet-5-6 (Anthropic)"
+  verifier_models:
+    - "Codex, GPT-6 (OpenAI)"
+
+summary: >
+  An English Wikipedia article gives Rs 99,200 as the total damage of the 1864 Calcutta cyclone and 60,000 as the
+  estimated dead. The rupee figure is the total of an early abstract for one sub-division's buildings. The engineer in
+  charge thought a roughly one-lakh estimate, which appears to correspond to it, too low; within the month the
+  government wrote of at least eight lakhs for works and buildings. The 1866 report gives larger partial losses, no
+  total, and different death figures.

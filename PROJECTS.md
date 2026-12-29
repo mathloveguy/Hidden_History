@@ -53,10 +53,18 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 | [1870-moret-law-compensation](projects/1870-moret-law-compensation/) | Who Was to Be Paid For: Compensation and Patronage in Spain's Moret Law of 1870 | Caribbean & Europe (1870–1872) | [en](projects/1870-moret-law-compensation/manuscripts/1870-moret-law-compensation-en.pdf) · [es](projects/1870-moret-law-compensation/manuscripts/1870-moret-law-compensation-es.pdf) | Type B | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-28 |
 | [1598-ulsan-drowned-thousands](projects/1598-ulsan-drowned-thousands/) | The "several thousand" dead of Ulsan: two entries in the Seonjo Annals | East Asia (1597–1598) | [en](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-en.pdf) · [ko](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-ko.pdf) · [ja](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-ja.pdf) · [zh](projects/1598-ulsan-drowned-thousands/manuscripts/1598-ulsan-drowned-thousands-zh.pdf) | Type A | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 | [1887-chinese-immigration-section-twenty](projects/1887-chinese-immigration-section-twenty/) | Which Section Did the Senate Mean? | North America (1885–1887) | [en](projects/1887-chinese-immigration-section-twenty/manuscripts/1887-chinese-immigration-section-twenty-en.pdf) · [fr](projects/1887-chinese-immigration-section-twenty/manuscripts/1887-chinese-immigration-section-twenty-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
+| [1864-calcutta-cyclone-loss-figures](projects/1864-calcutta-cyclone-loss-figures/) | What Rs 99,200 Counted: Loss Figures for the 1864 Calcutta Cyclone | South Asia (1864–1866) | [en](projects/1864-calcutta-cyclone-loss-figures/manuscripts/1864-calcutta-cyclone-loss-figures-en.pdf) · [bn](projects/1864-calcutta-cyclone-loss-figures/manuscripts/1864-calcutta-cyclone-loss-figures-bn.pdf) | Type A | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-29 |
 
 ---
 
 ## Project Summaries
+
+### [1864-calcutta-cyclone-loss-figures](projects/1864-calcutta-cyclone-loss-figures/) — What Rs 99,200 Counted: Loss Figures for the 1864 Calcutta Cyclone
+*`Type A` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2026-12-29)*
+
+An English Wikipedia article gives Rs 99,200 as the total damage of the 1864 Calcutta cyclone and 60,000 as the estimated dead. The rupee figure is the total of an engineer's early estimate for some buildings in one sub-division, and the engineer in charge thought a roughly one-lakh estimate, apparently the same one, too low; within the month the government wrote of at least eight lakhs for works and buildings. The 1866 government-published report gives larger partial losses, no overall money total, and different death figures. The study offers no new estimate.
+
+[English manuscript](projects/1864-calcutta-cyclone-loss-figures/manuscripts/en.md) · [Sources](projects/1864-calcutta-cyclone-loss-figures/sources.md) · [Claims](projects/1864-calcutta-cyclone-loss-figures/claims.yaml) · [Independent report](projects/1864-calcutta-cyclone-loss-figures/VERIFICATION_REPORT.md)
 
 ### [1887-chinese-immigration-section-twenty](projects/1887-chinese-immigration-section-twenty/) — Which Section Did the Senate Mean?
 *`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-29)*

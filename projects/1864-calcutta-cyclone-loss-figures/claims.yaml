@@ -1,0 +1,143 @@
+claims:
+  - id: "C01"
+    core: true
+    statement: >
+      Gastrell and Blanford's 1866 report gives 48,685 as its account of the loss of life from all causes in the cyclone,
+      calls that account most imperfect and feared to be much within the truth, and separately estimates deaths from
+      the sickness in the storm-wave districts, attributable in great part at least to the storm wave, at 25,000 to
+      30,000. It calls that sickness in great measure a consequence of the inundation, and notes that not all the winter
+      mortality was due to the cyclone. Searches of our machine reading of both scans found no death figure of 60,000;
+      that reading is poor on sideways pages and the 1865 scan lacks six pages.
+    mainstream_contrast: >
+      English revision 1391225451 says the death toll was estimated at 60,000, citing this report and India Today, and
+      that the deaths not from drowning were from sicknesses prevailing before the storm. The lead of the first saved
+      version, 1020616554 of 30 April 2021, attributed those other deaths to sickness in the aftermath.
+    baseline_sources:
+      - source_id: "M04"
+        locator: "Lead; section Impact and aftermath, second and third paragraphs"
+      - source_id: "M01"
+        locator: "Lead; section Impacts and aftermath"
+      - source_id: "M02"
+        locator: "Headline"
+      - source_id: "M03"
+        locator: "Paragraph on the damage and the dead"
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "Printed pp. 139-140"
+        note: "District table totalling 48,685 and the separate sickness estimate."
+      - source_id: "P01"
+        locator: "Printed p. 126"
+        note: "Sickness described as in a great measure the consequence of the inundation and as more fatal than the deluge."
+    counter_or_nuance_sources:
+      - source_id: "S01"
+        locator: "Paragraph on the death toll"
+        note: "Already says it is believed that the lowest estimate with famine and disease is about 70,000 to 80,000."
+      - source_id: "P01"
+        locator: "Printed pp. 126 (note), 127 and 134"
+        note: "Winter mortality not wholly due to the cyclone; possible overlap with later returns; recurring regional disease."
+      - source_id: "P01"
+        locator: "Printed p. 125"
+        note: "Possible over-estimate from counting the missing, and losses never reported."
+      - source_id: "P02"
+        locator: "pp. 3, 5, 6, 9"
+        note: "The government narrative of 31 December 1864 gives lower police figures, such as 20,065 for Midnapore."
+      - source_id: "P01"
+        locator: "Printed pp. 130 and 132"
+        note: "Higher counts for Doroo Dummun than the one added up, areas left out of the Midnapore total, and the report's remark that its data prove a greater loss than the narrative's 20,000."
+      - source_id: "P02"
+        locator: "p. 75"
+        note: "A police superintendent called his divisional returns tolerably correct except Shampore, where many returned as dead may have fled."
+      - source_id: "S03"
+        locator: "Abstract"
+        note: "A study of the storm in Midnapore of which only the abstract was read."
+      - source_id: "S02"
+        locator: "Record only"
+        note: "A 2023 study of the loss of life not read by the drafting side. The Stage 5 reviewer reports that its indexed abstract places an apparent ceiling of sixty thousand on losses actually reported and stresses partial ascertainment."
+    verifier_notes: "Stage 5 (2026-12-29): supported. See VERIFICATION_REPORT.md."
+  - id: "C02"
+    core: true
+    statement: >
+      The report records many deaths beyond the four Midnapore places for which the article gives figures, including a
+      statement that 8,159 were drowned and 5,734 later died of sickness in Goomghur, a Midnapore total of 33,012
+      deaths by storm and flood, and police returns of deaths from falling houses. It says that in Midnapore the losses
+      by sickness appear to have been nearly, if not quite, equal to those by storm and flood, although p. 126 says the
+      immediate losses in districts such as Midnapore were equalled if not outnumbered by famine and pestilence deaths and
+      that disease proved more fatal than the deluge.
+    mainstream_contrast: >
+      The article says no other reports of deaths were recorded, and that in Midnapore the deaths were mainly from
+      sicknesses while the total was unknown. The first saved version already said no other reports of deaths were recorded.
+    baseline_sources:
+      - source_id: "M04"
+        locator: "Section Impact and aftermath, second paragraph"
+      - source_id: "M01"
+        locator: "Section Impacts and aftermath, second paragraph"
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "Printed pp. 127 and 129-132"
+        note: "Pergunnah returns, deaths from falling houses and the Midnapore tables."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "Printed pp. 130-132"
+        note: "The totals mix reported and estimated numbers and omit areas without returns."
+      - source_id: "P01"
+        locator: "Printed p. 126"
+        note: "Immediate losses equalled if not outnumbered, and disease more fatal than the deluge, which supports 'mainly'."
+    verifier_notes: "Stage 5 (2026-12-29): supported. See VERIFICATION_REPORT.md."
+  - id: "C03"
+    core: true
+    statement: >
+      Rs 99,200 is the printed total of an early abstract of repair costs, in fifteen entries, for government and other
+      buildings and estates in one sub-division of the Presidency Division. The superintending engineer wrote that one and
+      a half lakhs would be nearer the mark than a statement's estimate of about a lakh once the detail was obtained; that
+      statement appears to correspond to this abstract. He put the whole division at about Rs 2,50,000. On 29 October 1864 the Government of Bengal's Public Works Department
+      wrote that restoring works and buildings would take at least eight lakhs. It is not a total of the cyclone's
+      damage. The 1866 report gives Rs 14,09,079 for public works and Rs 14,15,110 for salt and its store buildings,
+      records no reliable estimate for shipping in the port or money value for private property, and says it found it
+      impracticable to estimate the total loss of public property. A Howrah police statement, which its own officers
+      and the government's narrative doubted, computed Rs 60,49,831 of property lost in that district alone.
+    mainstream_contrast: >
+      The article says the total damages were Rs 99,200, mostly from dockyard buildings, citing the 1866 report and
+      India Today; India Today reproduces the engineer's page. The first saved version gave the figure in the section on
+      impact; the later revision also puts it in the lead.
+    baseline_sources:
+      - source_id: "M04"
+        locator: "Section Impact and aftermath, third paragraph"
+      - source_id: "M03"
+        locator: "Paragraph on the damage and the dead"
+      - source_id: "M01"
+        locator: "Section Impacts and aftermath, third paragraph"
+      - source_id: "M02"
+        locator: "Image and caption of one page of the collated papers"
+    verification_status: "ai-independently-verified"
+    confidence_tier: "CORROBORATED-SYNTHESIS"
+    supporting_sources:
+      - source_id: "P02"
+        locator: "pp. 120, 125-129, 147-158"
+        note: "Covering letter of 19 October 1864, with the sub-divisions, the one-and-a-half-lakh view and the division total; the table and its abstract."
+      - source_id: "P02"
+        locator: "pp. 118-119"
+        note: "Letter of 29 October 1864 to the Government of India: at least eight lakhs."
+      - source_id: "P02"
+        locator: "pp. 5-6, 165, 168-169"
+        note: "Howrah police statement of property loss and the doubts about it."
+      - source_id: "P01"
+        locator: "Printed pp. 140, 145-150"
+        note: "Salt, public works, shipping, private property and the report's statement on the total."
+    counter_or_nuance_sources:
+      - source_id: "P02"
+        locator: "pp. 150, 157-158"
+        note: "The entries add to 99,400; the asylum figure of about 300 would give 99,200, and also reading Watgunge as 100 would give 99,150."
+      - source_id: "P02"
+        locator: "pp. 14, 119, 126-127 and 147"
+        note: "The Presidency Division figure is Rs 2,00,000 in the 29 October letter and for outlying districts in the narrative; the table is headed 1st Sub-Division, while the engineer's letter describes all its abstract items but the Watgunge house under No. 3."
+      - source_id: "P02"
+        locator: "pp. 5-6, 165, 168-169"
+        note: "The Howrah property total was thought unreliable by the police and the government; the magistrate said it needed the largest possible allowances and might have been higher."
+      - source_id: "P02"
+        locator: "p. 153"
+        note: "The Rs 70,000 entry stands against one row in the table, but the engineer's letter treats it as the estimate for the dock-yard buildings generally (pp. 126-127)."
+    verifier_notes: "Stage 5 (2026-12-29): supported. See VERIFICATION_REPORT.md."
