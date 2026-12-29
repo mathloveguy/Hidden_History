@@ -158,8 +158,24 @@ class BuildManuscriptsTests(unittest.TestCase):
         self.assertIn("Primary Sources", tex)
         self.assertIn("Reference Accounts Examined", tex)
 
+    def test_revision_notice_uses_editor_and_verifier_companies(self) -> None:
+        def render(*editors):
+            meta = dict(SAMPLE_META, ai_provenance={
+                "minor_revision_models": list(editors),
+                "verifier_models": ["Anthropic Claude"],
+            })
+            return build_latex_document(SAMPLE_MD, meta, SAMPLE_SOURCES, "en")
+
+        self.assertIn("own company", render("Claude"))
+        self.assertNotIn("own company", render("OpenAI GPT"))
+        self.assertIn("individual corrections", render("Claude", "Google Gemini"))
+        with self.assertRaisesRegex(ValueError, "company names"):
+            render("Unknown editor")
+
     def test_korean_and_dutch_editions_and_mixed_script_bibliography(self) -> None:
-        meta = dict(SAMPLE_META, slug="sample", ai_provenance={"minor_revision_models": ["example"]})
+        meta = dict(SAMPLE_META, slug="sample", ai_provenance={
+            "minor_revision_models": ["Claude"], "verifier_models": ["Anthropic Claude"]
+        })
         title = "가상 기록 漢字 かな・カナ⑴ ─"
         sources = [{"id": "P01", "title": title}]
         for lang, heading, translation, revision in (
@@ -190,7 +206,9 @@ class BuildManuscriptsTests(unittest.TestCase):
         self.assertIn("Références bibliographiques", tex_fr)
 
     def test_italian_and_fallback_disclose_the_scope_of_review(self) -> None:
-        meta = dict(SAMPLE_META, ai_provenance={"minor_revision_models": ["Example model"]})
+        meta = dict(SAMPLE_META, ai_provenance={
+            "minor_revision_models": ["Claude"], "verifier_models": ["Anthropic Claude"]
+        })
         italian = build_latex_document(SAMPLE_MD, meta, SAMPLE_SOURCES, "it")
         self.assertIn("Fonti e bibliografia", italian)
         self.assertIn("La verifica indipendente ha riguardato il testo inglese", italian)

@@ -74,7 +74,11 @@ python3 scripts/build_reader.py
 
 Open `workspace/reader/index.html` in a modern browser. Keep the folder together when copying it. To rebuild, give the script a fresh destination, such as `python3 scripts/build_reader.py workspace/reader-next`. No server or network connection is needed to read the papers and reports. External source links require a connection.
 
-Search titles, claims and source records, or narrow the list by year and country. Years come from study identifiers. Each marker represents a present-day country associated with a study. Open a study to compare accounts, select a source ID for its locator and inspection notes, or choose **Text & translations** for the manuscript, excerpts and PDF editions.
+To take the collection to another computer, run `python3 scripts/build_reader.py --zip`. Extract `workspace/reader.zip` and open `Hidden-History/index.html`. Both commands require a fresh destination.
+
+Search across study details, claims, source titles and locators, manuscripts, original-language passages, translations and bibliographies. A study must contain every search term, which can appear in different passages. Select a result to see the passage in context. **Previous** and **Next** move between matches in that study. Search ignores Latin accents and preserves vowel signs in other scripts. Review reports, attachments and PDF contents are outside the search.
+
+Filter by country, year or **PDF language**. The paper link opens the selected language edition. Years come from study identifiers. Each marker represents a present-day country associated with a study. Open a study to compare accounts, select a source ID for its locator and inspection notes, or choose **Text & translations** for the manuscript, excerpts and PDF editions.
 
 The [builder](scripts/build_reader.py) validates each public package and stops if a study or claim lacks the `ai-independently-verified` label. It reads research from `projects/` only. **Data** exports the index, claims and source records as JSON. The generated files stay local.
 
@@ -82,7 +86,7 @@ The [builder](scripts/build_reader.py) validates each public package and stops i
 
 Run `python3 scripts/build_catalog.py --check` to compare [PROJECTS.md](PROJECTS.md) with the published metadata, paper files and edition links. To add a study, write its summary under `## Project Summaries` using the existing heading format. Then run `python3 scripts/build_catalog.py --write` and review the diff. This refreshes the index and direct links to manuscripts, sources, claims and verification reports. It keeps the summary prose, existing order and edited region and era labels. Check the generated region and years for new rows before publication.
 
-Use the catalog check alongside the [Stage 6 release checks](WORKFLOW.md#stage-6--promotion-to-projects--catalog-sync). It cannot establish historical accuracy.
+Both catalog commands check that every study country has an [atlas marker](reader/GEOGRAPHY.md). If a new country is missing, rebuild the geography file and review the added coordinates. Use the catalog check alongside the [Stage 6 release checks](WORKFLOW.md#stage-6--promotion-to-projects--catalog-sync). It cannot establish historical accuracy.
 
 ## Review inputs
 
@@ -105,6 +109,8 @@ The tool sorts paths relative to the study and hashes every file in `drafts/` an
 ### Inspect a quotation in context
 
 Run `python3 scripts/check_quotes.py "$study/drafts" --context 100` to show the surrounding 100 characters on each side of each match. For an omission, read the end of one segment and the beginning of the next. The JSON report from `--json` includes the same windows when requested. Keep it private, outside `raw/` and `drafts/`.
+
+When the same wording may occur in different editions, add `--other-files`. The report lists one match per additional file at the exact, normalized or folded level, with each file’s own context if requested. Passages separated by an ellipsis must occur in order in the same file. Extra hits do not count as additional quotations or independent confirmation. The checker still reports only one candidate for a fuzzy match.
 
 Offsets count characters in extracted text, starting at zero and excluding the end position. HTML tags are stripped and JSON strings are joined, so consult the actual page for paragraph boundaries and wording. The tool selects a candidate from the searchable files. Confirm the cited edition, source and location even for an exact hit. A folded match can hide differences in capitalization, punctuation or diacritics. Image-only pages need visual inspection.
 

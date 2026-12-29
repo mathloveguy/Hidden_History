@@ -18,6 +18,10 @@ class CatalogTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.catalog = self.root / "PROJECTS.md"
+        (self.root / "reader").mkdir()
+        (self.root / "reader/geography.json").write_text(
+            '{"countries": {"Modern Country Name": [0, 0]}}', encoding="utf-8"
+        )
         self.project = self.root / "projects/1900-example"
         (self.project / "manuscripts").mkdir(parents=True)
         template = build_catalog.ROOT / "templates/project/meta.yaml"
@@ -85,6 +89,17 @@ class CatalogTests(unittest.TestCase):
                 self.catalog.write_text(bad, encoding="utf-8")
                 self.assertEqual(self.run_catalog("--write"), 1)
                 self.assertEqual(self.catalog.read_text(), bad)
+
+    def test_missing_country_label_blocks_both_modes_and_preserves_catalog(self):
+        self.assertEqual(self.run_catalog("--write"), 0)
+        before = self.catalog.read_text()
+        self.meta["countries_modern"].append("New location")
+        self.write_meta()
+        for option in ("--check", "--write"):
+            self.assertEqual(self.run_catalog(option), 1)
+            self.assertEqual(self.catalog.read_text(), before)
+        with self.assertRaisesRegex(ValueError, "New location.*GEOGRAPHY"):
+            build_catalog.render(self.root, before)
 
     def test_reject_missing_edition_and_unpublished_metadata(self):
         tex = self.project / "manuscripts/1900-example-fr.tex"

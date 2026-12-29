@@ -7,12 +7,15 @@ const countries = [...new Set(studies.flatMap(s => s.meta.countries_modern))].so
 const earliest = studies[0].year, latest = studies.at(-1).year;
 const query = $("query"), country = $("country"), sort = $("sort");
 const from = $("from"), to = $("to"), map = $("map");
-const normalize = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’']/g, "");
-const index = new Map(studies.map(s => [s, normalize([
-  s.year, s.meta.title, s.meta.summary, ...s.meta.countries_modern, ...s.meta.tags,
-  ...s.meta.regions, ...s.claims.flatMap(c => [c.statement, c.mainstream_contrast]),
-  ...s.sources.flatMap(r => [r.title, r.author_or_issuer, r.repository, r.additional_copy?.repository]),
-].join(" "))]));
+const language = $("language");
+const names = new Intl.DisplayNames(["en"],{type:"language"});
+const editions = new Set(studies.flatMap(s => s.meta.languages.manuscripts));
+for (const code of [...editions].sort((a,b) => names.of(a).localeCompare(names.of(b),"en"))) {
+  language.add(new Option(names.of(code), code));
+}
+const index = new Map(studies.map(s => [s, passages(s)]));
+const hits = new Map();
+let terms = [];
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -145,7 +148,7 @@ function percent(year) {
   return 100 * (year-earliest) / Math.max(1,latest-earliest) + "%";
 }
 function clearFilters() {
-  query.value = country.value = "";
+  query.value = country.value = language.value = "";
   from.value = earliest;
   to.value = latest;
   Object.assign(view, {x:0, y:0, scale:1});
@@ -158,14 +161,22 @@ function filter() {
   const [lower, upper] = +from.value <= +to.value ? [from, to] : [to, from];
   lower.setAttribute("aria-label","Earliest study year");
   upper.setAttribute("aria-label","Latest study year");
-  const tokens = normalize(query.value).trim().split(/\s+/);
+  const nextTerms = searchTerms(query.value);
+  if (terms.join(" ") !== nextTerms.join(" ")) {
+    terms = nextTerms;
+    hits.clear();
+    if (terms.length) {
+      for (const s of studies) hits.set(s, searchEntries(index.get(s), terms));
+    }
+  }
   const matches = studies.filter(s => s.year >= +lower.value && s.year <= +upper.value &&
-    tokens.every(term => index.get(s).includes(term)));
+    (!language.value || s.meta.languages.manuscripts.includes(language.value)) &&
+    (!terms.length || hits.get(s).length));
   const selected = matches.filter(s => !country.value || s.meta.countries_modern.includes(country.value));
   if (sort.selectedIndex === 1) selected.reverse();
   if (sort.selectedIndex === 2) selected.sort((a,b) => a.meta.title.localeCompare(b.meta.title,"en"));
   $("count").textContent = selected.length === 1 ? "1 study" : selected.length + " studies";
-  $("reset").hidden = !(country.value || query.value || +lower.value !== earliest || +upper.value !== latest);
+  $("reset").hidden = !(country.value || language.value || query.value || +lower.value !== earliest || +upper.value !== latest);
   $("period").value = lower.value + " – " + upper.value;
   const bar = $("selection").style;
   bar.setProperty("--start", percent(lower.value));
@@ -182,14 +193,21 @@ function filter() {
   const list = $("results");
   list.replaceChildren();
   list.scrollTop = 0;
-  for (const {meta,year} of selected) {
-    const row = link("", "#" + meta.slug, "record");
+  for (const study of selected) {
+    const {meta, year} = study;
+    const found = hits.get(study);
+    const row = link("", found ? resultPath(study, 0) : "#" + meta.slug, "record");
     const place = node("span", null, "place");
     const places = meta.countries_modern;
     const extra = places.length > 1 ? " +" + (places.length - 1) : "";
     place.title = places.join(", ");
     place.append(node("b", year), node("span", (country.value || places[0]) + extra));
     row.append(place, node("span", meta.title, "name"));
+    if (found) {
+      const excerpt = node("span",null,"preview");
+      excerpt.append(node("b",found[0].label), markedText(found[0].text,terms,true));
+      row.append(excerpt);
+    }
     row.onmouseenter = row.onfocus = () => highlight(meta.countries_modern);
     row.onmouseleave = row.onblur = () => highlight([]);
     list.append(row);
@@ -242,6 +260,7 @@ function comparison(study) {
   const byID = new Map(study.sources.map(s => [s.id, s]));
   for (const claim of study.claims) {
     const row = node("section",null,"claim");
+    row.dataset.claim = claim.id;
     const left = node("div"), right = node("div");
     left.append(node("h2","Reference account"),node("p",claim.mainstream_contrast));
     right.append(node("h2","Study’s assessment"),node("p",claim.statement));
@@ -277,6 +296,7 @@ function bibliography(study) {
   list.append(link("Read the annotated bibliography →","#"+study.meta.slug+"/notes","visit"));
   for (const s of study.sources) {
     const b = button("", () => showSource(s));
+    b.dataset.source = s.id;
     const desc = node("span",s.title);
     desc.append(node("small",[s.repository,s.date].filter(Boolean).join(" · ")));
     b.append(node("b",s.id),desc,node("span","→"));
@@ -318,8 +338,10 @@ function renderStudy(study, page) {
   const pdf = code => files[meta.slug + "-" + code + ".pdf"];
   const toolbar = node("div",null,"toolbar");
   const links = node("div",null,"links");
-  links.append(link("Paper (PDF) ↗",pdf("en")),link("Review →",base+"/review"));
-  toolbar.append(link("← All studies","#atlas"),links);
+  const code = meta.languages.manuscripts.includes(language.value) ? language.value : "en";
+  const paper = language.value ? names.of(code) + " PDF ↗" : "Paper (PDF) ↗";
+  links.append(link(paper,pdf(code)),link("Review →",base+"/review"));
+  toolbar.append(link(terms.length ? "← Results" : "← All studies","#atlas"),links);
   const line = node("div",null,"byline");
   line.append(node("span",meta.verification_status,"status"),node("span",meta.confidence_tier,"tier"));
   line.append(node("span",meta.countries_modern.join(" · "), "countries"));
@@ -339,7 +361,6 @@ function renderStudy(study, page) {
   else if (page === "review") root.append(documentView(meta.slug+"-review"));
   else {
     const box = node("div", null,"downloads");
-    const names = new Intl.DisplayNames(["en"],{type:"language"});
     for (const lang of meta.languages.manuscripts) box.append(link(names.of(lang)+" PDF ↗",pdf(lang)));
     for (const [key,label] of [["text","Manuscript"],...excerpts.map(e => [e.id,e.file.replace(/\.md$/,"")])]) {
       const a = link(label,base+"/"+key);
@@ -359,8 +380,56 @@ function renderStudy(study, page) {
   }
 }
 
+// Only the document and result position go into the fragment. Opening this
+// link without a search still opens the right document.
+function resultPath(study, n) {
+  return "#" + study.meta.slug + "/" + hits.get(study)[n].page + "/hit-" + (n+1);
+}
+
+function focusResult(study, page, marker) {
+  const results = hits.get(study);
+  const n = Number(/^hit-(\d+)$/.exec(marker)?.[1]) - 1;
+  const hit = results?.[n];
+  if (!hit || hit.page !== page) return;
+  const root = $("reader");
+  const target = root.querySelector(hit.target);
+  if (!target) return;
+  const bar = node("nav",null,"findbar");
+  bar.setAttribute("aria-label","Search within this study");
+  const previous = (n+results.length-1) % results.length;
+  const next = (n+1) % results.length;
+  bar.append(node("span",study.year + " · " + hit.label + " · " + (n+1) + " of " + results.length));
+  if (results.length > 1) {
+    const controls = node("div",null,"links");
+    controls.append(link("Previous",resultPath(study,previous)),link("Next",resultPath(study,next)));
+    bar.append(controls);
+  }
+  const toolbar = root.querySelector(".toolbar");
+  toolbar.classList.add("with-results");
+  toolbar.append(bar);
+  target.classList.add("match");
+  const walker = document.createTreeWalker(target,NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) {
+    const text = walker.currentNode;
+    const key = fold(text.data);
+    if (terms.some(t => key.includes(t))) textNodes.push(text);
+  }
+  for (const text of textNodes) text.replaceWith(markedText(text.data,terms));
+  // Summaries, shelf marks and other metadata may be outside the visible label.
+  if (!textNodes.length) {
+    const context = node("span",null,"preview");
+    context.append(markedText(hit.text,terms,true));
+    if (target.matches("h1")) target.after(context);
+    else target.append(context);
+  }
+  if (!target.matches("button,a")) target.tabIndex = -1;
+  target.focus({preventScroll:true});
+  (target.querySelector("mark") || target).scrollIntoView({block:"center",inline:"nearest"});
+}
+
 function navigate() {
-  const [id, page = "claims"] = location.hash.slice(1).split("/");
+  const [id, page = "claims", marker] = location.hash.slice(1).split("/");
   const study = studies.find(s => s.meta.slug === id);
   const main = $("reader");
   if ($("drawer").open) $("drawer").close();
@@ -377,17 +446,19 @@ function navigate() {
     const intro = node("article",null,"article");
     intro.append(node("h2","Reading the atlas"),
       node("p","The timeline uses each study’s index year. The paper may cover a longer period. Select a marker or choose a present-day country to filter all studies associated with it. A study can be listed under several countries."),
-      node("p","The map uses Natural Earth label points, not event locations or historical borders. Zoom and drag to separate nearby markers. Data downloads the complete study index, claims and source records in JSON format."),
+      node("p","Search covers the study details, claims, source titles and locators, manuscripts, parallel texts and bibliographies. Terms can appear in different passages. Results open at a match. The PDF language filter selects studies with that edition and changes the paper link. PDF contents, review reports and attachments are outside the search."),
+      node("p","The map uses Natural Earth label points for browsing. Zoom and drag to separate nearby markers. Data downloads the complete study index, claims and source records in JSON format."),
       node("p","Research and independent review were conducted by AI. No human has verified these findings. Consult the linked records and the review for the limits of each claim."));
     main.append(toolbar,intro,documentView("method"));
   }
   if (location.hash) (main.hidden ? $("count") : main).focus({preventScroll:true});
   window.scrollTo(0,0);
+  if (study && marker) focusResult(study,page,marker);
 }
 
 makeMap();
 makeTimeline();
-query.oninput = country.onchange = sort.onchange = filter;
+query.oninput = country.onchange = language.onchange = sort.onchange = filter;
 $("reset").onclick = clearFilters;
 $("drawer").onclick = event => {
   const box = event.currentTarget.getBoundingClientRect();

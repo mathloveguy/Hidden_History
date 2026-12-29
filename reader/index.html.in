@@ -8,6 +8,7 @@
   <title>Hidden History</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <script defer src="search.js"></script>
   <script defer src="atlas.js"></script>
 </head>
 <body>
@@ -42,7 +43,10 @@
       </div>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
-        <input type="search" id="query" placeholder="Search studies" aria-label="Search studies, claims and sources">
+        <input type="search" id="query" placeholder="Search studies and passages" aria-label="Search studies, claims, sources and passages">
+      </label>
+      <label class="edition">PDF language
+        <span class="selector"><select id="language"><option value="">All languages</option></select></span>
       </label>
       <div id="results"></div>
     </section>

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import re
 import sys
@@ -106,6 +107,13 @@ def read_summaries(section: str) -> dict[str, tuple[str, str]]:
     return summaries
 
 
+def check_map_coverage(countries, geography):
+    """Catch new study locations before writing a catalog the atlas cannot open."""
+    missing = sorted(set(countries).difference(geography["countries"]))
+    if missing:
+        raise ValueError(f"Refresh the map for {missing}. See reader/GEOGRAPHY.md")
+
+
 def render(root: Path, original: str) -> str:
     prefix, marker, section = original.partition(SUMMARY_SECTION)
     header, separator, table = prefix.partition(TABLE_SEPARATOR)
@@ -126,6 +134,10 @@ def render(root: Path, original: str) -> str:
     for slug in projects:
         if slug not in summaries:
             raise ValueError(f"{slug}: missing hand-written summary")
+    geography = json.loads((root / "reader/geography.json").read_text(encoding="utf-8"))
+    check_map_coverage(
+        (name for meta in projects.values() for name in meta["countries_modern"]), geography
+    )
 
     index, descriptions = [], {}
     # Append missing rows in summary order. The two existing orders are independent.

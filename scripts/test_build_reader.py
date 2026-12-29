@@ -4,11 +4,31 @@ from pathlib import Path
 import json
 from tempfile import TemporaryDirectory
 import unittest
+from zipfile import ZipFile
 
 import build_reader as reader
 
 
 class ReaderTests(unittest.TestCase):
+    def test_zip_preserves_relative_links_without_neighboring_files(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            site = base / "site"
+            (site / "files").mkdir(parents=True)
+            (site / "files/study.pdf").write_bytes(b"paper")
+            (site / "index.html").write_text("files/study.pdf", encoding="utf-8")
+            (base / "private.txt").write_text("private", encoding="utf-8")
+            archive = base / "reader.zip"
+            reader.pack(site, archive)
+            with ZipFile(archive) as bundle:
+                self.assertEqual(bundle.namelist(), [
+                    "Hidden-History/files/study.pdf", "Hidden-History/index.html"
+                ])
+                target = bundle.read("Hidden-History/index.html").decode()
+                self.assertEqual(bundle.read("Hidden-History/" + target), b"paper")
+            with self.assertRaises(FileExistsError):
+                reader.pack(site, archive)
+
     def test_data_cannot_end_script(self):
         data = {"title": "</script>海"}
         encoded = reader.serialize(data)

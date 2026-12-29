@@ -8,11 +8,12 @@ import re
 import shutil
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import yaml
 from markdown_it import MarkdownIt
 
-from build_catalog import read_project
+from build_catalog import check_map_coverage, read_project
 from validate_project import validate_project
 
 
@@ -119,9 +120,7 @@ def build(out):
         result = validate_project(folder, mode="published")
         if not result.ok:
             raise ValueError(f"{folder.name}: {'; '.join(result.errors)}")
-        unknown = set(meta["countries_modern"]) - geo["countries"].keys()
-        if unknown:
-            raise ValueError(f"Refresh the map for {sorted(unknown)}. See reader/GEOGRAPHY.md")
+        check_map_coverage(meta["countries_modern"], geo)
         doc, html = study_content(folder, meta, out)
         studies.append(doc)
         pages.extend(html)
@@ -139,7 +138,7 @@ def build(out):
     })
     (out / "studies.json").write_text(data + "\n", encoding="utf-8")
     shutil.copyfile(ROOT / "LICENSE", out / "LICENSE.txt")
-    for name in ("style.css", "atlas.js"):
+    for name in ("style.css", "search.js", "atlas.js"):
         shutil.copyfile(ASSETS / name, out / name)
     template = (ASSETS / "index.html.in").read_text(encoding="utf-8")
     insert = {"STUDIES": data, "GEOGRAPHY": serialize(geo), "PAGES": "\n".join(pages)}
@@ -148,20 +147,44 @@ def build(out):
     return len(studies)
 
 
+def pack(reader, archive):
+    """Package a fresh build, independent of file dates and OS metadata."""
+    with ZipFile(archive, "x") as bundle:
+        for path in sorted(reader.rglob("*")):
+            if path.is_file():
+                name = "Hidden-History/" + path.relative_to(reader).as_posix()
+                entry = ZipInfo(name)
+                entry.create_system = 3
+                entry.external_attr = 0o100644 << 16
+                bundle.writestr(entry, local_file(reader, path).read_bytes(), ZIP_DEFLATED)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", nargs="?", type=Path, default=ROOT / "workspace/reader")
+    parser.add_argument("output", nargs="?", type=Path, help="Fresh folder or ZIP file")
+    parser.add_argument("--zip", action="store_true", help="Create a portable ZIP instead of a folder")
     args = parser.parse_args()
-    dest = args.output.resolve()
-    if dest.exists():
-        parser.error(f"Choose a fresh output directory to avoid stale files: {dest}")
+    default = ROOT / "workspace" / ("reader.zip" if args.zip else "reader")
+    dest = (args.output or default).absolute()
+    if dest.exists() or dest.is_symlink():
+        parser.error(f"Choose a fresh output path to avoid stale files: {dest}")
+    if args.zip != (dest.suffix.lower() == ".zip"):
+        parser.error("Use --zip with a .zip output path, or choose a folder name")
     dest.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=dest.parent) as scratch:
         out = Path(scratch) / "reader"
         out.mkdir()
         count = build(out)
-        out.rename(dest)
-    print(f"{count} studies. Open {dest / 'index.html'}")
+        if args.zip:
+            archive = Path(scratch) / "reader.zip"
+            pack(out, archive)
+            archive.rename(dest)
+        else:
+            out.rename(dest)
+    if args.zip:
+        print(f"{count} studies. Extract {dest} and open Hidden-History/index.html")
+    else:
+        print(f"{count} studies. Open {dest / 'index.html'}")
 
 
 if __name__ == "__main__":

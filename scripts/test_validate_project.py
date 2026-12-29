@@ -1013,6 +1013,8 @@ Valid citation with parenthetical: [P01] (fol. 1r) and `[M01]`.
             ("meta.yaml", ("languages", "primary_sources"), [None]),
             ("meta.yaml", ("languages", "manuscripts"), ["en", False]),
             ("meta.yaml", ("ai_provenance", "verifier_models"), [{"name": "Claude"}]),
+            ("meta.yaml", ("ai_provenance", "minor_revision_models"), "Claude"),
+            ("meta.yaml", ("ai_provenance", "minor_revision_models"), ["Unnamed editor"]),
             ("sources.yaml", ("sources",), 1),
             ("sources.yaml", ("sources", 0, "tier"), {"tier": 1}),
             ("sources.yaml", ("sources", 0, "canonical_url"), ["https://example.org/treaty"]),

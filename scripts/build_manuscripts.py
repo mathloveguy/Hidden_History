@@ -36,7 +36,12 @@ from typing import Any
 
 import yaml
 
-# Added to the declaration when meta.yaml records ai_provenance.minor_revision_models.
+if __package__:
+    from .validate_project import revision_scope
+else:
+    from validate_project import revision_scope
+
+# Maintainer exception for a verifier and minor editor from the same company.
 MINOR_REVISION_NOTES: dict[str, str] = {
     "ko": "검토자가 요청한 경미한 수정은 검토자와 같은 회사의 모델이 반영했다. "
           "해당 검토자만 수정 내용을 다시 확인했으며 다른 회사의 추가 검토는 없었다.",
@@ -1434,9 +1439,16 @@ def build_latex_document(
             "Do not rely on this copy as an independently verified edition."
         )
         translation = "This is an AI translation of the English manuscript." if lang != "en" else ""
-    elif provenance.get("minor_revision_models"):
-        # Maintainer exception (WORKFLOW.md Stage 5): disclose fixes that had no cross-company check.
-        decl_body += " " + MINOR_REVISION_NOTES.get(lang, MINOR_REVISION_NOTES["en"])
+    else:
+        scope = revision_scope(provenance)
+        if scope == "same":
+            decl_body += " " + MINOR_REVISION_NOTES.get(lang, MINOR_REVISION_NOTES["en"])
+        elif scope == "mixed":
+            # Lists of models do not identify which company reviewed each edit.
+            decl_body += (
+                " The minor editors and reviewers include models from the same company."
+                " Consult the change log for the review of individual corrections."
+            )
     decl_body_tex = wrap_scripts_in_plain(decl_body, lang)
     decl_trans_tex = wrap_scripts_in_plain(translation, lang) if translation else ""
 
@@ -1674,7 +1686,11 @@ def process_project(
     for lang, path in targets.items():
         tex_path = ms_dir / f"{slug}-{lang}.tex"
         if not from_tex:
-            tex_content = build_latex_document(path.read_text(encoding="utf-8"), meta, sources, lang)
+            try:
+                tex_content = build_latex_document(path.read_text(encoding="utf-8"), meta, sources, lang)
+            except ValueError as exc:
+                print(f"ERROR: Cannot typeset {path}: {exc}", file=sys.stderr)
+                return built, errors + 1
         if tex_only:
             tex_path.write_text(tex_content, encoding="utf-8")
             print(f"TEX: {tex_path}")

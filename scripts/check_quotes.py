@@ -19,6 +19,7 @@ Match levels:
 
 Advisory mode exits 0 by default; pass --strict to exit 1 on FUZZY/UNMATCHED.
 Use --context N to inspect both sides of each hit in the extracted text.
+Use --other-files to compare matching text across files before assigning a source.
 """
 
 from __future__ import annotations
@@ -36,7 +37,7 @@ from pathlib import Path
 import re
 import sys
 import unicodedata
-from typing import Any
+from typing import Any, Iterator
 
 import yaml
 
@@ -45,7 +46,6 @@ HTML_XML_EXTS = {".html", ".xml"}
 IGNORED_RAW_FILENAMES = {"sha256sums.txt"}
 
 STATUS_ORDER = ["EXACT", "NORMALIZED", "FOLDED", "FUZZY", "UNMATCHED"]
-STATUS_RANK = {name: idx for idx, name in enumerate(STATUS_ORDER)}
 
 FENCE_OPEN_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})(.*)$")
 INLINE_CODE_RE = re.compile(r"(`+)(?!`)(.+?)(?<!`)\1")
@@ -407,6 +407,7 @@ class MatchResult:
     note: str | None = None
     locations: list[str] = field(default_factory=list)
     context: list[dict[str, Any]] = field(default_factory=list)
+    other_files: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -421,6 +422,7 @@ class MatchResult:
             "diff_hint": self.diff_hint,
             "note": self.note,
             **({"context": self.context} if self.context else {}),
+            **({"other_files": self.other_files} if self.other_files else {}),
         }
 
 
@@ -1121,45 +1123,83 @@ def format_diff_hint(raw_folded: str, quote_folded: str, max_items: int = 5) -> 
     return "; ".join(hints)
 
 
-def _find_exact_or_folded_in_doc(
-    doc: RawDoc,
-    q_exact: str,
-    q_norm: str,
-    q_folded: str,
-    min_pos: int = 0,
-) -> tuple[str, int, int, str] | None:
-    """Return (status, exact_start, exact_end, snippet) if matched in doc."""
-    idx = doc.exact.find(q_exact, min_pos)
-    if idx != -1:
-        end = idx + len(q_exact)
-        snippet = re.sub(r"\s+", " ", doc.exact[idx:end]).strip()
-        return ("EXACT", idx, end, snippet[:240] + ("..." if len(snippet) > 240 else ""))
+@dataclass
+class _TextHit:
+    doc: RawDoc
+    status: str
+    spans: list[tuple[int, int]]
+    note: str | None = None
 
-    if q_norm:
-        pos = 0
+
+def _ordered_spans(doc: RawDoc, forms: list[tuple[str, str, str]], level: int) -> list[tuple[int, int]]:
+    """Find the whole chain at one level, with non-overlapping original offsets."""
+    text = (doc.exact, doc.norm, doc.folded)[level]
+    cursor = 0
+    spans = []
+    for segment in forms:
+        needle = segment[level]
+        if not needle:
+            return []
         while True:
-            idx = doc.norm.find(q_norm, pos)
-            if idx == -1:
+            offset = text.find(needle, cursor)
+            if offset < 0:
+                return []
+            end = offset + len(needle)
+            span = ((offset, end) if level == 0 else
+                    doc.map_span_to_exact("norm" if level == 1 else "folded", offset, end))
+            # A single ligature may expand to several characters during folding.
+            if not spans or span[0] >= spans[-1][1]:
+                spans.append(span)
+                cursor = end
                 break
-            end_idx = idx + len(q_norm)
-            raw_s, raw_e = doc.map_span_to_exact("norm", idx, end_idx)
-            if raw_s >= min_pos:
-                return ("NORMALIZED", raw_s, raw_e, _slice_exact_snippet(doc, raw_s, raw_e))
-            pos = idx + 1
+            cursor = offset + 1
+    return spans
 
-    if q_folded:
-        pos = 0
-        while True:
-            idx = doc.folded.find(q_folded, pos)
-            if idx == -1:
-                break
-            end_idx = idx + len(q_folded)
-            raw_s, raw_e = doc.map_span_to_exact("folded", idx, end_idx)
-            if raw_s >= min_pos:
-                return ("FOLDED", raw_s, raw_e, _slice_exact_snippet(doc, raw_s, raw_e))
-            pos = idx + 1
 
-    return None
+def _text_hits(
+    forms: tuple[str, str, str], docs: list[RawDoc], index: CorpusIndex | None
+) -> Iterator[_TextHit]:
+    """One hit per file. Prefer continuous passages, then ordered segments."""
+    candidates = _exact_candidate_doc_indices(forms[2].split(), docs, index)
+    found = set()
+    for level, status in enumerate(STATUS_ORDER[:3]):
+        for di in candidates:
+            if di in found:
+                continue
+            spans = _ordered_spans(docs[di], [forms], level)
+            if spans:
+                found.add(di)
+                yield _TextHit(docs[di], status, spans)
+
+    if len(found) == len(docs) or not ELLIPSIS_SPLIT_RE.search(forms[0]):
+        return
+    parts = [s.strip() for s in ELLIPSIS_SPLIT_RE.split(forms[0]) if fold_text(s)]
+    if len(parts) < 2:
+        return
+    segments = [(part, normalize_text(part), fold_text(part)) for part in parts]
+    remaining = set(range(len(docs))) - found
+    for _, _, folded in segments:
+        words = folded.split()
+        if index is not None and len(words) >= 3:
+            remaining.intersection_update(_exact_candidate_doc_indices(words, docs, index))
+            if not remaining:
+                return
+
+    # Search the entire sequence at each strength. A verbatim repeat near
+    # the end must not hide an earlier, complete normalized sequence.
+    for level, status in enumerate(STATUS_ORDER[:3]):
+        for di in sorted(remaining):
+            spans = _ordered_spans(docs[di], segments, level)
+            if not spans:
+                continue
+            remaining.remove(di)
+            gap = max(b[0] - a[1] for a, b in zip(spans, spans[1:]))
+            note = f"Matched all {len(segments)} ellipsis-separated segments in order."
+            if gap > 2000:
+                note += f" (WARNING: max gap {gap} chars between segments — verify continuity)"
+            elif gap > 500:
+                note += f" (max gap: {gap} chars)"
+            yield _TextHit(docs[di], status, spans, note)
 
 
 def _seed_positions_for_text(
@@ -1764,12 +1804,16 @@ def match_quote_text(
     index: CorpusIndex | None = None,
     *,
     spans: list[tuple[int, int]] | None = None,
+    alternatives: list[_TextHit] | None = None,
 ) -> tuple[str, str | None, float | None, str | None, str | None, str | None]:
     """Match a single quote string against raw docs.
 
     Returns (status, matched_file, similarity, matched_snippet, diff_hint, note).
     If supplied, spans receives half-open offsets for the winning hit only.
+    alternatives collects other files with exact, normalized or folded matches.
     """
+    if alternatives is not None:
+        alternatives.clear()
     if spans is None:
         spans = []
     else:
@@ -1782,106 +1826,14 @@ def match_quote_text(
     if not docs or not q_folded:
         return ("UNMATCHED", None, None, None, None, UNMATCHED_NOTE)
 
-    q_words = q_folded.split(" ")
-    exact_cand_indices = _exact_candidate_doc_indices(q_words, docs, index)
-
-    # Tier 1: EXACT across candidate docs first (so an EXACT hit in doc2 beats FOLDED in doc1).
-    for di in exact_cand_indices:
-        doc = docs[di]
-        idx = doc.exact.find(q_exact)
-        if idx != -1:
-            spans.append((idx, idx + len(q_exact)))
-            snippet = re.sub(r"\s+", " ", doc.exact[idx : idx + len(q_exact)]).strip()
-            return ("EXACT", doc.rel_path, 1.0, snippet[:240], None, None)
-
-    # Tier 2: NORMALIZED across candidate docs.
-    if q_norm:
-        for di in exact_cand_indices:
-            doc = docs[di]
-            idx = doc.norm.find(q_norm)
-            if idx != -1:
-                spans.append(doc.map_span_to_exact("norm", idx, idx + len(q_norm)))
-                snippet = _slice_exact_snippet(doc, *spans[0])
-                return ("NORMALIZED", doc.rel_path, 1.0, snippet, None, None)
-
-    # Tier 3: FOLDED across candidate docs (word boundaries preserved).
-    for di in exact_cand_indices:
-        doc = docs[di]
-        idx = doc.folded.find(q_folded)
-        if idx != -1:
-            spans.append(doc.map_span_to_exact("folded", idx, idx + len(q_folded)))
-            snippet = _slice_exact_snippet(doc, *spans[0])
-            return ("FOLDED", doc.rel_path, 1.0, snippet, None, None)
-
-    # Ellipsis-segmented fallback: match EVERY non-empty segment in order inside one doc.
-    # Never silently drop short segments (such as numbers like "999").
-    segments = [s.strip() for s in ELLIPSIS_SPLIT_RE.split(q_exact) if fold_text(s)]
-    if len(segments) >= 2:
-        seg_prepped = [
-            (seg, normalize_text(seg), fold_text(seg)) for seg in segments
-        ]
-        if index is not None:
-            seg_doc_set: set[int] | None = None
-            for _seg, _sn, sf in seg_prepped:
-                sw = sf.split(" ") if sf else []
-                if len(sw) >= 3:
-                    cur = set(_exact_candidate_doc_indices(sw, docs, index))
-                    seg_doc_set = cur if seg_doc_set is None else (seg_doc_set & cur)
-                    if not seg_doc_set:
-                        break
-            seg_indices = sorted(seg_doc_set) if seg_doc_set is not None else list(range(len(docs)))
-        else:
-            seg_indices = list(range(len(docs)))
-
-        best_seg_rank = len(STATUS_ORDER)
-        best_seg_hit: tuple[str, str, str, str] | None = None
-        for di in seg_indices:
-            doc = docs[di]
-            segment_spans = []
-            cur_pos = 0
-            worst = "EXACT"
-            first_snippet = ""
-            max_gap = 0
-            prev_end: int | None = None
-            ok = True
-            for seg, seg_norm, seg_folded in seg_prepped:
-                seg_hit = _find_exact_or_folded_in_doc(
-                    doc,
-                    seg,
-                    seg_norm,
-                    seg_folded,
-                    min_pos=cur_pos,
-                )
-                if seg_hit is None:
-                    ok = False
-                    break
-                s_status, s_start, s_end, s_snip = seg_hit
-                segment_spans.append((s_start, s_end))
-                if prev_end is not None:
-                    max_gap = max(max_gap, s_start - prev_end)
-                prev_end = s_end
-                if not first_snippet:
-                    first_snippet = s_snip
-                if STATUS_RANK[s_status] > STATUS_RANK[worst]:
-                    worst = s_status
-                cur_pos = s_end
-            if ok and STATUS_RANK[worst] < best_seg_rank:
-                spans[:] = segment_spans
-                best_seg_rank = STATUS_RANK[worst]
-                gap_note = f" (max gap: {max_gap} chars)" if max_gap > 500 else ""
-                if max_gap > 2000:
-                    gap_note = (
-                        f" (WARNING: max gap {max_gap} chars between segments — verify continuity)"
-                    )
-                best_seg_hit = (
-                    worst,
-                    doc.rel_path,
-                    first_snippet,
-                    f"Matched all {len(segments)} ellipsis-separated segments in order{gap_note}.",
-                )
-        if best_seg_hit is not None:
-            status, rel_path, snippet, note = best_seg_hit
-            return (status, rel_path, 1.0, snippet, None, note)
+    hits = _text_hits((q_exact, q_norm, q_folded), docs, index)
+    first = next(hits, None)
+    if first:
+        spans.extend(first.spans)
+        if alternatives is not None:
+            alternatives.extend(hits)
+        snippet = _slice_exact_snippet(first.doc, *spans[0])
+        return (first.status, first.doc.rel_path, 1.0, snippet, None, first.note)
 
     # Space-insensitive compact match: word boundaries differ, so report as FUZZY
     # with an explicit diff hint rather than hiding edits inside FOLDED.
@@ -1942,6 +1894,7 @@ def check_draft_dir(
     raw_subdirs: list[str] | None = None,
     max_file_mb: float | None = None,
     context: int = 0,
+    other_files: bool = False,
 ) -> dict[str, Any]:
     if context < 0:
         raise ValueError("Context length must be nonnegative")
@@ -1962,8 +1915,10 @@ def check_draft_dir(
         key = occ.text.strip()
         if key not in cache:
             spans: list[tuple[int, int]] = []
+            alternatives: list[_TextHit] = []
             status, path, sim, snippet, hint, note = match_quote_text(
-                key, docs, threshold=threshold, index=index, spans=spans
+                key, docs, threshold=threshold, index=index, spans=spans,
+                alternatives=alternatives if other_files else None,
             )
             windows = []
             if context and path is not None:
@@ -1973,6 +1928,11 @@ def check_draft_dir(
                 matched_file=path, similarity=sim, matched_snippet=snippet,
                 diff_hint=hint, note=note, context=windows,
             )
+            for hit in alternatives:
+                item = {"matched_file": hit.doc.rel_path, "status": hit.status, "note": hit.note}
+                if context:
+                    item["context"] = [_context_window(hit.doc.exact, a, b, context) for a, b in hit.spans]
+                cache[key].other_files.append(item)
         return cache[key]
 
     # Suppress nested inline quotes only inside matched blockquotes.
@@ -2004,6 +1964,8 @@ def check_draft_dir(
     }
     if context:
         settings["context"] = context
+    if other_files:
+        settings["other_files"] = True
     if raw_subdirs:
         settings["raw_subdirs"] = list(raw_subdirs)
     if max_file_mb is not None:
@@ -2026,6 +1988,15 @@ def check_draft_dir(
 def _short(text: str, limit: int = 88) -> str:
     flat = re.sub(r"\s+", " ", text).strip()
     return flat if len(flat) <= limit else flat[: limit - 3] + "..."
+
+
+def _print_windows(windows: list[dict[str, Any]]) -> None:
+    for window in windows:
+        start, end = window["start"], window["end"]
+        display = " | ".join(json.dumps(window[field], ensure_ascii=False)
+                             for field in ("before", "match", "after"))
+        suffix = " (middle of match shortened)" if window["truncated"] else ""
+        print(f"             text [{start}:{end}] {display}{suffix}")
 
 
 def print_report(report: dict[str, Any]) -> None:
@@ -2061,12 +2032,11 @@ def print_report(report: dict[str, Any]) -> None:
             if item["note"]:
                 print(f"             note: {item['note']}")
 
-        for window in item.get("context", []):
-            start, end = window["start"], window["end"]
-            display = " | ".join(json.dumps(window[field], ensure_ascii=False)
-                                 for field in ("before", "match", "after"))
-            suffix = " (middle of match shortened)" if window["truncated"] else ""
-            print(f"             text [{start}:{end}] {display}{suffix}")
+        _print_windows(item.get("context", []))
+        for other in item.get("other_files", []):
+            note = f" | {other['note']}" if other["note"] else ""
+            print(f"             also [{other['status']}] {other['matched_file']}{note}")
+            _print_windows(other.get("context", []))
 
     counts = report["counts"]
     print(
@@ -2133,6 +2103,10 @@ def main(argv: list[str] | None = None) -> int:
         help="Show N extracted characters before and after each matching span (default 0).",
     )
     parser.add_argument(
+        "--other-files", action="store_true",
+        help="List one exact, normalized or folded hit per additional matching file.",
+    )
+    parser.add_argument(
         "--strict",
         action="store_true",
         help="Exit 1 if any quote is FUZZY or UNMATCHED (default exits 0 in advisory mode).",
@@ -2179,6 +2153,7 @@ def main(argv: list[str] | None = None) -> int:
                 raw_subdirs=args.raw_subdirs,
                 max_file_mb=args.max_file_mb,
                 context=args.context,
+                other_files=args.other_files,
             )
         except (ValueError, FileNotFoundError) as exc:
             print(f"Error: {exc}", file=sys.stderr)

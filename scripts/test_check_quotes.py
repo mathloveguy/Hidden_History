@@ -34,6 +34,52 @@ class CheckQuotesTests(unittest.TestCase):
     def tearDown(self) -> None:
         shutil.rmtree(self.tmpdir)
 
+    def test_other_files_preserve_their_own_context_and_status(self) -> None:
+        quote = "Le traité signé ce matin"
+        for name, body in [
+            ("a.txt", "A. Le traite signe ce matin, sauf avis."),
+            ("b.txt", f"B. {quote}."),
+            ("c.txt", f"C. {quote}. {quote}."),
+            ("d.txt", "D. Le traité  signé ce matin, selon les cas."),
+            ("e.txt", "E. Le traité signé hier matin."),
+        ]:
+            (self.raw_dir / name).write_text(body, encoding="utf-8")
+        (self.draft_dir / "manuscripts" / "en.md").write_text(f'"{quote}"', encoding="utf-8")
+        out = io.StringIO()
+        path = self.tmpdir / "review.json"
+        with redirect_stdout(out):
+            rc = cli_main([str(self.draft_dir), "--context", "16", "--other-files",
+                           "--strict", "--json", str(path)])
+        self.assertEqual(rc, 0)
+        report = json.loads(path.read_text(encoding="utf-8"))["reports"][0]
+        self.assertEqual(report["counts"]["EXACT"], 1)
+        item, = report["quotes"]
+        self.assertEqual(item["matched_file"], "b.txt")
+        others = item["other_files"]
+        self.assertEqual([(h["matched_file"], h["status"]) for h in others],
+                         [("c.txt", "EXACT"), ("d.txt", "NORMALIZED"), ("a.txt", "FOLDED")])
+        self.assertEqual(others[-1]["context"][0]["after"], ", sauf avis.")
+        self.assertIn("also [FOLDED] a.txt", out.getvalue())
+        self.assertIn("selon les cas", out.getvalue())
+
+    def test_late_repeat_does_not_hide_an_earlier_complete_sequence(self) -> None:
+        (self.draft_dir / "manuscripts" / "en.md").write_text(
+            '"The notice applies [...] until revoked."', encoding="utf-8")
+        (self.raw_dir / "a.txt").write_text(
+            "The  notice applies except on appeal until revoked. Later: The notice applies.",
+            encoding="utf-8")
+        (self.raw_dir / "b.txt").write_text(
+            "The notice applies unless withdrawn until revoked.", encoding="utf-8")
+        report = check_draft_dir(self.draft_dir, self.raw_dir, context=20, other_files=True)
+        item, = report["quotes"]
+        self.assertEqual((item["matched_file"], item["status"]), ("b.txt", "EXACT"))
+        alt, = item["other_files"]
+        self.assertEqual(alt["status"], "NORMALIZED")
+        first, last = alt["context"]
+        self.assertEqual(first["start"], 0)
+        self.assertIn("except on appeal", last["before"])
+        self.assertIn("ellipsis-separated", alt["note"])
+
     def test_context_reports_each_omission_boundary(self) -> None:
         raw = "§1. The rule applies, except on appeal, until revoked. §2"
         (self.raw_dir / "doc.txt").write_text(raw, encoding="utf-8")

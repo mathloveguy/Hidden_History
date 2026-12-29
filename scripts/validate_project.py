@@ -309,6 +309,25 @@ def infer_company(model_str: str) -> str | None:
     return None
 
 
+def revision_scope(provenance: dict) -> str:
+    """Classify the company relationship for a published minor-revision notice."""
+    editors = provenance.get("minor_revision_models", [])
+    if not is_string_list(editors):
+        raise ValueError("minor_revision_models must be a list of model names")
+    if not editors:
+        return "none"
+    reviewers = provenance.get("verifier_models")
+    if not is_string_list(reviewers) or not reviewers:
+        raise ValueError("Minor revisions need named verifier_models for the publication notice")
+    edited = {infer_company(name) for name in editors}
+    reviewed = {infer_company(name) for name in reviewers}
+    if None in edited or None in reviewed:
+        raise ValueError("Include company names in minor_revision_models and verifier_models")
+    if edited.isdisjoint(reviewed):
+        return "separate"
+    return "same" if len(edited | reviewed) == 1 else "mixed"
+
+
 def load_yaml(path: Path, result: ValidationResult) -> Any | None:
     if not path.exists():
         result.error(f"Missing required file: {path.name}")
@@ -436,6 +455,13 @@ def validate_meta(
     else:
         drafting = prov.get("drafting_models")
         verifiers = prov.get("verifier_models")
+        if mode == "published":
+            try:
+                revision_scope(prov)
+            except ValueError as exc:
+                result.error(f"meta.yaml ai_provenance: {exc}")
+        elif not is_string_list(prov.get("minor_revision_models", [])):
+            result.error("meta.yaml ai_provenance.minor_revision_models must be a list of model names")
         if not is_string_list(drafting) or not drafting:
             result.error("meta.yaml ai_provenance.drafting_models must be a non-empty list of model names")
         if not is_string_list(verifiers):

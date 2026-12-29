@@ -23,4 +23,7 @@ With Python, PyYAML, pyshp and Shapely installed, run from the repository root w
 
 ```sh
 python3 reader/build_geography.py land.zip countries.zip
+python3 scripts/build_catalog.py --check
 ```
+
+When adding a study, run the generator after placing its metadata under `projects/`. Both the catalog and the reader check coverage. If a name differs between the metadata and G02, verify the correspondence before adding it to `ADMIN_NAMES`. Check the archive hashes above and inspect the diff to confirm that existing coordinates and the land layer have not changed unexpectedly.
