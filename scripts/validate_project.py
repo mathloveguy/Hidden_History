@@ -976,7 +976,7 @@ def validate_markdown_files(
 
     # A published text must not still call itself unaudited
     if mode == "published":
-        for md_path in [readme_path, *manuscript_files]:
+        for md_path in [readme_path, *manuscript_files, *manuscript_tex_files]:
             if md_path.exists():
                 stale = UNAUDITED_WORDING_RE.search(md_path.read_text(encoding="utf-8"))
                 if stale:

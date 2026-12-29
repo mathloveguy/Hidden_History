@@ -201,6 +201,14 @@ class ValidateProjectTests(unittest.TestCase):
         res = validate_project(pkg, mode="published")
         self.assertTrue(res.ok, res.errors)
 
+    def test_verified_edition_with_stale_draft_status_fails(self) -> None:
+        pkg = make_valid_package(self.tmpdir, published=True)
+        tex = next(iter(sorted((pkg / "manuscripts").glob("*.tex"))))
+        tex.write_text(tex.read_text(encoding="utf-8") + "\n% author-claimed\n", encoding="utf-8")
+        res = validate_project(pkg, mode="published")
+        self.assertFalse(res.ok)
+        self.assertTrue(any(".tex still contains draft wording" in e for e in res.errors), res.errors)
+
     def test_missing_persistent_id_and_snapshot_fails(self) -> None:
         pkg = make_valid_package(self.tmpdir, published=False)
         s_path = pkg / "sources.yaml"
