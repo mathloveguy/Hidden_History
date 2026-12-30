@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — Arabic translation review
+
+Corrected the descriptions of penal servitude, press reports and self-protection. Bibliographic records now run left to right, keeping dates and links in order. An OpenAI Codex session compared the translation with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## 2026-12-27 — Arabic edition corrections
 
 - Corrected title italics and page breaks, and adjusted table and line spacing to remove overflow in the Arabic paper.

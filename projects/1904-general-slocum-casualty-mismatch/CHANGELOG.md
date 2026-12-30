@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — German translation review
+
+Clarified the casualty figures and removed a visible HTML space entity from the quotation. An OpenAI Codex session compared the translation with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## Typesetting update · 2026-12-27
 
 Adjusted the five-column comparison table in the English and German editions to fit the column headings. Rebuilt the PDFs and checked the printed numbers. The manuscript, citations and verdict are unchanged.

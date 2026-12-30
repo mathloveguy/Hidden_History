@@ -1111,6 +1111,11 @@ def render_table_latex(
 def render_bibliography_latex(sources: list[dict[str, Any]], doc_lang: str) -> str:
     """Render the complete hyperlinked scholarly bibliography from sources.yaml."""
     cfg = get_lang_cfg(doc_lang)
+
+    def label(key: str) -> str:
+        text = escape_latex(cfg[key])
+        return rf"\textarabic{{{text}}}" if doc_lang == "ar" else text
+
     primary = [s for s in sources if str(s.get("id", "")).startswith("P")]
     secondary = [s for s in sources if str(s.get("id", "")).startswith("S")]
     baseline = [s for s in sources if str(s.get("id", "")).startswith("M")]
@@ -1128,8 +1133,6 @@ def render_bibliography_latex(sources: list[dict[str, Any]], doc_lang: str) -> s
         accessed = str(src.get("accessed_date") or "").strip()
 
         def _lat(s: str) -> str:
-            if doc_lang == "ar":
-                return rf"\textenglish{{{s}}}"
             if doc_lang in {"te", "hi", "bn"}:
                 return rf"{{\latinfont {s}}}"
             return s
@@ -1146,20 +1149,18 @@ def render_bibliography_latex(sources: list[dict[str, Any]], doc_lang: str) -> s
         if repo:
             chunks.append(_lat(f"{wrap_scripts_in_plain(repo.rstrip('.'), 'en')}."))
         if locator:
-            chunks.append(f"{escape_latex(cfg['refs_locator'])}: {_lat(wrap_scripts_in_plain(locator.rstrip('.'), 'en'))}.")
+            chunks.append(f"{label('refs_locator')}: {_lat(wrap_scripts_in_plain(locator.rstrip('.'), 'en'))}.")
         if pid:
             pid_esc = escape_url(pid)
-            chunks.append(rf"{escape_latex(cfg['refs_pid'])}: {_lat(rf'\nolinkurl{{{pid_esc}}}')}.")
+            chunks.append(rf"{label('refs_pid')}: {_lat(rf'\nolinkurl{{{pid_esc}}}')}.")
         if url:
             u_esc = escape_url(url)
-            acc = f" ({escape_latex(cfg['refs_accessed'])} {_lat(escape_latex(accessed))})" if accessed else ""
+            acc = f" ({label('refs_accessed')} {_lat(escape_latex(accessed))})" if accessed else ""
             chunks.append(rf"{_lat(rf'\url{{{u_esc}}}')}{acc}.")
         if snap:
-            chunks.append(rf"{escape_latex(cfg['refs_snapshot'])}: {_lat(rf'\url{{{escape_url(snap)}}}')}.")
+            chunks.append(rf"{label('refs_snapshot')}: {_lat(rf'\url{{{escape_url(snap)}}}')}.")
 
         body = " ".join(chunks)
-        if doc_lang == "ar":
-            return rf"\item[\hypertarget{{src:{sid}}}{{\textenglish{{\textbf{{[{sid}]}}}}}}] {body}"
         if doc_lang in {"te", "hi", "bn"}:
             return rf"\item[\hypertarget{{src:{sid}}}{{{{\latinfont\textbf{{[{sid}]}}}}}}] {body}"
         return rf"\item[\hypertarget{{src:{sid}}}{{\textbf{{[{sid}]}}}}] {body}"
@@ -1180,10 +1181,16 @@ def render_bibliography_latex(sources: list[dict[str, Any]], doc_lang: str) -> s
             continue
         out.append(r"\needspace{4\baselineskip}")
         out.append(rf"\subsection*{{{escape_latex(g_title)}}}")
+        # These records use the English registry. Give the entire paragraph
+        # LTR direction so long URLs keep their reading order across lines.
+        if doc_lang == "ar":
+            out.append(r"\begin{english}")
         out.append(r"\begin{reflist}")
         for s in g_list:
             out.append(_entry(s))
         out.append(r"\end{reflist}")
+        if doc_lang == "ar":
+            out.append(r"\end{english}")
 
     return "\n".join(out)
 
@@ -1259,6 +1266,7 @@ def build_latex_document(
         preamble.append(r"\usepackage{polyglossia}")
         preamble.append(r"\setmainlanguage{arabic}")
         preamble.append(r"\setotherlanguage{english}")
+        preamble.append(r"\newcommand{\RLArabic}[1]{\textarabic{#1}}")
         preamble.append(rf"\newfontfamily\arabicfont{amiri_spec}")
         preamble.append(rf"\newfontfamily\arabicfontsf{amiri_spec}")
         preamble.append(rf"\newfontfamily\arabicfonttt{amiri_spec}")
@@ -1425,13 +1433,18 @@ def build_latex_document(
     ])
 
     hdr_title = wrap_scripts_in_plain(short_title, lang)
+    page_number = r"\thepage"
+    if lang == "ar":
+        # Page breaks inside an English reference list inherit its font.
+        hdr_title = rf"\textarabic{{{hdr_title}}}"
+        page_number = r"\textarabic{\thepage}"
     series = "Hidden History" if verified else "Hidden History · " + escape_latex(status)
     series_hdr = rf"\textenglish{{{series}}}" if is_rtl else (rf"{{\latinfont {series}}}" if lang in {"te", "hi", "bn"} else series)
 
     preamble.extend([
         rf"\fancyhead[L]{{\footnotesize\itshape\color{{muted}}{hdr_title}}}",
         rf"\fancyhead[R]{{\footnotesize\color{{muted}}{series_hdr}}}",
-        r"\fancyfoot[C]{\footnotesize\color{muted}\thepage}",
+        rf"\fancyfoot[C]{{\footnotesize\color{{muted}}{page_number}}}",
         r"\fancypagestyle{firstpage}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\footnotesize\color{muted}\thepage}}",
         r"\begin{document}",
         r"\thispagestyle{firstpage}",

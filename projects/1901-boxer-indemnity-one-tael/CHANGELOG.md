@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — Chinese and French translation review
+
+Distinguished the dispatch from the telegram and clarified the difference between an amount expressed in gold and the currencies used for payment. An OpenAI Codex session compared the translations with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## 2026-12-27 — AI translation correction
 
 - Chinese (§4.1): restored the Hanyu Pinyin transcription of the diplomatic note quoted from P02, pp. 324–325, using the text in the English manuscript and French edition.

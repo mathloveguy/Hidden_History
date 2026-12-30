@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — Japanese translation review
+
+Clarified dates, the account of injuries and the publication history. An OpenAI Codex session compared the translation with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## 2026-12-28 · Japanese edition navigation
 
 Linked 89 in-text source references to their bibliography entries. The full-width brackets and citation text are unchanged. The English manuscript, Japanese wording, evidence and independent review are unchanged.

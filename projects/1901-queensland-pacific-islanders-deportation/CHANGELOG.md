@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — French translation review
+
+Restored the department’s role in preparing the records and the qualification of extreme age. An OpenAI Codex session compared the translation with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## 2026-12-27 — Report formatting
 
 Restored the original closing verdict and its line breaks in the published verification report. The findings and the PASS decision are unchanged.

@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — Chinese translation review
+
+Restored uncertainty in the discussion of the weight conversion. An OpenAI Codex session compared the translation with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## 2026-12-27 — AI translation correction
 
 - Chinese (§7): replaced repeated English appendix labels with Chinese descriptions and relative paths for the bibliography, source register and parallel text of P01.

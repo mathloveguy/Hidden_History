@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — Arabic and French translation review
+
+Clarified which rates were annualized, restored the spacing in the French quotation and set the Arabic edition’s bibliographic records in left-to-right order. An OpenAI Codex session compared the translations with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## 2026-12-27 — Arabic edition typesetting
 
 - Kept the company statistics table with its section heading and removed a duplicated table header.

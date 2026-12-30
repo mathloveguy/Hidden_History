@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — Burmese translation review
+
+Distinguished the absence of a recorded agreement from evidence that no agreement existed and restored the qualification in the conclusion. An OpenAI Codex session compared the translation with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## [1.0.0] - 2026-12-27
 ### Published (`ai-independently-verified`)
 - Promoted after Stage 5 Independent Adversarial Review (`PASS`, round 2, audited version 0.2.1).

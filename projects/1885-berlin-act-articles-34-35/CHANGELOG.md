@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — French and German translation review
+
+Restored the distinction between protection and a protectorate in French and clarified the summary of Foster’s argument in German. An OpenAI Codex session compared the translations with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## [1.0.0] - 2026-12-27
 ### Published (`ai-independently-verified`)
 - Promoted after Stage 5 Independent Adversarial Review (`PASS`, round 2, audited version 0.2.1).

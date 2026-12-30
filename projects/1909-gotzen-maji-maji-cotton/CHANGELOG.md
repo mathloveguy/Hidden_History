@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — German and Kiswahili translation review
+
+Restored distinctions between investigators and commissions, leaves and pages, and partial and complete disagreement. An OpenAI Codex session compared the translations with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## 2026-12-27 — Report formatting
 
 Restored the original closing verdict and its line breaks in the published verification report. The findings and the PASS decision are unchanged.

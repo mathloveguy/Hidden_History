@@ -148,6 +148,21 @@ class BuildManuscriptsTests(unittest.TestCase):
         out = wrap_scripts_in_plain("قال: Lord Cromer left Egypt اليوم.", "ar")
         self.assertIn(r"\textenglish{Lord Cromer left Egypt}", out)
 
+    def test_arabic_references_keep_registry_and_links_in_reading_order(self) -> None:
+        source = dict(SAMPLE_SOURCES[0], title="Treaty نص", snapshot_url="https://example.org/copy")
+        tex = build_latex_document(SAMPLE_MD, SAMPLE_META, [source, *SAMPLE_SOURCES[1:]], "ar")
+        lists = re.findall(r"\\begin\{english\}\s*\\begin\{reflist\}(.*?)"
+                           r"\\end\{reflist\}\s*\\end\{english\}", tex, re.S)
+        self.assertEqual(len(lists), 2)
+        self.assertIn(r"\textarabic{الموضع}: pp. 405-414", lists[0])
+        self.assertIn(r"\RLArabic{نص}", lists[0])
+        self.assertIn(r"\newcommand{\RLArabic}[1]{\textarabic{#1}}", tex)
+        self.assertIn(r"\url{https://example.org/treaty}", lists[0])
+        self.assertIn(r"\textarabic{نسخة مؤرشفة}: \url{https://example.org/copy}", lists[0])
+        self.assertNotIn(r"\textenglish{", lists[0])
+        self.assertIn(r"\fancyhead[L]{\footnotesize\itshape\color{muted}\textarabic{", tex)
+        self.assertIn(r"\fancyfoot[C]{\footnotesize\color{muted}\textarabic{\thepage}}", tex)
+
     def test_pure_academic_paper_excludes_internal_metadata_and_includes_full_bibliography(self) -> None:
         tex = build_latex_document(SAMPLE_MD, SAMPLE_META, SAMPLE_SOURCES, "en")
         # Concise Declaration of Use of AI present

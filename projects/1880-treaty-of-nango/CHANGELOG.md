@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — Arabic and French translation review
+
+Clarified the treaty language on trading rights, posts and supplies, and the limits of the account of refusal. The Arabic edition now sets bibliographic records in left-to-right order. An OpenAI Codex session compared the translations with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.
+
 ## 2026-12-27 — Source access
 
 The publisher's article and PDF links for Cruz (S02) returned HTTP 404. Readers can use the [archived journal record](https://web.archive.org/web/20240530075326/https://periodicos.ufba.br/index.php/rhufba/article/view/52421) and [archived PDF](https://web.archive.org/web/20240906092727/https://periodicos.ufba.br/index.php/rhufba/article/download/52421/28321). The archived PDF matches the research copy byte for byte. The verified source register and findings are unchanged.
