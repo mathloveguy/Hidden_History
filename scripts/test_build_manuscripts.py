@@ -139,6 +139,33 @@ class BuildManuscriptsTests(unittest.TestCase):
         self.assertIn(r"\hyperlink{src:P01}{P01}", tex)
         self.assertIn("“exact words”", tex)
 
+    def test_html_nbsp_decoded_in_prose_but_preserved_in_code(self) -> None:
+        tex = md_inline_to_latex(
+            "There were 431&nbsp;survivors, 1&#160;note, 2&#xA0;rows, 3&#xa0;cols, and `&nbsp;`.",
+            "en",
+            set(),
+        )
+        self.assertIn("431\u00A0survivors", tex)
+        self.assertIn("1\u00A0note", tex)
+        self.assertIn("2\u00A0rows", tex)
+        self.assertIn("3\u00A0cols", tex)
+        self.assertNotIn(r"431\&nbsp;", tex)
+        self.assertIn(r"\codetag{\&nbsp;}", tex)
+
+    def test_relative_files_keep_distinct_labels_in_translation(self) -> None:
+        tex = md_inline_to_latex(
+            "[../sources.md](../sources.md) 和 [../sources.yaml](../sources.yaml) [表格](data.csv)",
+            "zh", set(),
+        )
+        self.assertEqual(tex, r"\nolinkurl{../sources.md} 和 \nolinkurl{../sources.yaml} 表格")
+        label = "[data_file.csv](../data_file.csv)"
+        self.assertEqual(md_inline_to_latex(label, "hi", set()), r"{\latinfont\nolinkurl{data_file.csv}}")
+        self.assertEqual(md_inline_to_latex(label, "ar", set()), r"\textenglish{\nolinkurl{data_file.csv}}")
+
+    def test_remote_file_label_keeps_link_and_undecoded_target(self) -> None:
+        tex = md_inline_to_latex("[a.md](https://example.org/a.md?x=1&nbsp;)", "en", set())
+        self.assertEqual(tex, r"\href{https://example.org/a.md?x=1&nbsp;}{a.md}")
+
     def test_fullwidth_references_preserve_brackets_and_locators(self) -> None:
         tex = md_inline_to_latex("資料［P01, S02, p. 15］［注］", "ja", {"P01", "S02"})
         self.assertIn(r"［\hyperlink{src:P01}{P01}, \hyperlink{src:S02}{S02}, p. 15］", tex)

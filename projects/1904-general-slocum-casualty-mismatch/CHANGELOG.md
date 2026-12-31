@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — English PDF typesetting fix
+
+Decoded the HTML non-breaking space entity (`&nbsp;`) in ordinary prose inside `scripts/build_manuscripts.py` so the English PDF renders “There were 431 survivors.” without a literal `\&nbsp;` escape (preserving code spans unchanged). Rebuilt and visually inspected the English PDF. The verified English Markdown (`manuscripts/en.md`), citations, and independent verdict are unchanged. No human review took place.
+
 ## 2026-12-31 — German translation review
 
 Clarified the casualty figures and removed a visible HTML space entity from the quotation. An OpenAI Codex session compared the translation with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.

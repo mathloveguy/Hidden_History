@@ -4,6 +4,14 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — Additional translation corrections
+
+OpenAI GPT-6.2 Sol compared both editions with the verified English manuscript. Both editions now specify joint and several civil liability. The Spanish text clarifies the scope of Watson’s testimony. The Tagalog text distinguishes the civil complaint from the criminal charge and clarifies what Kalaw attempted to prove. The English text and its independent verdict are unchanged. No human review took place.
+
+## 2026-12-31 — Spanish and Filipino (Tagalog) translation review
+
+Restored the subtitle and expanded the Declaration of Use of AI in both editions to record English-edition verification details and translation scope; added the missing Section 10 provenance summary, unified Table 4/5 peso separators, and refined legal terms (`acusación`, `exonerado`) in Spanish; fixed a truncated Table 1 gloss, non-standard `asesór` accents, and minor phrasing in Filipino (Tagalog). A Google Gemini session compared both translations with the verified English manuscript and rebuilt and visually inspected the PDFs. The English text and independent verdict are unchanged. No human review took place.
+
 ## [1.1.0] - 2026-12-26
 ### Publication Format & Multilingual Editions
 - Added human-readable academic-paper editions (`manuscripts/1908-aves-de-rapina-judgments-en.tex` and `manuscripts/1908-aves-de-rapina-judgments-en.pdf`) built via `scripts/build_manuscripts.py` with a complete, self-contained scholarly References section and a concise Declaration of Use of AI.

@@ -559,6 +559,14 @@ def escape_latex(text: str) -> str:
     return "".join(LATEX_SPECIAL.get(ch, ch) for ch in text)
 
 
+HTML_NBSP_RE = re.compile(r"&nbsp;|&#160;|&#[xX][aA]0;")
+
+
+def normalize_html_nbsp(text: str) -> str:
+    """Decode HTML non-breaking space entities in ordinary prose to U+00A0."""
+    return HTML_NBSP_RE.sub("\u00A0", text)
+
+
 def escape_url(url: str) -> str:
     return url.replace("\\", "%5C").replace("%", r"\%").replace("#", r"\#").replace("{", r"\{").replace("}", r"\}")
 
@@ -709,7 +717,7 @@ def md_inline_to_latex(text: str, doc_lang: str, valid_ids: set[str]) -> str:
     pos = 0
     for m in INLINE_TOKEN_RE.finditer(text):
         if m.start() > pos:
-            out.append(wrap_scripts_in_plain(text[pos : m.start()], doc_lang))
+            out.append(wrap_scripts_in_plain(normalize_html_nbsp(text[pos : m.start()]), doc_lang))
         kind = m.lastgroup
         if kind == "autolink":
             url = m.group("autolink")[1:-1]
@@ -723,16 +731,19 @@ def md_inline_to_latex(text: str, doc_lang: str, valid_ids: set[str]) -> str:
         elif kind == "link":
             ltext = m.group("ltext")
             lurl = m.group("lurl")
-            rendered_label = md_inline_to_latex(ltext, doc_lang, valid_ids)
             if lurl.startswith(("http://", "https://")):
+                rendered_label = md_inline_to_latex(ltext, doc_lang, valid_ids)
                 out.append(rf"\href{{{escape_url(lurl)}}}{{{rendered_label}}}")
+            elif re.fullmatch(r"[\w./-]+\.(?:md|csv|yaml)", ltext.strip()):
+                # Keep distinct filenames visible without linking to local files.
+                label = rf"\nolinkurl{{{escape_url(ltext.strip())}}}"
+                if doc_lang == "ar":
+                    label = rf"\textenglish{{{label}}}"
+                elif doc_lang in {"te", "hi", "bn"}:
+                    label = rf"{{\latinfont{label}}}"
+                out.append(label)
             else:
-                clean_l = ltext.strip()
-                if clean_l.endswith((".md", ".csv", ".yaml")):
-                    stem = Path(clean_l).stem.replace("_", " ")
-                    out.append(wrap_scripts_in_plain(f"the companion archival appendix ({stem})", doc_lang))
-                else:
-                    out.append(rendered_label)
+                out.append(md_inline_to_latex(ltext, doc_lang, valid_ids))
         elif kind == "code":
             body = m.group("cbody").strip()
             cm = CITE_GROUP_RE.fullmatch(body)
@@ -759,7 +770,7 @@ def md_inline_to_latex(text: str, doc_lang: str, valid_ids: set[str]) -> str:
         pos = m.end()
 
     if pos < len(text):
-        out.append(wrap_scripts_in_plain(text[pos:], doc_lang))
+        out.append(wrap_scripts_in_plain(normalize_html_nbsp(text[pos:]), doc_lang))
     return "".join(out)
 
 

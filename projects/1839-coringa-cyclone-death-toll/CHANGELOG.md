@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — Hindi and Telugu translation review
+
+Restored the subtitle, expanded the Declaration of Use of AI to record the English-edition verification details and translation scope, corrected translation precision for "lost at sea", "wrecked", "supposed to have perished", "could put", and "very great", updated the secondary-sources subheading to reflect historical compilations, and balanced Latin-font delimiters. A Google Gemini session compared the translations with the verified English manuscript and rebuilt and visually inspected the PDFs. The English text and independent verdict are unchanged. No human review took place.
+
 ## [1.1.0] - 2026-12-26
 ### Publication Format & Multilingual Editions
 - Added human-readable academic-paper editions (`manuscripts/1839-coringa-cyclone-death-toll-en.tex` and `manuscripts/1839-coringa-cyclone-death-toll-en.pdf`) built via `scripts/build_manuscripts.py` with a complete, self-contained scholarly References section and a concise Declaration of Use of AI.

@@ -4,6 +4,14 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2026-12-31 — Additional translation corrections
+
+OpenAI GPT-6.2 Sol compared both editions with the verified English manuscript. The French text distinguishes a counting error from additional deaths. The Haitian Creole text clarifies who was killed and who carried out the killings. Both editions clarify the repulse of the attack on Port-au-Prince. The English text and its independent verdict are unchanged. No human review took place.
+
+## 2026-12-31 — French and Haitian Creole translation review
+
+Restored the subtitle, expanded the Declaration of Use of AI to record English-edition verification details and translation scope, and localized residual English connectors inside citation brackets in both editions; replaced four instances of `asasina` with neutral killing phrasing and fixed minor wording in Haitian Creole; normalized French non-breaking spaces and refined `manuel par pays` / `de l'occupant` phrasing. A Google Gemini session compared both translations with the verified English manuscript and rebuilt and visually inspected the PDFs. The English text and independent verdict are unchanged. No human review took place.
+
 ## 2026-12-27 — AI translation correction
 
 - Haitian Creole (§6): corrected the interval for acknowledging the addition error to “within two weeks” of publication, including the fourteenth day.
