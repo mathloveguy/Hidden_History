@@ -1935,15 +1935,15 @@ def check_draft_dir(
                 cache[key].other_files.append(item)
         return cache[key]
 
-    # Suppress nested inline quotes only inside matched blockquotes.
+    # Blockquote numbering restarts in each Markdown file.
     matched_bq_ids = {
-        occ.bq_id for occ in occurrences
+        (occ.source_file, occ.bq_id) for occ in occurrences
         if occ.kind == "blockquote" and occ.bq_id is not None
         and evaluate(occ).status in {"EXACT", "NORMALIZED", "FOLDED"}
     }
     dedup: dict[str, MatchResult] = {}
     for occ in occurrences:
-        if occ.parent_bq_id in matched_bq_ids or not occ.text.strip():
+        if (occ.source_file, occ.parent_bq_id) in matched_bq_ids or not occ.text.strip():
             continue
         key = occ.text.strip()
         if key not in dedup:

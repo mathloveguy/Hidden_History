@@ -100,6 +100,21 @@ class CheckQuotesTests(unittest.TestCase):
         for hit in (first, last):
             self.assertEqual(raw[hit["start"]:hit["end"]], hit["match"])
 
+    def test_nested_quote_suppression_is_local_to_each_markdown_file(self) -> None:
+        matched = 'The clerk wrote "A confirmed passage in the archive" in the ledger.'
+        missing = "Another passage that requires visual inspection"
+        (self.raw_dir / "doc.txt").write_text(matched, encoding="utf-8")
+        (self.draft_dir / "manuscripts/en.md").write_text(f"> {matched}\n", encoding="utf-8")
+        (self.draft_dir / "translations/excerpts.md").write_text(
+            f'> The translation includes "{missing}" here.\n', encoding="utf-8"
+        )
+        report = check_draft_dir(self.draft_dir, self.raw_dir)
+        results = {q["quote"]: q for q in report["quotes"]}
+        self.assertEqual(results[matched]["status"], "EXACT")
+        self.assertNotIn("A confirmed passage in the archive", results)
+        self.assertIn(missing, results)
+        self.assertEqual(results[missing]["locations"], ["translations/excerpts.md:1"])
+
     def test_distinct_dash_variants_keep_their_own_status(self) -> None:
         literal = "The payment — for one season only."
         variant = literal.replace("—", "-")

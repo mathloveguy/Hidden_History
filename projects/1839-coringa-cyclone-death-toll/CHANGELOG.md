@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2027-01-01 — Hindi and Telugu translation corrections
+
+OpenAI GPT-6.2 Sol compared each edition with the English manuscript. The revisions clarify the scope of the early casualty estimates, the separate counts of deaths at sea and the limits of the surviving evidence. Both editions retain the original English quotations. The AI disclosures distinguish the published edition from the drafts reviewed before publication. The English manuscript and independent verdict remain unchanged. No human review took place.
+
 ## 2026-12-31 — Hindi and Telugu translation review
 
 Restored the subtitle, expanded the Declaration of Use of AI to record the English-edition verification details and translation scope, corrected translation precision for "lost at sea", "wrecked", "supposed to have perished", "could put", and "very great", updated the secondary-sources subheading to reflect historical compilations, and balanced Latin-font delimiters. A Google Gemini session compared the translations with the verified English manuscript and rebuilt and visually inspected the PDFs. The English text and independent verdict are unchanged. No human review took place.
