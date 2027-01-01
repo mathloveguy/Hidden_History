@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2027-01-01 — Chinese `.tex`/`.pdf` structural cleanup
+
+Removed leaked fullwidth claim tags (`C01`–`C03`) from §4.1–§4.3 subsection headings and removed the stub `7. 参考资料` block referencing `../sources.md`, `../sources.yaml`, and `../translations/P01.md` above `参考文献` in `manuscripts/1839-humen-opium-jin-kilograms-zh.tex`, then rebuilt and visually inspected the Chinese PDF. Only localized `.tex`/`.pdf` structural/typesetting cleanups were applied; the audited English manuscript, sources, claims, and verification report remain unchanged.
+
 ## 2026-12-31 — Chinese translation review
 
 Restored uncertainty in the discussion of the weight conversion. An OpenAI Codex session compared the translation with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.

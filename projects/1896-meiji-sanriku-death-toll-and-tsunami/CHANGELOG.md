@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2027-01-01 — Japanese `.tex`/`.pdf` structural cleanup
+
+Removed leaked fullwidth claim tags (`C01`–`C04`) from §4.1–§4.4 subsection headings in `manuscripts/1896-meiji-sanriku-death-toll-and-tsunami-ja.tex`, then rebuilt and visually inspected the Japanese PDF. Only localized `.tex`/`.pdf` structural/typesetting cleanups were applied; the audited English manuscript, sources, claims, and verification report remain unchanged.
+
 ## 2026-12-31 — Japanese translation review
 
 Clarified dates, the account of injuries and the publication history. An OpenAI Codex session compared the translation with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.

@@ -19,7 +19,7 @@ These approximate positions help readers browse by present-day country. The scal
 
 ## Rebuild offline
 
-With Python, PyYAML, pyshp and Shapely installed, run from the repository root with the two local ZIP paths in source order.
+With Python, PyYAML, `pyshp`, and `shapely` installed (if missing globally, install them into a temporary virtual environment such as `/tmp/hh-geo-venv` for the rebuild), run from the repository root with the two local ZIP paths in source order.
 
 ```sh
 python3 reader/build_geography.py land.zip countries.zip

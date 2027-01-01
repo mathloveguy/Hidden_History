@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Bengali `.tex`/`.pdf` structural and typesetting cleanup
+
+Removed the duplicate bold AI notice paragraph below the Declaration rules and moved unmatched closing delimiters and trailing punctuation outside `{\latinfont ...}` spans in `manuscripts/1864-calcutta-cyclone-loss-figures-bn.tex`, then rebuilt and visually inspected the Bengali PDF. Only localized `.tex`/`.pdf` structural/typesetting cleanups were applied; the audited English manuscript, sources, claims, and verification report remain unchanged.
+
 ## [1.0.0] - 2026-12-29
 ### Published (`ai-independently-verified`)
 - Promoted after independent cross-company verification: round 1 on version 0.1.0 ended in `FAIL / REWORK`; round 2 gave `PASS WITH MINOR REVISIONS` on version 0.4.0, then `PASS` after two re-checks of the exact difference (version 0.5.0).

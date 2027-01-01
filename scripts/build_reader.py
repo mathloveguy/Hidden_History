@@ -57,7 +57,7 @@ def article(path, base, routes):
 
 def study_content(folder, meta, out):
     slug = folder.name
-    match = re.fullmatch(r"(\d{4})-[a-z0-9-]+", slug)
+    match = re.fullmatch(r"(-?\d{3,4})-[a-z0-9-]+", slug)
     if not match:
         raise ValueError(f"Expected a year-prefixed study slug: {slug}")
     doc = {"year": int(match[1]), "meta": meta}
@@ -87,18 +87,22 @@ def study_content(folder, meta, out):
     for key, file in documents.items():
         routes[file] = f"#{slug}/{key}"
 
+    evidence_dir = folder / "evidence"
+    if evidence_dir.is_symlink():
+        raise ValueError(f"Expected a regular public directory: {evidence_dir}")
     attachments = [
-        file for file in sorted((folder / "evidence").glob("*"))
-        if file.suffix in {".csv", ".md"} and not file.name.startswith(".")
+        file for file in (sorted(evidence_dir.rglob("*")) if evidence_dir.is_dir() else [])
+        if file.is_file() and file.suffix in {".csv", ".md"} and not file.name.startswith(".")
     ]
     for code in meta["languages"]["manuscripts"]:
         attachments.append(folder / "manuscripts" / f"{slug}-{code}.pdf")
     doc["files"] = {}
     for file in attachments:
-        dest = out / "files" / slug / file.name
+        rel_name = file.relative_to(evidence_dir).as_posix() if file.is_relative_to(evidence_dir) else file.name
+        dest = out / "files" / slug / rel_name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(local_file(folder, file), dest)
-        doc["files"][file.name] = routes[file] = dest.relative_to(out).as_posix()
+        doc["files"][rel_name] = routes[file] = dest.relative_to(out).as_posix()
 
     html = []
     for key, file in documents.items():
@@ -126,6 +130,7 @@ def build(out):
         pages.extend(html)
     if not studies:
         raise ValueError("No published studies")
+    studies.sort(key=lambda doc: (doc["year"], doc["meta"]["slug"]))
 
     method = article(ROOT / "METHODOLOGY.md", ROOT, {})
     attribution = article(ASSETS / "GEOGRAPHY.md", ASSETS, {})

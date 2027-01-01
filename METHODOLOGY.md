@@ -22,7 +22,7 @@ Every published project (`meta.yaml`) and individual claim (`claims.yaml`) is cl
 | Tier | Definition |
 | :--- | :--- |
 | **`DIRECT-PRIMARY`** | Directly substantiated by inspected, archived contemporaneous primary sources with verbatim original-language text and traceable provenance. |
-| **`CORROBORATED-SYNTHESIS`** | Substantiated by multiple converging peer-reviewed/regional scholarly works and indirect or partially digitized primary sources, where key original folios remain offline. |
+| **`CORROBORATED-SYNTHESIS`** | Substantiated by multiple converging peer-reviewed/regional scholarly works and indirect or partially digitized primary sources, where key original folios remain offline — **or** built on directly inspected official/dominant-power printed records where `DIRECT-PRIMARY` is barred under §3.3 because no source produced by the affected side was found despite documented multilingual searches. |
 | **`PROVISIONAL-HYPOTHESIS`** | Compelling documentary evidence of a gap or contradiction, but decisive proof remains behind physical, paywalled, or undigitized archive barriers. |
 
 ### From Claims to the Whole Project
@@ -84,7 +84,7 @@ A primary source proves what a document says, not automatically what happened. C
 - **Word claims at the level the evidence supports:** "`P01` reports 300 deaths" and "300 people died" are different claims. The second needs independent corroboration.
 - **Check independence:** Several documents copying one report count as one witness.
 - **Apply the same skepticism to every side,** including sources that support our thesis or come from marginalized communities.
-- **Include the affected side:** Digitized collections over-represent states and empires. Use at least one source produced by the people whose history is at stake. If none can be found, the manuscript's limits section must list where we searched and explain what the gap means. A study that rests only on the dominant power's records cannot be `DIRECT-PRIMARY`.
+- **Include the affected side:** Digitized collections over-represent states and empires. Use at least one source produced by the people whose history is at stake. If none can be found, the manuscript's limits section must list where we searched and explain what the gap means. A study that rests only on the dominant power's records cannot be `DIRECT-PRIMARY`: assign **`CORROBORATED-SYNTHESIS`** when the inspected primary print is contextualized by converging sources and explicit archival limits (or **`PROVISIONAL-HYPOTHESIS`** if decisive primary records also remain uninspected).
 - **Never cut a quotation so it drops operative qualifiers or alters meaning:** Re-read the words immediately before and after every ellipsis or omitted clause.
 - **Search prior work and counter-evidence in the languages of the parties involved,** not only English.
 - **Do not argue from silence:** Absence from the archive is not evidence that something did not happen.

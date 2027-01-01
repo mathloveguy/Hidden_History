@@ -13,7 +13,7 @@
 | **Last Verified** | `YYYY-MM-DD` |
 
 > [!NOTE]
-> **AI-Based Research Notice:** This study was researched and drafted by AI agents and audited by an **independent AI verifier** from a different company, which inspected every cited source ([verification report](VERIFICATION_REPORT.md)). It has **not** been verified by the repository author, who assumes no responsibility for its accuracy. Independent verification and critique are welcomed via GitHub Issues.
+> **AI-Based Research Notice:** AI-based research, not yet independently verified. It has **not** been verified by the repository author, who assumes no responsibility for its accuracy. Independent verification and critique are welcomed via GitHub Issues. *(Update this single line at Stage 6 to: `AI-based research; independently verified by an AI verifier, not by a human author. ([verification report](VERIFICATION_REPORT.md))`)*
 
 ---
 
@@ -32,11 +32,17 @@
 
 ---
 
+## Academic Paper Editions (PDF & LaTeX)
+
+Human-readable typeset papers with a complete self-contained References section (canonical English Markdown for AI consumption remains in [manuscripts/en.md](manuscripts/en.md)):
+
+- **English (`en`):** [manuscripts/<slug>-en.pdf](manuscripts/<slug>-en.pdf) · [manuscripts/<slug>-en.tex](manuscripts/<slug>-en.tex) *(canonical verified edition)*
+<!-- Add localized editions at Stage 6 using: - **<LanguageName> (`<iso>`):** [manuscripts/<slug>-<iso>.pdf](manuscripts/<slug>-<iso>.pdf) · [manuscripts/<slug>-<iso>.tex](manuscripts/<slug>-<iso>.tex) *(AI translation of the verified English edition; primary-source quotes preserved verbatim)* -->
+
+---
+
 ## Reading Guide & Files in This Study
 
-- **Academic Paper (Human-Readable PDF & LaTeX):**
-  - English: `manuscripts/<slug>-en.pdf` · `manuscripts/<slug>-en.tex`
-  - *(Add localized editions for relevant country/source languages: `manuscripts/<slug>-<iso-code>.pdf` · `manuscripts/<slug>-<iso-code>.tex`)*
 - **Canonical Manuscript (Markdown, for AI & GitHub):** [manuscripts/en.md](manuscripts/en.md)
 - **Annotated Bibliography:** [sources.md](sources.md) (machine-readable: [sources.yaml](sources.yaml))
 - **Claim-to-Evidence Graph (AI & Web):** [claims.yaml](claims.yaml)

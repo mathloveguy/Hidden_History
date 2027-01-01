@@ -4,6 +4,10 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2027-01-01 — Chinese `.tex`/`.pdf` structural cleanup
+
+Removed leaked fullwidth claim tags (`C01`–`C04`) from §4.1–§4.4 subsection headings in `manuscripts/1901-boxer-indemnity-one-tael-zh.tex`, then rebuilt and visually inspected the Chinese PDF. Only localized `.tex`/`.pdf` structural/typesetting cleanups were applied; the audited English manuscript, sources, claims, and verification report remain unchanged.
+
 ## 2026-12-31 — Chinese and French translation review
 
 Distinguished the dispatch from the telegram and clarified the difference between an amount expressed in gold and the currencies used for payment. An OpenAI Codex session compared the translations with the verified English manuscript. The English text and independent verdict are unchanged. No human review took place.

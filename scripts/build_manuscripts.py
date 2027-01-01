@@ -69,6 +69,55 @@ MINOR_REVISION_NOTES: dict[str, str] = {
           "別の企業による再審査は行っていない。",
     "my": "ထိုစိစစ်မှုက တောင်းဆိုသော အသေးစား ပြင်ဆင်ချက်များကို စိစစ်သူနှင့် ကုမ္ပဏီတူ မော်ဒယ်က ပြင်ဆင်ပြီး "
           "ထိုစိစစ်သူကသာ ပြန်လည်စစ်ဆေးခဲ့သည်။ အခြားကုမ္ပဏီ၏ ထပ်မံစစ်ဆေးမှု မရှိပါ။",
+    "ar": "نفذ نموذج من نفس شركة المراجع التعديلات الطفيفة التي طلبتها هذه المراجعة، "
+          "وأعاد المراجع وحده التحقق منها من دون مراجعة إضافية من شركة أخرى.",
+    "ht": "Yon modèl ki soti nan menm konpayi ak revizè a te aplike ti koreksyon revizyon sa a te mande yo, "
+          "epi se revizè a sèlman ki te re-verifye yo, san okenn lòt kontwòl yon lòt konpayi.",
+    "sw": "Marekebisho madogo yaliyoombwa na ukaguzi huo yalitekelezwa na muundo wa kampuni ileile ya mkaguzi "
+          "na yakakaguliwa tena na mkaguzi pekee, bila ukaguzi mwingine wa kampuni nyingine.",
+    "te": "ఆ సమీక్ష కోరిన చిన్న సవరణలను సమీక్షకుడి సంస్థకే చెందిన ఒక నమూనా అమలు చేసింది; "
+          "వేరొక సంస్థ ద్వారా తదుపరి తనిఖీ లేకుండా కేవలం ఆ సమీక్షకుడు మాత్రమే వాటిని మళ్లీ పరిశీలించాడు.",
+    "tl": "Isinagawa ang maliliit na pagwawastong hiniling ng pagsusuring iyon ng isang modelo mula sa kompanya "
+          "ring kinabibilangan ng tagasuri, at ang tagasuri lamang ang muling sumuri sa mga ito, nang walang "
+          "karagdagang pagsusuri mula sa ibang kompanya.",
+}
+
+MIXED_REVISION_NOTES: dict[str, str] = {
+    "en": "The minor editors and reviewers include models from the same company. "
+          "Consult the change log for the review of individual corrections.",
+    "ko": "경미한 수정 작성자와 검토자에는 같은 회사의 모델이 포함되어 있다. "
+          "개별 수정 사항의 검토 여부는 변경 이력을 참고하라.",
+    "nl": "De kleine correcties en de beoordeling omvatten modellen van hetzelfde bedrijf. "
+          "Raadpleeg het wijzigingslogboek voor de beoordeling van afzonderlijke correcties.",
+    "mi": "Kei roto i ngā kaiwhakatika iti me ngā kaitātari ētahi tauira AI nō taua kamupene kotahi. "
+          "Tirohia te rārangi panonitanga mō te arotakenga o ia whakatikatika.",
+    "zh": "参与小幅修改与审查的模型中包含同一公司的模型。有关各项修改的复核情况，请参阅变更日志。",
+    "hi": "छोटे सुधार करने वाले और उनकी समीक्षा करने वाले मॉडलों में एक ही कंपनी के मॉडल शामिल हैं। "
+          "प्रत्येक सुधार की समीक्षा के लिए परिवर्तन लॉग देखें।",
+    "bn": "ছোট সংশোধনকারী ও পর্যালোচক মডেলগুলোর মধ্যে একই কোম্পানির মডেল রয়েছে। "
+          "প্রতিটি সংশোধনের পর্যালোচনা জানতে পরিবর্তন লগ দেখুন।",
+    "it": "Tra gli autori delle piccole correzioni e i revisori figurano modelli della stessa azienda. "
+          "Consultare il registro delle modifiche per la verifica delle singole correzioni.",
+    "fr": "Les auteurs des corrections mineures et les examinateurs comprennent des modèles de la même entreprise. "
+          "Consultez le journal des modifications pour le détail de la vérification de chaque correction.",
+    "es": "Quienes aplicaron las correcciones menores y quienes las revisaron incluyen modelos de la misma empresa. "
+          "Consulte el registro de cambios para ver la revisión de cada corrección.",
+    "de": "Die Bearbeitenden der kleineren Korrekturen und die Prüfenden umfassen Modelle desselben Unternehmens. "
+          "Einzelheiten zur Prüfung der jeweiligen Korrekturen sind im Änderungsprotokoll verzeichnet.",
+    "ja": "軽微な修正の担当モデルと審査モデルには同一企業のモデルが含まれている。"
+          "個々の修正の審査状況については変更履歴を参照されたい。",
+    "my": "အသေးစား ပြင်ဆင်သူများနှင့် စိစစ်သူများတွင် ကုမ္ပဏီတူ မော်ဒယ်များ ပါဝင်သည်။ "
+          "ပြင်ဆင်ချက်တစ်ခုချင်းစီ၏ စိစစ်မှုအတွက် ပြောင်းလဲမှုမှတ်တမ်းကို ကြည့်ရှုပါ။",
+    "ar": "يشمل القائمون على التعديلات الطفيفة والمراجعون نماذج من الشركة نفسها. "
+          "راجع سجل التغييرات للاطلاع على مراجعة كل تصحيح.",
+    "ht": "Modèl ki te fè ti koreksyon yo ak sa ki te revize yo gen ladan yo modèl ki soti nan menm konpayi an. "
+          "Konsilte jounal modifikasyon an pou wè verifikasyon chak koreksyon.",
+    "sw": "Wahariri wa marekebisho madogo na wakaguzi wanajumuisha miundo ya kampuni moja. "
+          "Rejelea kumbukumbu ya mabadiliko kwa ukaguzi wa kila marekebisho.",
+    "te": "చిన్న సవరణలు చేసిన మరియు సమీక్షించిన నమూనాలలో ఒకే సంస్థకు చెందిన నమూనాలు ఉన్నాయి. "
+          "ప్రతి సవరణ సమీక్ష కోసం మార్పుల పట్టికను చూడండి.",
+    "tl": "Kabilang sa mga gumawa ng maliliit na pagwawasto at sa mga tagasuri ang mga modelo mula sa iisang kompanya. "
+          "Tingnan ang talaan ng mga pagbabago para sa pagsusuri ng bawat pagwawasto.",
 }
 
 # Localized academic paper strings (clean scholarly style; no internal repo jargon)
@@ -496,17 +545,18 @@ ARABIC_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\u
 CITE_GROUP_RE = re.compile(r"\[((?:P|S|M)\d{2,}(?:[^\[\]\n]*))\]")
 SOURCE_ID_RE = re.compile(r"\b((?:P|S|M)\d{2,})\b")
 
-# Internal claim-ID tags like (`C01`), (C01), (`C01`, `C02`, `C03`, `C04`) — keep in .md for AI,
+# Internal claim-ID tags like (`C01`), (C01), (`C01`, `C02`), （`C01`） — keep in .md for AI,
 # strip cleanly from human-readable .tex/.pdf papers.
 CLAIM_PAREN_RE = re.compile(
-    r"\s*\(\s*(?:`?C\d{2,}`?(?:\s*[,;&–-]\s*`?C\d{2,}`?)*)\s*\)"
+    r"\s*(?:\(\s*|\uff08\s*)(?:`?C\d{2,}`?(?:\s*[,;&–、-]\s*`?C\d{2,}`?)*)(?:\s*\)|\s*\uff09)"
 )
 
 # Headings that represent a References section or internal AI provenance appendix
 REF_HEADING_RE = re.compile(
     r"^##\s+(?:\d+\.\s*)?(?:References|Bibliography|Références(?:\s+bibliographiques)?|"
-    r"Referencias(?:\s+bibliográficas)?|Quellen-\s+und\s+Literaturverzeichnis|Marejeleo|"
-    r"Mga\s+Sanggunian|Referans|参考文献|참고\s*문헌|Literatuurlijst|ကိုးကားချက်များ|المصادر\s+والمراجع|ఆధారాలు\s+మరియు\s+గ్రంథసూచి|"
+    r"Referencias(?:\s+bibliográficas)?|Quellen-\s+und\s+Literaturverzeichnis|Literatur\s+und\s+Quellen|"
+    r"Quellen\s+und\s+Literatur|Marejeleo|Mga\s+Sanggunian|Referans|参考文献|参考资料|參考資料|"
+    r"참고\s*문헌|Literatuurlijst|ကိုးကားချက်များ|المصادر\s+والمراجع|ఆధారాలు\s+మరియు\s+గ్రంథసూచి|"
     r"संदर्भ\s+एवं\s+ग्रंथसूची|তথ্যসূত্র\s+ও\s+গ্রন্থপঞ্জি)\s*$",
     re.IGNORECASE,
 )
@@ -640,12 +690,32 @@ def wrap_scripts_in_plain(text: str, doc_lang: str) -> str:
         latin_run_re = re.compile(
             r"([A-Za-z\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§][A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§¼½¾.,:;?!'’\"“”()\[\]\-–—/+%&=#_~ ]*[A-Za-z0-9\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§¼½¾)\]'’\"”.,:;?!]|[A-Za-z\u00C0-\u024F\u02BE\u02BF\u1E00-\u1EFF₱£€§¼½¾])"
         )
+        close_pairs = {")": "(", "]": "[", "”": "“"}
         parts = []
         pos = 0
         for m in latin_run_re.finditer(text):
             if m.start() > pos:
                 parts.append(escape_latex(text[pos : m.start()]))
-            parts.append(r"{\latinfont " + escape_latex(m.group(0)) + "}")
+            seg = m.group(0)
+            tail = ""
+            # Keep sentence punctuation and closing delimiters whose opener sits outside the run in the Indic font.
+            while len(seg) > 1:
+                ch = seg[-1]
+                if ch in ",.;:?!":
+                    tail = ch + tail
+                    seg = seg[:-1]
+                elif ch in close_pairs and seg.count(close_pairs[ch]) < seg.count(ch):
+                    tail = ch + tail
+                    seg = seg[:-1]
+                elif ch == "’" and 0 < seg.count("‘") < seg.count("’"):
+                    tail = ch + tail
+                    seg = seg[:-1]
+                elif ch in {'"', "'"} and seg.count(ch) % 2 == 1:
+                    tail = ch + tail
+                    seg = seg[:-1]
+                else:
+                    break
+            parts.append(r"{\latinfont " + escape_latex(seg) + "}" + escape_latex(tail))
             pos = m.end()
         if pos < len(text):
             parts.append(escape_latex(text[pos:]))
@@ -858,17 +928,32 @@ def parse_manuscript_md(md_text: str) -> ParsedManuscript:
                 continue
             body_blocks.append(("blockquote", [joined]))
             continue
-        if re.search(
-            r"^\*\*(?:AI-Based Research|Translation Note|Edition & Translation)|^AI-based research;",
-            s,
+        preamble_meta_re = re.compile(
+            r"^\*\*(?:"
+            r"Slug|Finding Type|Verification Status|Confidence Tier|Edition Language|"
+            r"Verifikationsstatus|Konfidenzstufe|Befundtyp|"
+            r"AI-Based Research(?: Notice)?|Translation Note|Edition & Translation|"
+            r"AI 기반 연구 고지|AIによる研究である旨(?:の告知)?|人工智能研究声明|এআই-ভিত্তিক গবেষণার ঘোষণা"
+            r")(?:[:：\s]|\*\*)|^AI-based research;",
             re.IGNORECASE,
-        ):
+        )
+        preamble_next_block_re = re.compile(
+            r"^(?:#|>|---|\||-\s+\*\*|\*\*[^*\n]+?(?:[:：]|\*\*\s*[—–`]))"
+        )
+        if preamble_meta_re.search(s):
             i += 1
+            while (
+                i < n
+                and lines[i].strip()
+                and not preamble_next_block_re.search(lines[i].strip())
+                and not preamble_meta_re.search(lines[i].strip())
+            ):
+                i += 1
             continue
         # Preserve any genuine editorial/orthographic note before first H2
         para_lines = [s]
         i += 1
-        while i < n and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "---", "|")):
+        while i < n and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "---", "|")) and not preamble_meta_re.search(lines[i].strip()):
             para_lines.append(lines[i].strip())
             i += 1
         body_blocks.append(("paragraph", " ".join(para_lines)))
@@ -1502,10 +1587,7 @@ def build_latex_document(
             decl_body += " " + MINOR_REVISION_NOTES.get(lang, MINOR_REVISION_NOTES["en"])
         elif scope == "mixed":
             # Lists of models do not identify which company reviewed each edit.
-            decl_body += (
-                " The minor editors and reviewers include models from the same company."
-                " Consult the change log for the review of individual corrections."
-            )
+            decl_body += " " + MIXED_REVISION_NOTES.get(lang, MIXED_REVISION_NOTES["en"])
     decl_body_tex = wrap_scripts_in_plain(decl_body, lang)
     decl_trans_tex = wrap_scripts_in_plain(translation, lang) if translation else ""
 

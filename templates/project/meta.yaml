@@ -38,9 +38,11 @@ published_date: null # YYYY-MM-DD upon promotion to projects/
 last_verified: null # YYYY-MM-DD of latest independent adversarial audit
 verification_summary: "Pending independent AI adversarial review."
 ai_provenance:
-  drafting_models: [] # exact model names and versions
+  drafting_models: [] # exact model names and companies (including every rework model)
+  # minor_revision_models: [] # maintainer exception only (WORKFLOW.md Stage 5)
   verifier_models: [] # must come from a different company than every drafting model
 
+# Keep verification status and audit wording out of summary (WORKFLOW.md Stage 4).
 summary: >
   2-3 sentence objective summary suitable for PROJECTS.md and future website cards,
   clearly stating the mainstream baseline and what the verified primary record shows.

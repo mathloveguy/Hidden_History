@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Localized `.tex`/`.pdf` structural cleanup
+
+Removed duplicate bold AI notice paragraphs below the Declaration rules in the Korean, Japanese, and Chinese editions and stripped leaked fullwidth claim tags (`C01`, `C02`) from subsection headings in the Japanese and Chinese editions, then rebuilt and visually inspected those three PDFs. Only localized `.tex`/`.pdf` structural/typesetting cleanups were applied; the audited English manuscript, sources, claims, and verification report remain unchanged.
+
 ## [1.0.0] - 2026-12-29
 ### Published (`ai-independently-verified`)
 - Promoted after independent cross-company verification (`PASS`, round 3, audited version 0.2.2).

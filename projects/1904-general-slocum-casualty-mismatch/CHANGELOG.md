@@ -4,6 +4,14 @@ All substantive changes, independent verification outcomes, external disputes, a
 
 ---
 
+## 2027-01-01 — English `.tex`/`.pdf` structural cleanup
+
+Rebuilt `manuscripts/1904-general-slocum-casualty-mismatch-en.tex` and `.pdf` via `scripts/build_manuscripts.py --lang en` so the leaked `Verification Status` and `Confidence Tier · Finding Type` preamble lines (previously L78–80) are stripped below the Declaration rules without altering prose, citations, bibliography, or the AI Notice. Only `en.tex`, `en.pdf`, and this changelog entry were updated; `manuscripts/en.md`, `meta.yaml`, `claims.yaml`, `sources.yaml`, `README.md`, and `VERIFICATION_REPORT.md` remain unchanged.
+
+## 2027-01-01 — German `.tex`/`.pdf` structural cleanup
+
+Removed leaked `Verifikationsstatus`, `Konfidenzstufe`, and `Befundtyp` metadata lines below the Declaration rules in `manuscripts/1904-general-slocum-casualty-mismatch-de.tex`, then rebuilt and visually inspected the German PDF. Only localized `.tex`/`.pdf` structural/typesetting cleanups were applied; the audited English manuscript, sources, claims, and verification report remain unchanged.
+
 ## 2026-12-31 — English PDF typesetting fix
 
 Decoded the HTML non-breaking space entity (`&nbsp;`) in ordinary prose inside `scripts/build_manuscripts.py` so the English PDF renders “There were 431 survivors.” without a literal `\&nbsp;` escape (preserving code spans unchanged). Rebuilt and visually inspected the English PDF. The verified English Markdown (`manuscripts/en.md`), citations, and independent verdict are unchanged. No human review took place.

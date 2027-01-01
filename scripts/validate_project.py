@@ -115,8 +115,24 @@ FAIL_CELL_RE = re.compile(r"\|[ \t]*[*`]*FAIL[*`]*[ \t]*(?=\|)")
 
 # Draft wording that would be false in a published project
 UNAUDITED_WORDING_RE = re.compile(
-    r"author-claimed|not\W{1,6}(?:yet\W{1,6})?been\W{1,6}audited|not\W{1,6}yet\W{1,6}(?:been\W{1,6})?verified",
+    r"author-claimed|not\W{1,6}(?:yet\W{1,6})?been\W{1,6}audited|not\W{1,6}yet\W{1,6}(?:been\W{1,6})?verified"
+    r"|아직\s*(?:독립.{0,20})?검증"
+    r"|noch\s+nicht\s+(?:unabhängig\s+)?(?:geprüft|verifiziert)"
+    r"|尚未.{0,15}(?:独立|单独)?(?:审核|核验|验证)"
+    r"|aún\s+no\s+(?:ha\s+sido\s+)?verificad"
+    r"|non\s+encore\s+(?:été\s+)?vérifié"
+    r"|まだ.{0,15}検証されて",
     re.IGNORECASE,
+)
+_TEX_CLAIM_ID = r"(?:\\codetag\{)?C\d{2,}(?:\})?"
+TEX_CLAIM_TAG_RE = re.compile(
+    rf"(?:\(|\uff08)\s*{_TEX_CLAIM_ID}(?:\s*[,;&–—、-]\s*{_TEX_CLAIM_ID})*\s*(?:\)|\uff09)|\\codetag\{{C\d{{2,}}\}}"
+)
+TEX_STUB_REF_RE = re.compile(r"\\nolinkurl\{\.\./(?:sources\.(?:md|yaml)|claims\.yaml|translations/)\}")
+TEX_LEAKED_META_RE = re.compile(
+    r"\\textbf\{(?:Slug|Finding Type|Verification Status|Confidence Tier|Edition Language|"
+    r"Verifikationsstatus|Konfidenzstufe|Befundtyp|"
+    r"AI 기반 연구 고지|AIによる研究である旨|人工智能研究声明|এআই-ভিত্তিক গবেষণার ঘোষণা)\}"
 )
 PENDING_TEXT_RE = re.compile(r"^\s*(?:pending|populated during stage 5)\b", re.IGNORECASE)
 PLACEHOLDER_PID_RE = re.compile(
@@ -920,6 +936,14 @@ def validate_markdown_files(
             links = set(re.findall(r"\\hyperlink\{src:([^{}]+)\}", tex_text))
             if unknown := (links | present) - source_ids:
                 result.error(f"{rel} refers to unknown sources: {sorted(unknown)}")
+        if mode == "published":
+            rel = tex_path.relative_to(project_dir)
+            if m_claim := TEX_CLAIM_TAG_RE.search(tex_text):
+                result.error(f"{rel} still contains internal claim tag {m_claim.group(0)!r}")
+            if m_stub := TEX_STUB_REF_RE.search(tex_text):
+                result.error(f"{rel} still contains internal repository reference {m_stub.group(0)!r}")
+            if m_meta := TEX_LEAKED_META_RE.search(tex_text):
+                result.error(f"{rel} contains leaked preamble metadata or duplicate AI notice {m_meta.group(0)!r}")
     for pdf_path in manuscript_pdf_files:
         # A partial copy can have a valid header while missing its trailer.
         with pdf_path.open("rb") as pdf:

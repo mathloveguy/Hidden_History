@@ -1,5 +1,6 @@
 # Session Handoff — `<project-slug>`
 
+- **Active Owner:** `<none | session/model holding edit lock while editing>`
 - **Last Updated:** YYYY-MM-DD HH:MM
 - **Current Stage:** `Stage 0` / `Stage 1` / `Stage 2` / `Stage 3` / `Stage 4` / `Stage 5` / `Stage 6` / `Stage 7`
 - **Current Role Completed:** `<Scout / Archivist / Philologist / Historian / Independent Verifier>`

@@ -128,10 +128,13 @@ class BuildManuscriptsTests(unittest.TestCase):
 
     def test_strip_internal_claim_tags(self) -> None:
         self.assertEqual(strip_internal_claim_tags("Finding (`C01`)"), "Finding")
+        self.assertEqual(strip_internal_claim_tags("Finding（C01）"), "Finding")
+        self.assertEqual(strip_internal_claim_tags("Finding（`C01`）"), "Finding")
         self.assertEqual(strip_internal_claim_tags("Text [P01] [C01] [C02]."), "Text [P01].")
         self.assertEqual(strip_internal_claim_tags("See [C01](claims.yaml)"), "See [C01](claims.yaml)")
         self.assertEqual(strip_internal_claim_tags("“Code [C01]”"), "“Code [C01]”")
         self.assertEqual(strip_internal_claim_tags("Text (C01, C02)."), "Text.")
+        self.assertEqual(strip_internal_claim_tags("Text（C01、C02）。"), "Text。")
         self.assertEqual(strip_internal_claim_tags("Text (`C01`, `C02`) [P01]."), "Text [P01].")
 
     def test_citation_hyperlinks_and_smart_quotes(self) -> None:
@@ -282,6 +285,84 @@ class BuildManuscriptsTests(unittest.TestCase):
         self.assertIn("This edition is an AI translation", fallback)
         english = build_latex_document(SAMPLE_MD, SAMPLE_META, SAMPLE_SOURCES, "en")
         self.assertNotIn("This edition is an AI translation", english)
+
+    def test_minor_and_mixed_revision_notes_cover_all_languages(self) -> None:
+        import build_manuscripts as bm
+
+        for lang in bm.LANG_META:
+            self.assertIn(lang, bm.MINOR_REVISION_NOTES)
+            self.assertIn(lang, bm.MIXED_REVISION_NOTES)
+            meta_same = dict(
+                SAMPLE_META,
+                ai_provenance={
+                    "drafting_models": ["OpenAI GPT-5"],
+                    "minor_revision_models": ["Anthropic Claude Sonnet 4"],
+                    "verifier_models": ["Anthropic Claude Sonnet 4"],
+                },
+            )
+            tex_same = build_latex_document(SAMPLE_MD, meta_same, SAMPLE_SOURCES, lang)
+            self.assertIn(r"\section*{", tex_same)
+            meta_mixed = dict(
+                SAMPLE_META,
+                ai_provenance={
+                    "drafting_models": ["OpenAI GPT-5"],
+                    "minor_revision_models": ["Google Gemini 2.5 Pro", "Anthropic Claude Sonnet 4"],
+                    "verifier_models": ["Anthropic Claude Sonnet 4"],
+                },
+            )
+            tex_mixed = build_latex_document(SAMPLE_MD, meta_mixed, SAMPLE_SOURCES, lang)
+            self.assertIn(r"\section*{", tex_mixed)
+            self.assertNotEqual(tex_same, tex_mixed)
+
+    def test_localized_ref_stubs_and_bold_preamble_notices_stripped(self) -> None:
+        for heading in ("参考资料", "參考資料", "Literatur und Quellen", "Quellen und Literatur"):
+            md = SAMPLE_MD + f"\n\n## {heading}\n\nSee [sources](../sources.md).\n"
+            tex = build_latex_document(md, SAMPLE_META, SAMPLE_SOURCES, "de")
+            self.assertNotIn("../sources.md", tex)
+            self.assertNotIn(heading, tex)
+
+        preamble_md = SAMPLE_MD.replace(
+            "# Sample Treaty Study\n",
+            "# Sample Treaty Study\n\n"
+            "**Orthographic Note:** Retained 1864 spelling.\n"
+            "**Verification Status:** ai-independently-verified\n"
+            "**Confidence Tier:** DIRECT-PRIMARY\n"
+            "**Verifikationsstatus:** ai-independently-verified\n"
+            "**AI-Based Research Notice:** AI agents drafted this study\n"
+            "across **multiple** wrapped lines without a blank line before the next note.\n"
+            "**Another Editorial Note:** Also retained.\n"
+            "**AI 기반 연구 고지:** draft notice.\n"
+            "**AIによる研究である旨の告知:** draft notice.\n"
+            "**人工智能研究声明：** draft notice.\n"
+            "**এআই-ভিত্তিক গবেষণার ঘোষণা:** draft notice.\n",
+            1,
+        )
+        tex = build_latex_document(preamble_md, SAMPLE_META, SAMPLE_SOURCES, "en")
+        for leaked in (
+            "Verification Status",
+            "Confidence Tier",
+            "Verifikationsstatus",
+            "wrapped lines",
+            "AI 기반 연구 고지",
+            "AIによる研究である旨の告知",
+            "人工智能研究声明",
+            "এআই-ভিত্তিক গবেষণার ঘোষণা",
+        ):
+            self.assertNotIn(leaked, tex)
+        self.assertIn("Orthographic Note", tex)
+        self.assertIn("Another Editorial Note", tex)
+
+    def test_indic_wrap_scripts_moves_unmatched_delimiters_outside(self) -> None:
+        bn = wrap_scripts_in_plain('পাঠ (বাংলা “was estimated at 60,000”), পাঠে Smith (1900) ও Messrs.’ দেখা যায়।', "bn")
+        self.assertIn(r'{\latinfont was estimated at 60,000}”),', bn)
+        self.assertIn(r'{\latinfont Smith (1900)}', bn)
+        self.assertIn(r'{\latinfont Messrs.’}', bn)
+        hi = wrap_scripts_in_plain('पाठ (हिन्दी “AI”), आगे (Smith 1900) व Soldiers.’ देखें।', "hi")
+        self.assertIn(r'{\latinfont AI}”),', hi)
+        self.assertIn(r'({\latinfont Smith 1900})', hi)
+        self.assertIn(r'{\latinfont Soldiers.’}', hi)
+        te = wrap_scripts_in_plain('పాఠం (తెలుగు “quote”)] తర్వాత', "te")
+        self.assertIn(r'{\latinfont quote}”)]', te)
 
 
 class RecompileTeXTests(unittest.TestCase):

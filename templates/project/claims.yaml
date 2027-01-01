@@ -10,7 +10,7 @@ claims:
         note: "Which words or figures changed in this version."
     verification_status: "author-claimed" # author-claimed | ai-independently-verified | contested | retracted
     confidence_tier: "PROVISIONAL-HYPOTHESIS" # raise only when the evidence supports it: DIRECT-PRIMARY | CORROBORATED-SYNTHESIS | PROVISIONAL-HYPOTHESIS
-    supporting_sources:
+    supporting_sources: # P## or S## only; never M## (Tier 4 belongs in baseline_sources or counter_or_nuance_sources)
       - source_id: "P01"
         locator: "Article / Page / Folio"
         note: "Exact alignment with original-language text."

@@ -5,6 +5,7 @@
 - **Verification Status:** `author-claimed`
 - **Confidence Tier:** `DIRECT-PRIMARY` / `CORROBORATED-SYNTHESIS` / `PROVISIONAL-HYPOTHESIS`
 - **Edition Language:** English (`en`)
+- **AI-Based Research Notice:** AI-based research, not yet independently verified. The repository author has not verified it and assumes no responsibility for its accuracy.
 
 ---
 

@@ -11,6 +11,7 @@
 - **Drafting Model(s):** `<exact model names and companies>`
 - **Verifier Model:** `<exact model name; must come from a different company than every drafting model>`
 - **Final Verdict:** `PASS` | `PASS WITH MINOR REVISIONS` | `FAIL / REWORK`
+<!-- Do NOT add a second verdict unless copying the exact verdict to the very last line of the file without a "- " bullet marker (e.g., "**Final Verdict:** PASS"). -->
 
 ---
 
@@ -66,3 +67,5 @@
 
 ## 7. Required Revisions / Failure Defects (If Not Clean `PASS`)
 1. ...
+
+<!-- Optional closing repeat: if used, must sit on the final line with NO "- " list marker and match the header verdict verbatim. -->

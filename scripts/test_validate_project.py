@@ -209,6 +209,61 @@ class ValidateProjectTests(unittest.TestCase):
         self.assertFalse(res.ok)
         self.assertTrue(any(".tex still contains draft wording" in e for e in res.errors), res.errors)
 
+    def test_verified_edition_rejects_localized_draft_wording_but_allows_non_human_notice(self) -> None:
+        for idx, bad in enumerate((
+            "아직 독립 검증을 거치지 않았습니다.",
+            "noch nicht verifiziert",
+            "尚未审核",
+        )):
+            pkg = make_valid_package(self.tmpdir, slug=f"180{idx}-bad-draft", published=True)
+            tex = next(iter(sorted((pkg / "manuscripts").glob("*.tex"))))
+            tex.write_text(tex.read_text(encoding="utf-8") + "\n" + bad + "\n", encoding="utf-8")
+            res = validate_project(pkg, mode="published")
+            self.assertFalse(res.ok, bad)
+            self.assertTrue(any(".tex still contains draft wording" in e for e in res.errors), res.errors)
+
+        ok_pkg = make_valid_package(self.tmpdir, slug="1809-ok-notice", published=True)
+        tex = next(iter(sorted((ok_pkg / "manuscripts").glob("*.tex"))))
+        tex.write_text(tex.read_text(encoding="utf-8") + "\n인간 연구자의 검증은 거치지 않았으므로\n", encoding="utf-8")
+        res_ok = validate_project(ok_pkg, mode="published")
+        self.assertTrue(res_ok.ok, res_ok.errors)
+
+    def test_published_tex_rejects_leaked_claim_tags_stub_links_and_localized_metadata(self) -> None:
+        cases = (
+            ("1810-claim-plain", "Body text (C01).", "internal claim tag"),
+            ("1811-claim-fullwidth", "Body text（\\codetag{C01}）。", "internal claim tag"),
+            ("1812-claim-multi", "Body text (C01, C02).", "internal claim tag"),
+            ("1813-claim-range", "Body text (C01–C03).", "internal claim tag"),
+            ("1814-claim-cjk-multi", "Body text（C01、C02）。", "internal claim tag"),
+            ("1815-stub-md", "\\nolinkurl{../sources.md}", "internal repository reference"),
+            ("1816-stub-yaml", "See \\nolinkurl{../sources.yaml}", "internal repository reference"),
+            ("1817-meta-de", "\\textbf{Verifikationsstatus} \\codetag{ai-independently-verified}", "leaked preamble metadata"),
+            ("1818-meta-ai-ko", "\\textbf{AI 기반 연구 고지} draft.", "leaked preamble metadata"),
+            ("1819-meta-en-vs", "\\textbf{Verification Status} \\codetag{ai-independently-verified}", "leaked preamble metadata"),
+            ("1820-meta-en-ct", "\\textbf{Confidence Tier} \\codetag{DIRECT-PRIMARY}", "leaked preamble metadata"),
+            ("1821-meta-en-ft", "\\textbf{Finding Type} \\codetag{Type C}", "leaked preamble metadata"),
+            ("1822-meta-en-slug", "\\textbf{Slug} \\codetag{1822-meta-en-slug}", "leaked preamble metadata"),
+            ("1823-meta-en-lang", "\\textbf{Edition Language} English", "leaked preamble metadata"),
+        )
+        for slug, snippet, expected in cases:
+            pkg = make_valid_package(self.tmpdir, slug=slug, published=True)
+            tex = next(iter(sorted((pkg / "manuscripts").glob("*.tex"))))
+            tex.write_text(tex.read_text(encoding="utf-8") + "\n" + snippet + "\n", encoding="utf-8")
+            res = validate_project(pkg, mode="published")
+            self.assertFalse(res.ok, f"{slug} unexpectedly passed")
+            self.assertTrue(any(expected in e for e in res.errors), f"{slug}: {res.errors}")
+
+        ok_pkg = make_valid_package(self.tmpdir, slug="1824-tex-comments-and-prose", published=True)
+        tex = next(iter(sorted((ok_pkg / "manuscripts").glob("*.tex"))))
+        tex.write_text(
+            tex.read_text(encoding="utf-8")
+            + "\n% comment with (C01, C02) and \\textbf{Slug}\n"
+            + "Series (C01 compounds and C02 derivatives) or Model C1.\n",
+            encoding="utf-8",
+        )
+        res_ok = validate_project(ok_pkg, mode="published")
+        self.assertTrue(res_ok.ok, res_ok.errors)
+
     def test_missing_persistent_id_and_snapshot_fails(self) -> None:
         pkg = make_valid_package(self.tmpdir, published=False)
         s_path = pkg / "sources.yaml"
