@@ -1,0 +1,21 @@
+table,category,province,printed_morgen,app3_p9_total_morgen,printed_pct,calc_pct_app3_denom,diff_pp_app3,implied_denom_morgen,notes
+a,Native Reserves,Cape,7115561,83749093,8·47,8.4963,0.0263,"84,008,985",Minor truncation outlier (8.4963% truncates to 8.49% vs. printed 8.47%)
+a,Native Reserves,Natal,2897120,10620643,22·83,27.2782,4.4482,"12,689,969","ANOMALY: 5,141,895 / 22,515,765 = 22.8369% (truncated 22.83%) from 1M-acre sum error on App. III p. 6"
+a,Native Reserves,Transvaal,1077513,33390596,3·22,3.2270,0.007,"33,463,137",
+a,Native Reserves,Orange Free State,74290,15236626,·48,0.4876,0.0076,"15,477,083",
+a,Native Reserves,Union,11164484,142996958,7·13,7.8075,0.6775,"156,584,628","ANOMALY: 11,164,484 / 142,996,958 = 7.8075%, not 7.13% (implied denom 156.58M morgen; see limits)"
+b,Mission Reserves and Mission Lands,Cape,238074,83749093,·28,0.2843,0.0043,"85,026,429",
+b,Mission Reserves and Mission Lands,Natal,152507,10620643,1·42,1.4359,0.0159,"10,739,930",Minor truncation outlier (1.4359% truncates to 1.43% vs. printed 1.42%)
+b,Mission Reserves and Mission Lands,Transvaal,116331,33390596,·34,0.3484,0.0084,"34,215,000",
+b,Mission Reserves and Mission Lands,Orange Free State,31431,15236626,·20,0.2063,0.0063,"15,715,500",
+b,Mission Reserves and Mission Lands,Union,538343,142996958,·36,0.3765,0.0165,"149,539,722",Minor truncation outlier (0.3765% truncates to 0.37% vs. printed .36%)
+c,Native-owned Lands,Cape,397973,83749093,·47,0.4752,0.0052,"84,675,106",
+c,Native-owned Lands,Natal,176834,10620643,1·66,1.6650,0.005,"10,652,651",
+c,Native-owned Lands,Transvaal,298731,33390596,·89,0.8947,0.0047,"33,565,281",
+c,Native-owned Lands,Orange Free State,128501,15236626,·84,0.8434,0.0034,"15,297,738",
+c,Native-owned Lands,Union,1002039,142996958,·70,0.7007,0.0007,"143,148,429",
+d,Crown Lands,Cape,58998,83749093,·07,0.0704,0.0004,"84,282,857",
+d,Crown Lands,Natal,340802,10620643,3·20,3.2089,0.0089,"10,650,062",
+d,Crown Lands,Transvaal,542480,33390596,1·62,1.6246,0.0046,"33,486,420",
+d,Crown Lands,Orange Free State,0,15236626,..,0.0000,,,
+d,Crown Lands,Union,942280,142996958,·65,0.6590,0.009,"144,966,154",

@@ -58,10 +58,26 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 | [1904-head-tax-working-time](projects/1904-head-tax-working-time/) | How Long Was Five Hundred Dollars? | North America (1885–1913) | [en](projects/1904-head-tax-working-time/manuscripts/1904-head-tax-working-time-en.pdf) · [fr](projects/1904-head-tax-working-time/manuscripts/1904-head-tax-working-time-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 | [1899-san-ciriaco-hurricane-damage](projects/1899-san-ciriaco-hurricane-damage/) | Pesos, Dollars, and Excess Deaths: Damage and Mortality Figures for the 1899 San Ciriaco Hurricane in Puerto Rico | Caribbean & North America (1899–1903) | [en](projects/1899-san-ciriaco-hurricane-damage/manuscripts/1899-san-ciriaco-hurricane-damage-en.pdf) · [es](projects/1899-san-ciriaco-hurricane-damage/manuscripts/1899-san-ciriaco-hurricane-damage-es.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2027-01-02 |
 | [1793-philadelphia-yellow-fever-mortality](projects/1793-philadelphia-yellow-fever-mortality/) | 4,031 to 4,044 Burials, 305 Annual Black Burials: Auditing Mortality Figures for the 1793 Philadelphia Yellow Fever Epidemic | North America (1793–1794) | [en](projects/1793-philadelphia-yellow-fever-mortality/manuscripts/1793-philadelphia-yellow-fever-mortality-en.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2027-01-02 |
+| [1916-beaumont-commission-reserve-percentages](projects/1916-beaumont-commission-reserve-percentages/) | The Missing Million Acres: Internal Arithmetic Discrepancies in South Africa's 1916 Beaumont Commission Report | Southern Africa (1913–1916) | [en](projects/1916-beaumont-commission-reserve-percentages/manuscripts/1916-beaumont-commission-reserve-percentages-en.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2027-01-02 |
+| [1838-treaty-of-balta-liman](projects/1838-treaty-of-balta-liman/) | The 1838 Treaty of Balta Liman: Additional Articles, Two-Tier Transit Duties, and Reference-Work Compression | Ottoman Empire / Eastern Mediterranean & United Kingdom / Western Europe (1838–1839) | [en](projects/1838-treaty-of-balta-liman/manuscripts/1838-treaty-of-balta-liman-en.pdf) · [fr](projects/1838-treaty-of-balta-liman/manuscripts/1838-treaty-of-balta-liman-fr.pdf) · [tr](projects/1838-treaty-of-balta-liman/manuscripts/1838-treaty-of-balta-liman-tr.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2027-01-02 |
 
 ---
 
 ## Project Summaries
+
+### [1916-beaumont-commission-reserve-percentages](projects/1916-beaumont-commission-reserve-percentages/) — The Missing Million Acres: Internal Arithmetic Discrepancies in South Africa's 1916 Beaumont Commission Report
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2027-01-02)*
+
+Table (a) of the 1916 Beaumont Commission report prints Native Reserves as 22.83% of Natal and 7.13% of the Union of South Africa. The report's own district returns give 27.28% and 7.81%. A printed addition that is one million acres short accounts for the Natal figure; the origin of the Union figure is not resolved. The 7.13% figure appears in reference articles today.
+
+[English manuscript](projects/1916-beaumont-commission-reserve-percentages/manuscripts/en.md) · [Sources](projects/1916-beaumont-commission-reserve-percentages/sources.md) · [Claims](projects/1916-beaumont-commission-reserve-percentages/claims.yaml) · [Independent report](projects/1916-beaumont-commission-reserve-percentages/VERIFICATION_REPORT.md)
+
+### [1838-treaty-of-balta-liman](projects/1838-treaty-of-balta-liman/) — The 1838 Treaty of Balta Liman: Additional Articles, Two-Tier Transit Duties, and Reference-Work Compression
+*`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2027-01-02)*
+
+The 1838 Anglo-Ottoman commercial convention carried additional articles with two different transit rules: no charge on British goods passing through the Straits, and only the 3% import duty on goods brought into Turkey to be sent on to other countries. The four Wikipedia editions examined omit or flatten these rules, and the English article omits all three additional articles. Turkish scholarship had already printed both rules; the Ottoman-Turkish printed original was not inspected.
+
+[English manuscript](projects/1838-treaty-of-balta-liman/manuscripts/en.md) · [Sources](projects/1838-treaty-of-balta-liman/sources.md) · [Claims](projects/1838-treaty-of-balta-liman/claims.yaml) · [Independent report](projects/1838-treaty-of-balta-liman/VERIFICATION_REPORT.md)
 
 ### [1793-philadelphia-yellow-fever-mortality](projects/1793-philadelphia-yellow-fever-mortality/) — 4,031 to 4,044 Burials, 305 Annual Black Burials: Auditing Mortality Figures for the 1793 Philadelphia Yellow Fever Epidemic
 *`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2027-01-02)*

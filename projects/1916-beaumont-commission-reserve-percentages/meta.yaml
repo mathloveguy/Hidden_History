@@ -1,0 +1,64 @@
+slug: "1916-beaumont-commission-reserve-percentages"
+title: "The Missing Million Acres: Internal Arithmetic Discrepancies in South Africa's 1916 Beaumont Commission Report"
+subtitle: "Tracing Table (a)'s printed 22.83% (Natal) and 7.13% (Union) reserve shares to Appendix III, page 5 density checks, and Appendix V"
+
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+
+regions:
+  - "Southern Africa"
+countries_modern:
+  - "South Africa"
+time_period:
+  start_year: 1913
+  end_year: 1916
+  label: "Early 20th Century"
+
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+  secondary_sources:
+    - "en"
+
+tags:
+  - "south-africa"
+  - "natives-land-act-1913"
+  - "beaumont-commission"
+  - "land-dispossession"
+  - "statistical-forensics"
+  - "colonial-archives"
+
+version: "1.0.0"
+published_date: "2027-01-02"
+last_verified: "2027-01-02"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on 2027-01-02, after round 1 asked for bounded revisions; those fixes had no cross-company check). The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "Google Gemini Neon (XHigh)"
+    - "Google Gemini Hydrogen (XHigh)"
+    - "Google Gemini Neon (High)"
+  minor_revision_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+
+summary: >
+  A forensic audit of South Africa's 1916 Natives Land Commission report
+  ([U.G. 19—'16.], Vol. I) shows that two headline figures in Table (a) (p. 3)—Natal
+  Native Reserves at 22.83% and Union Native Reserves at 7.13%—conflict with the
+  report's own district returns and density tables, which yield 27.28% (Natal) and
+  7.81% (Union) on the Commission's land-area denominator (Appendix III, p. 9, Col. 12).
+  A one-million-acre addition error on Appendix III, page 6 (5,141,895 printed for
+  6,141,895 acres) accounts arithmetically for Natal's 22.83%, while the clerical origin
+  of the Union's 7.13% remains unresolved; alongside four further within-table
+  discrepancies, besides three isolated cell slips,—a +10,000-acre Natal Col. (6) sum error (App. III, p. 6), a
+  double-counted Transkei subtotal and -70-morgen shortfall in Cape Col. (7) (App. III,
+  pp. 3–4), a +4-morgen Natal Recommended Areas sum slip (p. 44, reproduced in Afrikaans
+  Wikipedia), and a tenfold decimal slip on Appendix V (588,778 sq. Miles for 58,878)—
+  the report's 7.13% figure passed into Wikipedia reference entries (including Afrikaans
+  and German/English pages), where German-to-English translation also turned hectares
+  into acres.

@@ -1,0 +1,13 @@
+column,natal_proper_acres,zululand_acres,true_sum_acres,printed_total_p6_acres,diff_p6_acres,true_sum_div_2_12_morgen,printed_p9_morgen,diff_p9_vs_conv,pct_of_natal_using_p6_printed,pct_of_natal_using_true_sum,notes
+(1) Native Reserves or Locations,2259904,3881991,6141895,5141895,-1000000,2897120.28,2897120,-0.28,22.8369,27.2782,"1,000,000-acre carry error on p. 6; p. 9 converts true sum"
+(2) Mission Lands and Mission Reserves,313867,9447,323314,323314,0,152506.60,152507,+0.40,1.4359,1.4359,
+(3) Native owned Farms,359708,15181,374889,374889,0,176834.43,176834,-0.43,1.6650,1.6650,
+(4) Crown Lands occupied by Natives,203229,519272,722501,722501,0,340802.36,340802,-0.36,3.2089,3.2089,
+"(5) European-owned unoccupied by Europeans, occupied by Natives",2043697,102037,2145734,2145734,0,1012138.68,1012139,+0.32,9.5299,9.5299,
+(6) Total extent land under Native occupation,5180405,4527928,9708333,9718333,10000,4579402.36,4579402,-0.36,43.1623,43.1179,"+10,000-acre error on p. 6; p. 9 converts true sum"
+(7) Total extent scheduled Native Areas,2414203,3887100,6301303,6301303,0,2972312.74,2972312,-0.74,27.9862,27.9862,"11 Zululand districts sum cleanly to printed 3,887,100 acres (Hlabisa = 334,000b on original page image; JBIG2 PDF mask renders 4 as 1)"
+(8) Crown Lands not reserved for any special purpose,204014,1149321,1353335,1353335,0,638365.57,638365,-0.57,6.0106,6.0106,
+"(9) Crown Lands reserved (Forest, etc.)",45722,298330,344052,344052,0,162288.68,162289,+0.32,1.5280,1.5280,
+(10) European owned Farms other than Col. 5 incl. Crown Land leased,10255882,650874,10906756,10906756,0,5144696.23,5144696,-0.23,48.4405,48.4405,
+(11) Urban Areas,178637,24652,203289,203289,0,95891.04,95891,-0.04,0.9029,0.9029,
+(12) Total Area of District/Province,15864660,6651105,22515765,22515765,0,10620643.87,10620643,-0.87,100.0000,100.0000,

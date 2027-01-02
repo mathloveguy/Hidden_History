@@ -1,0 +1,69 @@
+# Machine-readable project metadata
+slug: "1838-treaty-of-balta-liman"
+title: "The 1838 Treaty of Balta Liman: Additional Articles, Two-Tier Transit Duties, and Reference-Work Compression"
+subtitle: "Comparing the 1855 Foreign Office print, French diplomatic compilations, and the parallel Franco-Ottoman Convention against four Wikipedia editions and Turkish scholarship"
+
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "CORROBORATED-SYNTHESIS"
+
+regions:
+  - "Ottoman Empire / Eastern Mediterranean"
+  - "United Kingdom / Western Europe"
+countries_modern:
+  - "Turkey"
+  - "United Kingdom"
+  - "Egypt"
+time_period:
+  start_year: 1838
+  end_year: 1839
+  label: "19th Century (1838–1839)"
+
+languages:
+  manuscripts:
+    - "en"
+    - "fr"
+    - "tr"
+  primary_sources:
+    - "en"
+    - "fr"
+  secondary_sources:
+    - "tr"
+
+tags:
+  - "ottoman-empire"
+  - "great-britain"
+  - "commercial-treaty"
+  - "customs-tariffs"
+  - "transit-duties"
+  - "capitulations"
+  - "balta-liman"
+
+version: "1.0.0"
+published_date: "2027-01-02"
+last_verified: "2027-01-02"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on 2027-01-02, after round 1 asked for bounded revisions; those fixes had no cross-company check). The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "Google Gemini Neon (XHigh)"
+    - "Google Gemini Helium (High)"
+    - "Google Gemini Neon (High)"
+  minor_revision_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+
+summary: >
+  Cross-archival comparison of the 16 August 1838 Anglo-Ottoman Convention of Commerce
+  and Navigation (Treaty of Balta Liman) across the 1855 British Foreign Office print,
+  Martens and Murhard (1840), Martens and Cussy (1846), Noradounghian (1900), and the
+  parallel 25 November 1838 Franco-Ottoman Convention against English, Turkish, Arabic,
+  and French Wikipedia articles and Turkish specialist scholarship. The primary texts
+  separate a 3% import duty plus 2% fixed interior/sale duty (Additional Article I) from
+  two distinct transit rules in Additional Article III: no charge whatsoever on Straits
+  transit of British goods (including foreign goods charged in British vessels and
+  belonging to British subjects), and 3% on goods imported for transmission to other countries. The English
+  Wikipedia article omits all three Additional Articles and the 16 November 1838 Joint
+  Explanatory Declaration, mislabeling the 2% and 9% fixed interior duties as transit
+  levies.

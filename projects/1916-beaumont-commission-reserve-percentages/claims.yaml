@@ -1,0 +1,199 @@
+claims:
+  - id: "C01"
+    core: true
+    statement: >
+      In [U.G. 19—'16.] (1916), Table (a) (p. 3) prints Natal Native Reserves as
+      2,897,120 morgen and 22·83% of the province, but the 22·83% percentage is
+      accounted for arithmetically by a 1,000,000-acre carry-digit omission error in
+      Appendix III, p. 6, where 2,259,904 (Natal Proper) + 3,881,991 (Zululand) is
+      printed as 5,141,895 acres instead of 6,141,895 acres. Dividing 5,141,895 by
+      22,515,765 acres yields 22.8369% (truncated to 22·83%), whereas the true sum
+      (6,141,895 ÷ 2.12 = 2,897,120.28 morgen) equals 27.28% (27.2782%) of Appendix
+      III's Natal total (10,620,643 morgen).
+    mainstream_contrast: >
+      English Wikipedia's Natives Land Act, 1913 [M01] cites "around 7%" for the Union
+      and Afrikaans Wikipedia [M04] prints 7.13% for the Union without addressing
+      provincial reserve shares; Table (a)'s printed 22.83% for Natal is not flagged or
+      reconciled against Appendix III, p. 6 in the reference baselines audited here.
+    baseline_sources:
+      - source_id: "M01"
+        locator: "Overview paragraph 1 (oldid=1363719743)"
+        note: "Omits Beaumont Commission and provincial percentages altogether."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "Report p. 3 Table (a); p. 5 Tables (b)–(c); App. III pp. 5–6, 9"
+        note: "Headline figures (Table (a), p. 5 Table (c), and App. III p. 6 totals 5,141,895 / 2,259,904 / 3,881,991) confirmed on Internet Archive original JPEG page images; p. 5 density checks (50.08/sq. mi. on the PDF and 6.0 morgen/unit) confirm 2,897,120 morgen is not a misprint. Natal Proper district rows (p. 5) were read on the JBIG2 PDF only."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "p. 41 (Chairman's Minute of Dissent, paragraphs 2, 4, and 8 by this study's own count; the printed paragraphs are unnumbered)"
+        note: "In para. 4, Beaumont writes that 'The area set aside for Native occupation (including Mission Reserves) and preserved for their use by Royal Letters Patent and by the South Africa Act, amount to nearly two and a half million acres, or about 15 per cent. of the whole of Natal.' Para. 4 does not repeat para. 2's four-district exclusion (which concerns 'conditions' in Natal), while para. 8 treats Zululand separately—indicating a different numerator and scope than Table (a)."
+    verifier_notes: "Stage 5 round 1 (2027-01-02): audited with the study; bounded revisions re-checked and passed. See VERIFICATION_REPORT.md sections 4 and 8."
+
+  - id: "C02"
+    core: true
+    statement: >
+      In [U.G. 19—'16.] (1916), Table (a) (p. 3) prints Union Native Reserves as
+      11,164,484 morgen and 7·13% of the Union. Recomputing against Appendix III,
+      p. 9 Col. (12) (142,996,958 morgen) gives 7.81% (7.8075%). Both p. 5 density
+      tables (52.26/sq. mi. and 5.7 morgen/unit) and Appendix III, p. 9 confirm
+      11,164,484 morgen is the exact sum of the four provinces, though the exact
+      clerical cause of the printed 7·13% figure cannot be proved from printed
+      Volume I alone.
+    mainstream_contrast: >
+      English Wikipedia's Native Trust and Land Act, 1936 [M02], German Wikipedia's
+      Development Trust and Land Act [M03], and Afrikaans Wikipedia's Wet op
+      Naturellengrond [M04] all cite 7.13% for the 1913 land allocation; Natives Land
+      Act, 1913 [M01] rounds to 'around 7%'.
+    baseline_sources:
+      - source_id: "M01"
+        locator: "Overview paragraph 1 (oldid=1363719743)"
+        note: "States 'around 7%' without naming [U.G. 19—'16.] or Table (a)."
+      - source_id: "M02"
+        locator: "Lead paragraph 2 (oldid=1367649821)"
+        note: "Explicitly prints '7.13%'."
+      - source_id: "M03"
+        locator: "Wirkungen section, paragraph 1 (oldid=227285244)"
+        note: "Explicitly prints '7,13 %'."
+      - source_id: "M04"
+        locator: "Die kommissie en sy verslag table (oldid=3401403)"
+        note: "Reproduces '11,164,484 | 7.13' verbatim."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "Report p. 3 Table (a); p. 5 Tables (b)–(c); App. III p. 9"
+        note: "Headline Table (a) and App. III p. 9 totals confirmed on Internet Archive original page images; implied denominator for 7.13% is 156,584,628 morgen (~13.59M morgen above Appendix III Col. 12)."
+    counter_or_nuance_sources:
+      - source_id: "S01"
+        locator: "p. 42 (incl. fn. 4)"
+        note: "Feinberg & Horn (2009) equate the reserves with what the Act terms 'scheduled areas' and give the rounded estimate 'approximately 10 million morgen (about 21 million acres; 1 morgen equals about 2·1 acres), just over 7 per cent of South Africa', whereas [P01] Appendix III separates Native Reserves (Col. 1, 11,164,484 morgen) from Scheduled Native Areas (Col. 7, 10,422,935 morgen)."
+    verifier_notes: "Stage 5 round 1 (2027-01-02): audited with the study; bounded revisions re-checked and passed. See VERIFICATION_REPORT.md sections 4 and 8."
+
+  - id: "C03"
+    core: true
+    statement: >
+      Volume I of [U.G. 19—'16.] contains four further verifiable within-table
+      addition or decimal errors (besides three isolated cell slips): (1) Appendix III, p. 6 Col. (6) prints Natal's
+      total Native-occupied area as 9,718,333 acres instead of 5,180,405 + 4,527,928 =
+      9,708,333 acres (+10,000 acres; p. 9 converts the true sum 4,579,402 morgen);
+      (2) Appendix III, p. 4 Col. (7) prints Cape scheduled areas as 10,305,187 morgen,
+      adding Transkei (4,088,150) to a subtotal (6,217,037) that already includes
+      Transkei, while 6,217,037 itself falls 70 morgen short of the 22 Cape Proper
+      district rows (2,128,957, with Queenstown 64,973) plus printed Transkei
+      (4,088,150) = 6,217,107 (p. 9 avoids the double-count by carrying 6,217,037 for
+      a printed Union total of 10,422,935 vs. 10,423,005 with 6,217,107, both 7.29%;
+      on the JBIG2 PDF reading, Transkei's 27 district rows sum to 4,088,151, +1
+      morgen, not re-read on original page images); (3) Report p. 44 (Natal
+      Recommended Areas) prints Totals of 1,861,680 (Col. 2) and 4,637,030 (Col. 3)
+      instead of the 25-row sums 1,861,676 and 4,637,026 morgen (+4 morgen, shifting
+      Union totals to 8,365,744 / 18,324,647 vs. 8,365,740 / 18,324,643 morgen, both
+      12.81%); and (4) Appendix V's chart caption prints '588,778 sq. Miles' instead
+      of 58,878 (10× error; 17,803,475 ÷ 302.38 = 58,877.8, matching provincial sum
+      58,878), while the Union bar slips on 538,342 M (vs. 538,343) and 1,002,034 M
+      (vs. 1,002,039). Minor table outliers also appear: Table (a) p. 3 Cape 8·47%
+      (vs. 8.4963%), Table (b) p. 4 Natal 1·42% (vs. 1.4359%) and Union ·36% (vs.
+      0.3765%), p. 5 Table (b) Union Col. (6) 3·69 (vs. 3.6794), p. 5 Table (c) Cape
+      Mission Lands 8·1 (vs. 9.78), OFS Reserves 4·5 (vs. 4.32) and Native-owned Lands
+      27·5 (vs. 27.36), and Appendix IV p. 9 Cape Col. (7) 3·0 (vs. 7,909,033 ÷
+      1,233,161 = 6.41).
+    mainstream_contrast: >
+      English Wikipedia [M01] prints "around 7%" without mentioning [U.G. 19—'16.]
+      appendices, while [M02]–[M04] cite 7.13% without auditing Appendices III and V,
+      and Afrikaans Wikipedia [M04] reproduces Report p. 44's mis-summed Natal
+      recommended-area total (1,861,680 morgen) and Union total (8,365,744 morgen)
+      verbatim without auditing the district rows.
+    baseline_sources:
+      - source_id: "M01"
+        locator: "Overview paragraph 1 (oldid=1363719743)"
+        note: "Does not inspect or discuss [U.G. 19—'16.] appendices."
+      - source_id: "M04"
+        locator: "Die kommissie en sy verslag provincial recommended-areas table (oldid=3401403)"
+        note: "Reproduces Report p. 44's printed Natal 1,861,680 and Union 8,365,744 totals without auditing row sums."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "Report p. 3 Table (a), p. 4 Table (b), p. 5 Tables (b)–(c), p. 44; App. III pp. 2–4, 6, 9; App. IV p. 9; App. V chart"
+        note: "Core error figures (App. III p. 6 9,718,333; Cape Proper Col. 7 rows and App. III p. 4 10,305,187; p. 44 Natal 1,861,680/4,637,030 vs. 1,861,676/4,637,026; App. V 588,778/538,342/1,002,034; App. IV p. 9 Cape 3·0; p. 5 Table (c) outliers) confirmed on Internet Archive original page images; Transkei district rows and other non-headline district tables were read only on the JBIG2 PDF."
+    counter_or_nuance_sources:
+      - source_id: "P01"
+        locator: "Report p. 2 §7 & p. 3 §10(i)–(ii)"
+        note: "Report explicitly flags wartime staff turnover and warns that returns are 'as accurate as the available data permit'."
+    verifier_notes: "Stage 5 round 1 (2027-01-02): audited with the study; bounded revisions re-checked and passed. See VERIFICATION_REPORT.md sections 4 and 8."
+
+  - id: "C04"
+    core: false
+    statement: >
+      [U.G. 19—'16.] separates Native Reserves (Col. 1, 11,164,484 morgen, 7.81%) from
+      1913 Act Scheduled Native Areas (Col. 7, 10,422,935 morgen printed / 10,423,005
+      morgen adjusting Cape Col. 7 to 6,217,107, both 7.29%), Commission recommended
+      totals (pp. 43–45, 18,324,647 morgen from provincial totals / 18,324,643 morgen
+      from district rows, both 12.81%), and all land under Native occupation (Col. 6,
+      17,803,475 morgen, 12.45%). Sol T. Plaatje's 1916 critique estimated Locations
+      at 'one-eighteenth' (~5.56%) of the Union and argued that inalienability barred
+      individual purchases inside Scheduled Areas (a characterization contrasted with
+      [S01] p. 42), while Act No. 27 of 1913 Section 8(2) exempted Cape
+      franchise-qualifying land transactions.
+    mainstream_contrast: >
+      English Wikipedia [M01] treats the Act's land share generically as 'around 7%'
+      and omits Section 8(2)'s Cape exemption from its Overview summary of tenant/lease
+      bans.
+    baseline_sources:
+      - source_id: "M01"
+        locator: "Overview paragraphs 1–4 (oldid=1363719743)"
+        note: "States 'around 7%' and describes broad prohibitions without noting Section 8(2) in Overview (though Section 8 is summarized later in Content of the Act)."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "App. III pp. 6, 9 Cols. (1), (6), (7); Report pp. 43–45"
+        note: "Separates statutory Scheduled Areas, Reserves, Total Occupied, and Recommended Areas."
+      - source_id: "P02"
+        locator: "pp. 19–20 (IA images n22–n23)"
+        note: "Affected-side primary witness estimating Locations as 'one-eighteenth' and arguing that communal Locations were inalienable."
+      - source_id: "P03"
+        locator: "Sections 1(1), 7(1), and 8(2)"
+        note: "Confirms statutory distinction between Scheduled Areas, the Governor-General exception, OFS Law No. 4 of 1895, and Cape exemption."
+    counter_or_nuance_sources:
+      - source_id: "S01"
+        locator: "pp. 41–43"
+        note: "Shows that Africans purchased additional farms outside reserves in the Transvaal between 1913 and 1936 via Section 1(1) approvals, and states directly on p. 42—contrasting with Plaatje's inalienability account—that 'Africans could buy and sell land freely in the scheduled areas while whites were prohibited from owning land in these locations' (which included previously purchased Cape/Natal land and Transvaal trusteeship land)."
+      - source_id: "M04"
+        locator: "Uitsonderings & 1913 tot 1936 sections (oldid=3401403)"
+        note: "Quotes the opening sentence of [P04] p. 20, par. 167 ('the Natives Land Act has no practical application in the Cape Province', verified verbatim on [U.G. 25—'16.] printed p. 20 / PDF p. 21) and cites 'Thompson v Kama, 1917 A.D. 209' (uninspected here) to argue that all Union-wide '7%' calculations can be discarded, while omitting par. 167's continuation and Beaumont's pars. 168–175 argument."
+      - source_id: "P04"
+        locator: "Printed p. 20 (PDF p. 21), pars. 167–175"
+        note: "Confirms [M04]'s opening-sentence quotation of par. 167 verbatim, then immediately qualifies it: the recognised Cape Native Reserves are Crown lands where no European may acquire land without special permission, and neither communal occupation of Crown land nor Glen Grey individual tenure counts toward the franchise (par. 167), and Beaumont argues there is no valid objection to extending the Act's principle to the Cape (par. 169), estimating that applying the Act to the Cape would affect 'not more than nine individuals in every 1,000 Natives in respect of their right to qualify for the Franchise' (par. 173; limited to franchise qualification)."
+    verifier_notes: "Stage 5 round 1 (2027-01-02): audited with the study; bounded revisions re-checked and passed. See VERIFICATION_REPORT.md sections 4 and 8."
+
+  - id: "C05"
+    core: false
+    statement: >
+      English Wikipedia's Native Trust and Land Act, 1936 [M02] pairs '7.13%' with
+      '9,709,586 acres' (and renders '1.146.451 Hektar' as '1,146,451 acres' and
+      author 'Manfred Kurz' as 'Manfred short'), translating German Wikipedia's [M03]
+      '7,13 % (9.709.586 Hektar)' (where an uninspected footnote to Manfred Kurz
+      1981, p. 27 follows the next sentence). Converting 9,709,586 acres yields
+      4,587,481 morgen (3.21% of 142,996,958 morgen), 9,709,586 hectares yields
+      11,335,956 morgen (7.93%), and 9,709,586 morgen equals 6.79%—none matching
+      7.13%.
+    mainstream_contrast: >
+      [M02] states the 1913 reserve area was '7.13% (9,709,586 acres)', contradicting
+      both its German source's unit ('Hektar') and [U.G. 19—'16.]'s underlying totals.
+    baseline_sources:
+      - source_id: "M02"
+        locator: "Lead paragraph 2 (oldid=1367649821)"
+        note: "Prints '7.13% ({{Convert|9709586|acre}})'."
+      - source_id: "M03"
+        locator: "Wirkungen section, paragraph 1 (oldid=227285244)"
+        note: "Prints '7,13 % (9.709.586 Hektar)'."
+    verification_status: "ai-independently-verified"
+    confidence_tier: "DIRECT-PRIMARY"
+    supporting_sources:
+      - source_id: "P01"
+        locator: "App. III p. 9 Col. (12) (142,996,958 morgen)"
+        note: "Provides exact Union denominator for unit conversion checks (1 morgen = 0.85653 ha = 2.11654 acres)."
+    counter_or_nuance_sources: []
+    verifier_notes: "Stage 5 round 1 (2027-01-02): audited with the study; bounded revisions re-checked and passed. See VERIFICATION_REPORT.md sections 4 and 8."

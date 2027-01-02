@@ -1,0 +1,344 @@
+sources:
+  - id: "P01"
+    tier: "Tier 1"
+    type: "government_report"
+    title: "Report of the Natives Land Commission, Volume I ([U.G. 19—'16.])"
+    author_or_issuer: "Union of South Africa, Natives Land Commission (Sir W. H. Beaumont, Chairman; R. S. Medford, Secretary)"
+    date: "1916-03-02"
+    language: "en"
+    repository: "Internet Archive (University of California / UCLA Library scan)"
+    call_number_or_locator: "Cape Town: Cape Times Limited, Government Printers, 1916; [U.G. 19—'16.]; pp. 1–7, 11, 41–45, App. III pp. 2–9, App. IV p. 9, App. V chart (PDF pp. 1 [title], 5–6 [Contents], 7–13 [Report pp. 1–7], 17 [Report p. 11], 47–51 [Report pp. 41–45], 59 [App. III p. 1], 60–67 [App. III pp. 2–9], 77 [App. IV p. 9], 79 [App. V chart])"
+    canonical_url: "https://archive.org/details/reportofnativesl01sout"
+    persistent_id: "ark:/13960/t72v2tj38"
+    snapshot_url: null
+    accessed_date: "2026-12-31"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "Natal ... 2,897,120 ... 22·83 | Union ... 11,164,484 ... 7·13"
+    notes: >
+      Official statutory report appointed under Section 2 of the Natives Land Act, 1913
+      (Act No. 27 of 1913), presented to both Houses of Parliament by command of the
+      Governor-General (signed Cape Town, 2 March 1916). Compiled from magisterial
+      returns and "the Census Returns of 1911" (cited on p. 3 §10(i)); note staff turnover
+      disclosed on p. 2 and p. 3 §10(i) (Assistant Secretary C. M. Hoffe transferred
+      December 1914; Secretary C. E. Viljoen transferred February 1915; statistics
+      completed by R. S. Medford). Colonial administrative perspective; figures are
+      explicitly labelled "approximate" and exclude municipalities in columns (1)–(10).
+      The Internet Archive PDF copy (reportofnativesl01sout.pdf) uses 300-ppi JBIG2
+      binarized text-mask compression that can substitute individual digits in dense
+      tabular print (for example rendering 4 as 1 in Hlabisa 334,000b, Queenstown
+      64,973, and OFS 74,290). Accordingly, all headline discrepancies—Report p. 3
+      Table (a), p. 5 Table (c), p. 41, pp. 44–45 Natal/Transvaal/OFS totals, App. III
+      p. 3 Cape Proper Col. (7) rows, p. 4 10,305,187, p. 6 5,141,895 / 9,718,333 /
+      Hlabisa 334,000b, p. 9 74,290, App. IV p. 9 Cape 3·0, and App. V 588,778 /
+      538,342 M / 1,002,034 M—are confirmed against uncompressed Internet Archive
+      original JPEG page images, whereas non-headline district tables
+      (Natal Proper p. 5, Transvaal p. 7, OFS p. 8, App. III p. 6 Cols. (2)–(5) and
+      (8)–(12), Transkei district rows p. 4, Cape non-Col. (7) cells, and Cape
+      recommended rows pp. 43–44) were read only from the JBIG2 PDF and are not
+      claimed as visually verified against original page images. Note that [P01]'s own
+      Contents page prints both Vol. I and Vol. II under [U.G. 19—'16.], whereas the
+      separately issued Vol. II [P05] prints [U.G. 22—'16.] and Beaumont's separate
+      Minute [P04] (signed 4th March, 1916) prints [U.G. 25—'16.]. The 1911 Census
+      report itself (cited bibliographically in [S01] fn. 1 as UG 32–'12) was not
+      accessible in open, un-gated archives and remains uninspected here.
+
+  - id: "P02"
+    tier: "Tier 1"
+    type: "monograph"
+    title: "Native Life in South Africa, Before and Since the European War and the Boer Rebellion"
+    author_or_issuer: "Sol. T. Plaatje (Editor of Tsala ea Batho, Kimberley; SANNC Secretary)"
+    date: "1916"
+    language: "en"
+    repository: "Internet Archive (Digital Library of India / LBS National Academy of Administration scan)"
+    call_number_or_locator: "London: P. S. King & Son, Ltd., Orchard House, Westminster, [1916]; pp. 19–21 (IA page images n22–n24) and Ch. III, pp. 46–47 (IA page images n49–n50)"
+    canonical_url: "https://archive.org/details/in.ernet.dli.2015.236312"
+    persistent_id: "ark:/13960/t1kh5xh47"
+    snapshot_url: null
+    accessed_date: "2026-12-31"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "Again, the Locations form but one-eighteenth of the total area of the Union."
+    notes: >
+      Affected-side primary witness written by Sol T. Plaatje as part of the South African
+      Native National Congress (SANNC) campaign in Britain against the Natives Land Act,
+      1913. Authored for a British parliamentary and public audience to expose dispossession
+      and legal contradictions. Visually inspected page scans n4 (title page; no printed
+      date), n6 (frontispiece), n8 (dedication), n22 (p. 19), n23 (p. 20), n24 (p. 21),
+      n36 (p. 33), n37 (p. 34), n49 (p. 46), n50 (p. 47), n62 (p. 59), n66 (p. 63).
+      Plaatje's "one-eighteenth" (~5.56%) is a contemporaneous political estimate preceding
+      [U.G. 19—'16.]'s tables, not a surveyor's return; he also reproduces Act No. 27 of
+      1913 in Chapter III (pp. 46–47 inspected directly on scans n49–n50).
+
+  - id: "P03"
+    tier: "Tier 1"
+    type: "statute"
+    title: "Natives Land Act, 1913 (Act No. 27 of 1913)"
+    author_or_issuer: "Parliament of the Union of South Africa"
+    date: "1913-06-19"
+    language: "en"
+    repository: "Politicsweb online transcript (1913 Natives Land Act: The original text)"
+    call_number_or_locator: "Sections 1(1), 7(1), and 8(2)"
+    canonical_url: "https://www.politicsweb.co.za/news/1913-natives-land-act-the-original-text"
+    persistent_id: null
+    snapshot_url: "https://web.archive.org/web/20190905014732/https://www.politicsweb.co.za/news-and-analysis/1913-natives-land-act-the-original-text"
+    accessed_date: "2026-12-31"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "[...] land outside the scheduled native areas shall, until Parliament, acting upon the report of the commission appointed under this Act, shall have made other provision, be subject to the following provisions, that is to say:- Except with the approval of the Governor General – [...]"
+    notes: >
+      Union statute enacted 19 June 1913 establishing "scheduled native areas" and creating
+      the Commission under Section 2. Cited here solely for statutory terminology, the
+      Governor-General approval exception (Section 1(1)), OFS Law No. 4 of 1895 (Section 7),
+      and the Cape Province franchise exemption (Section 8(2)). The truncated excerpt above
+      omits the opening commencement clause and the operative prohibitions in
+      clauses (a) and (b) barring purchase, hire, or other acquisition between
+      natives and non-natives; the full text of Section 1(1) including clauses (a)
+      and (b) is quoted verbatim in the manuscript from the 1916 print reproduction
+      in [P02] (Ch. III, pp. 46–47, scans n49–n50; the Politicsweb transcript
+      contains wording and orthographical variants relative to [P02], including "be
+      subject to" and "Governor General" for "be subjected to" and
+      "Governor-General—"). Secondary web transcript on Politicsweb; snapshot_url
+      records the 2019-09-05 Wayback Machine capture at its earlier /news-and-analysis/
+      path (HTTP 200 per Availability API; live /save/ returned HTTP 429 on 2026-12-31).
+      Official bound Statutes of the Union of South Africa (1913) scan was not located on
+      Internet Archive.
+
+  - id: "P04"
+    tier: "Tier 1"
+    type: "government_report"
+    title: "Natives Land Commission: Minute addressed to the Honourable the Minister of Native Affairs by the Honourable Sir W. H. Beaumont (Chairman of the Natives Land Commission) ([U.G. 25—'16.])"
+    author_or_issuer: "Union of South Africa, Natives Land Commission (Sir W. H. Beaumont, Chairman)"
+    date: "1916-03-04"
+    language: "en"
+    repository: "University of South Africa (UNISA) Digital Library, Special Book Collection (SC_NL_3 under compound item SBC/41)"
+    call_number_or_locator: "Cape Town: Cape Times Limited, Government Printers, 1916; [U.G. 25—'16.]; wrapper title page (PDF p. 1), printed p. 5 (para. 38; PDF p. 6), printed pp. 19–20 (pars. 161–175, incl. par. 167 on p. 20; PDF pp. 20–21), printed p. 22 (signature dated Cape Town, 4th March, 1916; PDF p. 23), and printed p. 25 (Annexure 1: Zululand; PDF p. 26)"
+    canonical_url: "http://digilibrary.unisa.ac.za/digital/collection/SBC/id/40"
+    persistent_id: null
+    snapshot_url: "https://web.archive.org/web/20260807153919/https://digilibrary.unisa.ac.za/digital/collection/SBC/id/40/"
+    accessed_date: "2027-01-01"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "The areas scheduled under the Act amount to 3,887,100 acres, while the extent actually under Native occupation is 4,525,747 acres, or about two-thirds of the whole area of Zululand."
+    notes: >
+      Official companion parliamentary Minute signed by Chairman Sir W. H. Beaumont
+      at Cape Town on 4th March, 1916 (two days after [P01]), visually inspected on
+      rendered page scans of the 31-page PDF of UNISA Special Book Collection item
+      SBC/40 (wrapper title page [PDF p. 1], printed p. 5 [PDF p. 6], printed pp. 19–20
+      [PDF pp. 20–21], printed p. 22 [PDF p. 23], and printed p. 25 [PDF p. 26]; PDF
+      p. 2 is an unnumbered inner opening page, creating a +1 offset between printed
+      page numbers and PDF page indices).
+      Title page carries printed [U.G. 25—'16.] above struck-through [U.G. 26—'16.],
+      while interior page footers retain [U.G. 26—'16.]. Directly confirms both the
+      command-paper designation [U.G. 25—'16.] and the 4 March 1916 signature date;
+      on p. 5 (para. 38) Beaumont cites 5·73 morgen per unit; on p. 20 (pars. 167–175)
+      he confirms the exact opening sentence of par. 167 quoted by [M04] ("no practical
+      application in the Cape Province"), immediately qualifies it: the recognised Cape
+      Native Reserves are Crown lands closed to European acquisition without special
+      permission, and neither communal Crown-land occupation nor Glen Grey tenure
+      counts toward the franchise; he then argues (pars. 168–175) for
+      extending the Act's principle to the Cape (par. 169), estimating that applying
+      the Act there would affect "not more than nine individuals in every 1,000
+      Natives in respect of their right to qualify for the Franchise" (par. 173,
+      limited to franchise qualification); and on p. 25 (Annexure 1) he
+      states Zululand's scheduled areas as 3,887,100 acres (matching [P01] App. III
+      p. 6's printed and true 11-district sum) alongside 6,551,105 total acres and
+      4,525,747 Native-occupied acres (vs. 6,651,105 and 4,527,928 on [P01] App. III
+      p. 6). Other sections of the 31-page Minute were not inspected here.
+
+  - id: "P05"
+    tier: "Tier 1"
+    type: "government_report"
+    title: "Report of the Natives Land Commission, Volume II ([U.G. 22—'16.])"
+    author_or_issuer: "Union of South Africa, Natives Land Commission (Sir W. H. Beaumont, Chairman)"
+    date: "1916"
+    language: "en"
+    repository: "University of South Africa (UNISA) Digital Library, Special Book Collection (SC_NL_2_Part1 under compound item SBC/41)"
+    call_number_or_locator: "Cape Town: Cape Times Limited, Government Printers, 1916; [U.G. 22—'16.]; title page and first Contents leaf (unnumbered) only (remaining Contents, Minutes of Evidence pp. 1–641, and appendices unmined)"
+    canonical_url: "http://digilibrary.unisa.ac.za/digital/collection/SBC/id/24"
+    persistent_id: null
+    snapshot_url: "https://web.archive.org/web/20260513185225/https://digilibrary.unisa.ac.za/digital/collection/SBC/id/24/"
+    accessed_date: "2027-01-01"
+    license_status: "Public Domain"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    verified_excerpt_original: "REPORT OF THE NATIVES LAND COMMISSION. VOLUME II."
+    notes: >
+      Official second volume of the Beaumont Commission report, visually inspected on
+      rendered PNG scans of UNISA Special Book Collection item SBC/24 (title page and
+      first Contents leaf, unnumbered). Directly grounds the command-paper identifier
+      [U.G. 22—'16.] printed on both the Volume II title page and the first Contents
+      leaf (whereas Volume I [P01]'s Contents page prints [U.G. 19—'16.] for both
+      volumes). Only the title page and first Contents leaf were inspected; the
+      Minutes of Evidence (pp. 1–641) and Volume II appendices were not mined in this
+      statistical audit.
+
+  - id: "S01"
+    tier: "Tier 3"
+    type: "journal_article"
+    title: "South African Territorial Segregation: New Data on African Farm Purchases, 1913–1936"
+    author_or_issuer: "Harvey M. Feinberg and André Horn"
+    date: "2009"
+    language: "en"
+    repository: "Internet Archive mirror of Journal of African History 50(1): 41–60"
+    call_number_or_locator: "pp. 41–43 (incl. fn. 1 on p. 41, fn. 4 on p. 42, and Section 1(1) approvals discussion on p. 43)"
+    canonical_url: "https://archive.org/details/SouthAfricanTerritorialSegregationNewDataOnAfricanFarmPurchases"
+    persistent_id: "doi:10.1017/S0021853708003964"
+    snapshot_url: null
+    accessed_date: "2026-12-31"
+    license_status: "Copyrighted (citation/fair-use only)"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: true
+    notes: >
+      Peer-reviewed specialist study of African farm purchases after 1913. On p. 42 it cites
+      [U.G. 19—'16.] (fn. 4, which lumps both volumes together as "(2 vols.) (UG 19-'16)")
+      and gives the standard rounded estimate of "approximately 10 million morgen (about
+      21 million acres; 1 morgen equals about 2·1 acres), just over 7 per cent of South
+      Africa" for scheduled areas; p. 43 introduces the Governor-General Section 1(1)
+      approval reports for post-1913 Transvaal purchases. Footnote 1 (p. 41) gives the
+      bibliographic citation for the 1911 Census (UG 32–'12, Pretoria, 1913) without
+      printing provincial square-mile area figures. Does not audit or mention Table (a)'s
+      22.83% / 7.13% or Appendix III's 5,141,895 acre carry error.
+
+  - id: "S02"
+    tier: "Tier 3"
+    type: "journal_article"
+    title: "The Historical Context of Land Reform in South Africa and Early Policies"
+    author_or_issuer: "H. J. Kloppers and G. J. Pienaar"
+    date: "2014"
+    language: "en"
+    repository: "SciELO South Africa (Potchefstroom Electronic Law Journal, 17(2))"
+    call_number_or_locator: "Sections 2.1–2.2 (Natives Land Act 27 of 1913; Native Trust and Land Act 18 of 1936)"
+    canonical_url: "https://www.scielo.org.za/j/pelj/a/kJnGsvzmHVMwCGqZ7fBwfYH/?lang=en"
+    persistent_id: "doi:10.4314/pelj.v17i2.03"
+    snapshot_url: null
+    accessed_date: "2026-12-31"
+    license_status: "CC BY (Open Access)"
+    inspection_level: "excerpt"
+    ocr_or_scan_checked: false
+    notes: >
+      Open-access legal-historical survey summarizing the 1913 and 1936 Acts. Both §2.1
+      ("an estimated 8% of South African land was reserved for black South Africans")
+      and §2.2 ("increased the 8% of land reserved by the Natives Land Act to 13%")
+      round to "8%" rather than 7% or 7.13%. Does not discuss or audit the Beaumont
+      Commission's 1916 statistical tables.
+
+  - id: "M01"
+    tier: "Tier 4"
+    type: "reference"
+    title: "Natives Land Act, 1913 (English Wikipedia)"
+    author_or_issuer: "Wikipedia contributors"
+    date: "2026-07-11"
+    language: "en"
+    repository: "English Wikipedia"
+    call_number_or_locator: "Revision oldid=1363719743, Overview & Social and economic impact sections"
+    canonical_url: "https://en.wikipedia.org/w/index.php?title=Natives_Land_Act,_1913&oldid=1363719743"
+    persistent_id: "enwiki:oldid:1363719743"
+    snapshot_url: null
+    accessed_date: "2026-12-31"
+    license_status: "CC BY-SA 4.0 (excerpt/analysis only)"
+    inspection_level: "full_text"
+    ocr_or_scan_checked: false
+    verified_excerpt_original: "The black areas left initially totalled around 7% of the entire land mass of the Union, which was later expanded to 13%."
+    notes: >
+      Documents prevailing English popular-reference baseline (27,623 characters / 27,640
+      UTF-8 bytes, read in full; immutable MediaWiki oldid revision permalink). Does not
+      name the Beaumont Commission or print 22.83%, 7.13%, or 11,164,484 morgen. Also
+      paraphrases sharecropping/tenant-farming restrictions without flagging Section 8(2)'s
+      Cape exemption in Overview.
+
+  - id: "M02"
+    tier: "Tier 4"
+    type: "reference"
+    title: "Native Trust and Land Act, 1936 (English Wikipedia)"
+    author_or_issuer: "Wikipedia contributors"
+    date: "2026-08-04"
+    language: "en"
+    repository: "English Wikipedia"
+    call_number_or_locator: "Revision oldid=1367649821, lead section"
+    canonical_url: "https://en.wikipedia.org/w/index.php?title=Native_Trust_and_Land_Act,_1936&oldid=1367649821"
+    persistent_id: "enwiki:oldid:1367649821"
+    snapshot_url: null
+    accessed_date: "2026-12-31"
+    license_status: "CC BY-SA 4.0 (excerpt/analysis only)"
+    inspection_level: "full_text"
+    ocr_or_scan_checked: false
+    verified_excerpt_original: "had been allocated to 7.13% ({{Convert|9709586|acre}}) of the total land"
+    notes: >
+      Read in full (6,080 characters / 6,082 UTF-8 bytes; immutable MediaWiki oldid
+      revision permalink). Article created 2012-02-18 (revid 477613856), nearly seven years
+      after German Wikipedia [M03] (created 2005-07-08 with 7,5%/14%; in dewiki,
+      revid=96472027 [2011-11-27] introduced "7,13%", revid=96708401 [2011-12-03]
+      added "(9.709.586 [[Hektar]])" and "1.146.451 Hektar", and revid=103265925
+      [2012-05-15] inserted the space before "%"). Repeats the 7.13% share and renders both
+      9.709.586 Hektar as "{{Convert|9709586|acre}}" (turning ~7.93% into ~3.21% of the
+      143.00M-morgen denominator; note 9,709,586 morgen would be ~6.79%) and 1.146.451
+      Hektar as "1,146,451 acres". Also renders author surname "Manfred Kurz" as
+      "Manfred short", pointing to a likely machine-assisted translation from [M03]
+      alongside manual wiki formatting such as {{Convert}}. Raw wikitext preserved
+      verbatim above.
+
+  - id: "M03"
+    tier: "Tier 4"
+    type: "reference"
+    title: "Development Trust and Land Act (German Wikipedia)"
+    author_or_issuer: "Wikipedia contributors"
+    date: "2022-10-23"
+    language: "de"
+    repository: "German Wikipedia"
+    call_number_or_locator: "Revision oldid=227285244, Wirkungen section, paragraph 1"
+    canonical_url: "https://de.wikipedia.org/w/index.php?title=Development_Trust_and_Land_Act&oldid=227285244"
+    persistent_id: "dewiki:oldid:227285244"
+    snapshot_url: null
+    accessed_date: "2026-12-31"
+    license_status: "CC BY-SA 4.0 (excerpt/analysis only)"
+    inspection_level: "full_text"
+    ocr_or_scan_checked: false
+    verified_excerpt_original: "von 7,13 % (9.709.586 Hektar) auf ungefähr 13,6 %"
+    notes: >
+      Read in full (6,378 characters / 6,459 UTF-8 bytes; immutable MediaWiki oldid
+      revision permalink). Article created 2005-07-08 (revid 7535668; "7,13%" entered
+      in revid=96472027 [2011-11-27], "7,13% (9.709.586 [[Hektar]])" in revid=96708401
+      [2011-12-03], and the space before "%" in revid=103265925 [2012-05-15]). Note wikilink
+      markup "[[Hektar]]" stripped to "Hektar" in verified_excerpt_original above (unlike
+      [M02], which retains raw "{{Convert|...}}" template syntax). Documents the
+      German-language source text underlying [M02]'s translation, including both
+      9.709.586 Hektar (≈11.34M morgen, ~7.93% of 143.00M morgen, not 7.13%; an
+      uninspected footnote to Manfred Kurz, 1981, p. 27 follows the next sentence rather
+      than the figure directly) and 1.146.451 Hektar (citing uninspected Andrea Lang,
+      1999, p. 88).
+
+  - id: "M04"
+    tier: "Tier 4"
+    type: "reference"
+    title: "Wet op Naturellengrond (Afrikaans Wikipedia)"
+    author_or_issuer: "Wikipedia contributors"
+    date: "2026-12-21"
+    language: "af"
+    repository: "Afrikaans Wikipedia"
+    call_number_or_locator: "Revision oldid=3401403, Uitsonderings, Die kommissie en sy verslag & 1913 tot 1936 sections"
+    canonical_url: "https://af.wikipedia.org/w/index.php?title=Wet_op_Naturellengrond&oldid=3401403"
+    persistent_id: "afwiki:oldid:3401403"
+    snapshot_url: null
+    accessed_date: "2026-12-31"
+    license_status: "CC BY-SA 4.0 (excerpt/analysis only)"
+    inspection_level: "full_text"
+    ocr_or_scan_checked: false
+    verified_excerpt_original: "|Reservate\n|11,164,484\n|7.13"
+    notes: >
+      Read in full (23,353 characters / 23,411 UTF-8 bytes; immutable MediaWiki oldid
+      revision permalink). Reproduces [U.G. 19—'16.] Table (a)'s Union row
+      ("11,164,484 | 7.13") verbatim alongside companion series citation
+      "U.G.19-16 tot U.G. 25-16", and includes a provincial recommended-areas table
+      (Natal 1,861,680; Kaap 1,313,055; Transvaal 5,042,693; Vrystaat 148,316; total
+      8,365,744) reproducing Report p. 44's mis-summed Natal and Union totals verbatim.
+      Also quotes verbatim the opening sentence of [P04] p. 20, par. 167 ("the Natives
+      Land Act has no practical application in the Cape Province"), while omitting par.
+      167's immediate qualification and Beaumont's pars. 168–175 argument, and cites
+      "Thompson v Kama, 1917 A.D. 209" (unverified and uninspected here) to argue that
+      all Union-wide "7%" calculations can be discarded. Does not list provincial
+      reserve percentages or audit Table (a) or Report p. 44.
