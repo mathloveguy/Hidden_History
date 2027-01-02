@@ -90,6 +90,12 @@ See [../sources.md](../sources.md) and [../sources.yaml](../sources.yaml).
 
 
 class BuildManuscriptsTests(unittest.TestCase):
+    def test_escape_latex_typesets_thirds_missing_from_text_fonts(self) -> None:
+        from build_manuscripts import escape_latex
+
+        self.assertEqual(escape_latex("1.66\u2154"), r"1.66\ensuremath{\frac{2}{3}}")
+        self.assertEqual(escape_latex("\u2153"), r"\ensuremath{\frac{1}{3}}")
+
     def test_proofs_cannot_inherit_release_declaration(self) -> None:
         for status in ("author-claimed", "contested", "retracted", None):
             meta = dict(SAMPLE_META, verification_status=status)

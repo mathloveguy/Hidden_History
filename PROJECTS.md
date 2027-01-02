@@ -56,10 +56,18 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 | [1864-calcutta-cyclone-loss-figures](projects/1864-calcutta-cyclone-loss-figures/) | What Rs 99,200 Counted: Loss Figures for the 1864 Calcutta Cyclone | South Asia (1864–1866) | [en](projects/1864-calcutta-cyclone-loss-figures/manuscripts/1864-calcutta-cyclone-loss-figures-en.pdf) · [bn](projects/1864-calcutta-cyclone-loss-figures/manuscripts/1864-calcutta-cyclone-loss-figures-bn.pdf) | Type A | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2026-12-29 |
 | [1903-chinese-immigration-section-six](projects/1903-chinese-immigration-section-six/) | The Refund and the Missing Clause | North America (1887–1921) | [en](projects/1903-chinese-immigration-section-six/manuscripts/1903-chinese-immigration-section-six-en.pdf) · [fr](projects/1903-chinese-immigration-section-six/manuscripts/1903-chinese-immigration-section-six-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 | [1904-head-tax-working-time](projects/1904-head-tax-working-time/) | How Long Was Five Hundred Dollars? | North America (1885–1913) | [en](projects/1904-head-tax-working-time/manuscripts/1904-head-tax-working-time-en.pdf) · [fr](projects/1904-head-tax-working-time/manuscripts/1904-head-tax-working-time-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
+| [1899-san-ciriaco-hurricane-damage](projects/1899-san-ciriaco-hurricane-damage/) | Pesos, Dollars, and Excess Deaths: Damage and Mortality Figures for the 1899 San Ciriaco Hurricane in Puerto Rico | Caribbean & North America (1899–1903) | [en](projects/1899-san-ciriaco-hurricane-damage/manuscripts/1899-san-ciriaco-hurricane-damage-en.pdf) · [es](projects/1899-san-ciriaco-hurricane-damage/manuscripts/1899-san-ciriaco-hurricane-damage-es.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2027-01-02 |
 
 ---
 
 ## Project Summaries
+
+### [1899-san-ciriaco-hurricane-damage](projects/1899-san-ciriaco-hurricane-damage/) — Pesos, Dollars, and Excess Deaths: Damage and Mortality Figures for the 1899 San Ciriaco Hurricane in Puerto Rico
+*`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2027-01-02)*
+
+English Wikipedia gives two dollar totals for Puerto Rico's damage in the 1899 San Ciriaco hurricane, $20 million and $35.8 million. The Weather Bureau figure behind the larger one, 35,889,013, is in Puerto Rican pesos; at the official rate of 60 U.S. cents it is about $21.5 million. Contemporary official death totals also differ, and a monthly municipal mortality table shows a large rise in deaths from all causes after August 1899, which this study does not treat as a count of hurricane deaths. Governor Davis's report and Schwartz's article give further figures, set out in the paper.
+
+[English manuscript](projects/1899-san-ciriaco-hurricane-damage/manuscripts/en.md) · [Sources](projects/1899-san-ciriaco-hurricane-damage/sources.md) · [Claims](projects/1899-san-ciriaco-hurricane-damage/claims.yaml) · [Independent report](projects/1899-san-ciriaco-hurricane-damage/VERIFICATION_REPORT.md)
 
 ### [1904-head-tax-working-time](projects/1904-head-tax-working-time/) — How Long Was Five Hundred Dollars?
 *`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2026-12-29)*

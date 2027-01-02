@@ -1,0 +1,9 @@
+basis,pesos,usd_per_peso,pesos_per_usd,usd_equivalent,notes
+Official EO Jan 20 1899 / Foraker Act s.11 (Apr 12 1900),35889013,0.600000,1.6667 pesos/$1,21533407.80,"Source total: 35,889,013 pesos (Alexander 1902, p. 55; Van Middeldyk 1903, p. 297)"
+"Pre-hurricane private market rate (Davis 1899, p. 31)",35889013,0.613497,1.63 pesos/$1,22017799.39,"Source total: 35,889,013 pesos (Alexander 1902, p. 55; Van Middeldyk 1903, p. 297)"
+"Post-hurricane bank rate (Davis 1899, p. 31)",35889013,0.595238,1.68 pesos/$1,21362507.74,"Source total: 35,889,013 pesos (Alexander 1902, p. 55; Van Middeldyk 1903, p. 297)"
+"Bullion value est. (Davis 1902, p. 173: 43.5c)",35889013,0.435000,2.2989 pesos/$1,15611720.66,"Source total: 35,889,013 pesos (Alexander 1902, p. 55; Van Middeldyk 1903, p. 297)"
+"Bullion value est. (Davis 1899, p. 31: ~40c)",35889013,0.400000,2.50 pesos/$1,14355605.20,"Source total: 35,889,013 pesos (Alexander 1902, p. 55; Van Middeldyk 1903, p. 297)"
+Davis 1899 min total @ EO/Foraker,25000000,0.600000,1.6667 pesos/$1,15000000.00,"Davis 1899, p. 68 (early Oct 1899 minimum)"
+Davis 1899 1899 coffee crop loss @ EO/Foraker,9000000,0.600000,1.6667 pesos/$1,5400000.00,"Davis 1899, p. 68"
+EN Wikipedia infobox/lead figure @ EO/Foraker,33333333.33,0.600000,1.6667 pesos/$1,20000000.00,"Implied peso sum at $0.60/peso (2.56M pesos below 35,889,013); EN/ES Wikipedia (M01/M02) state no conversion rate (35,889,013 pesos / $20M = 1.7945 pesos/$1)"

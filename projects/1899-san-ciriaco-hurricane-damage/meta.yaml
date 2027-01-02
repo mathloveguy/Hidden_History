@@ -1,0 +1,72 @@
+slug: "1899-san-ciriaco-hurricane-damage"
+title: "Pesos, Dollars, and Excess Deaths: Damage and Mortality Figures for the 1899 San Ciriaco Hurricane in Puerto Rico"
+subtitle: "Provincial pesos, U.S. dollars, and divergent death tolls in primary records versus Wikipedia's 1899 San Ciriaco hurricane entries"
+
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "CORROBORATED-SYNTHESIS"
+
+regions:
+  - "Caribbean"
+  - "North America"
+countries_modern:
+  - "Puerto Rico"
+  - "United States"
+time_period:
+  start_year: 1899
+  end_year: 1903
+  label: "1899–1903 (U.S. Military Rule & Foraker Act Transition)"
+
+languages:
+  manuscripts:
+    - "en"
+    - "es"
+  primary_sources:
+    - "en"
+    - "es"
+  secondary_sources:
+    - "en"
+
+tags:
+  - "puerto-rico"
+  - "san-ciriaco-hurricane"
+  - "currency-conversion"
+  - "disaster-mortality"
+  - "foraker-act"
+  - "us-war-department"
+  - "unit-confusion"
+
+version: "1.0.0"
+published_date: "2027-01-02"
+last_verified: "2027-01-02"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on 2027-01-02, after round 1 asked for bounded revisions; those fixes had no cross-company check). The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "Google Gemini Neon (XHigh)"
+    - "Google Gemini Helium (High)"
+    - "Google Gemini Neon (High)"
+  minor_revision_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+
+summary: >
+  Popular reference accounts of the August 8, 1899 San Ciriaco hurricane report
+  conflicting dollar losses in Puerto Rico: English Wikipedia lists $20 million
+  in its infobox and lead but $35.8 million in its Puerto Rico section, while
+  Spanish Wikipedia reports 20 million dollars. U.S. Weather Bureau Bulletin
+  No. 32 (1902) and Van Middeldyk's 1903 history record total property loss as
+  35,889,013 Puerto Rican provincial pesos, while U.S. War Department and
+  statutory records establish the official $0.60 exchange rate (Executive Order
+  of January 20, 1899; Foraker Act Section 11, April 12, 1900), converting that
+  sum to $21,533,407.80—alongside an earlier October 1899 island-wide floor of
+  25,000,000 pesos ($15 million) and two partial, category-specific dollar
+  minimums in Davis (1902) (at least $10 million for coffee estates and wrecked
+  buildings; not less than $12 million, itemized at $11,800,638, across three
+  coffee harvests, which Davis did not add and which may overlap). Contemporaneous records
+  also preserve five divergent direct death figures (2,700, 2,780 [with a
+  2,230-sum municipal table], "nearly 3,000," and 3,369, plus secondary-cited
+  2,184) and mutually inconsistent monthly and annual mortality tables inside
+  Davis (1902), including a 72-row municipal table logging 5,952 all-cause
+  deaths in August 1899 (+3,044 over the June–July 1899 mean).

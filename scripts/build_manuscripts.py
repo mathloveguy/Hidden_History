@@ -602,6 +602,9 @@ LATEX_SPECIAL = {
     "_": r"\_",
     "^": r"\textasciicircum{}",
     "~": r"\textasciitilde{}",
+    # Thirds are missing from the text fonts, so typeset them as math fractions.
+    "\u2153": r"\ensuremath{\frac{1}{3}}",
+    "\u2154": r"\ensuremath{\frac{2}{3}}",
 }
 
 
