@@ -1,0 +1,41 @@
+table_section,category,carey_1ed_1793_11_14,carey_2ed_1793_11_23,carey_3ed_1793_11_30,carey_4ed_1794_01_16,committee_minutes_1794,notes
+congregation,Christ Church (Protestant Episcopalians),173,173,173,173,173,Daily columns
+congregation,St. Peter's (Protestant Episcopalians),109,109,109,109,109,Daily columns
+congregation,St. Paul's (Protestant Episcopalians),70,70,70,70,70,Daily columns
+congregation,First (Presbyterians),73,73,73,73,73,Daily columns
+congregation,Second (Presbyterians),128,128,128,128,128,Daily columns
+congregation,Third (Presbyterians),107,107,107,107,107,Daily columns
+congregation,Scotch / Associate (Presbyterians),12,12,12,12,12,Labeled 'Scotch' in 1st ed.; 'Associate' in 2nd-4th eds.
+congregation,Seceders / Reformed (Presbyterians),33,33,33,33,33,Labeled 'Seceders' in 1st ed.; 'Reformed' in 2nd-4th eds.
+congregation,St. Mary's (Roman Catholics),251,251,251,251,251,Daily columns sum to 251; Committee Minutes (1794) prints 281* with footnote adding 30 German part of St. Mary's
+congregation,German part of St. Mary's (Roman Catholics),30,30,30,30,30,Omitted from daily table; added in monthly summary (included in St. Mary's 281* footnote in Committee Minutes 1794)
+congregation,Trinity (Roman Catholics),54,54,54,54,54,Daily columns
+congregation,Friends,373,373,373,373,378,Daily cells sum to 378 (43+159+163+13) in all four Carey eds. and Committee Minutes (1794); Carey congregation table prints 373 (-5)
+congregation,Free Quakers,39,39,39,39,39,Returned in gross
+congregation,German Lutherans,641,641,641,641,640,"Daily cells sum to 641 in Carey 1st/2nd ed. (Oct. 28=6), 640 in 3rd/4th ed. and Committee Minutes (Oct. 28=5); Carey congregation table keeps 641 (+1 in 3rd/4th)"
+congregation,German Calvinists,261,261,261,261,260,"Daily cells sum to 261 in Carey 1st/2nd ed. (Oct. 31=4), 260 in 3rd/4th ed. and Committee Minutes (Oct. 31=3); Carey congregation table keeps 261 (+1 in 3rd/4th)"
+congregation,Moravians,13,13,13,13,13,Daily columns
+congregation,Swedes,75,75,75,75,75,Daily columns
+congregation,Baptists,50,50,60,60,60,Returned in gross; revised 50 to 60 in 3rd ed. (30 Nov. 1793)
+congregation,Methodists,32,32,32,32,32,Returned in gross
+congregation,Universalists,2,2,2,2,2,Daily columns
+congregation,Jews,2,2,2,2,2,Returned in gross; congregation table keeps 2 across all 4 eds.
+congregation,Kensington,169,169,169,169,169,Daily columns
+congregation,"Potter's field, including the new ground",1334,1334,1334,1334,1334,Daily columns
+monthly_summary,August (Aug. 1-31),325,325,325,325,325,Matches sum of Aug. daily printed totals (325)
+monthly_summary,September (Sep. 1-30),1442,1442,1442,1442,1442,Matches sum of Sep. daily printed totals (1442)
+monthly_summary,October (Oct. 1-31),1993,1993,1993,1993,1996,"Carey prints 1993 while daily printed totals sum to 1999 (cells: 1998 in 1st/2nd, 1996 in 3rd/4th); Committee Minutes (1794) prints 1996"
+monthly_summary,November (Nov. 1-9),118,118,118,118,118,Matches sum of Nov. daily printed totals (118)
+monthly_summary,"Jews, returned in gross",2,2,3,3,2,"Changed 2 to 3 in 3rd/4th ed. monthly summary, contradicting congregation table (2)"
+monthly_summary,"Baptists, returned in gross",50,50,60,60,60,Changed 50 to 60 in 3rd ed. (30 Nov. 1793)
+monthly_summary,"Methodists, returned in gross",32,32,32,32,32,Unchanged across eds.
+monthly_summary,"Free Quakers, returned in gross",39,39,39,39,39,Unchanged across eds.
+monthly_summary,German part of St. Mary's congregation,30,30,30,30,30,Unchanged across eds.
+printed_total,Congregation table printed total,4031,4031,4041,4041,4044,Exact match to listed congregation rows in all 4 eds.
+computed_sum,Congregation table computed sum,4031,4031,4041,4041,4044,Verified in Python
+printed_total,Monthly summary printed total,4031,4031,4041,4041,4044,3rd & 4th eds. print 4041 despite listed lines summing to 4042
+computed_sum,Monthly summary computed sum,4031,4031,4042,4042,4044,3rd & 4th eds. exceed printed total by +1 (Jews: 3 vs. 2)
+cell_reconciliation,Friends daily cell sum (Aug+Sep+Oct+Nov),378,378,378,378,378,43+159+163+13=378; Carey congregation summary prints 373 (-5)
+cell_reconciliation,German Lutherans daily cell sum,641,641,640,640,640,Oct. 28 cell shifts 6->5 in 3rd/4th ed.; Carey congregation summary keeps 641 (+1)
+cell_reconciliation,German Calvinists daily cell sum,261,261,260,260,260,Oct. 31 cell shifts 4->3 in 3rd/4th ed.; Carey congregation summary keeps 261 (+1)
+cell_reconciliation,All daily cells + gross/unlisted returns,4036,4036,4044,4044,4044,"1st/2nd: 3883+153=4036 (-5 Friends -> 4031); 3rd/4th: 3881+163=4044 using congregation-table Jews=2 (-5+1+1=-3 -> 4041; using monthly-summary Jews=3 gives 164 gross returns and 4045)"

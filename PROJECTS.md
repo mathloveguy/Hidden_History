@@ -57,10 +57,18 @@ The language links open PDFs. Each study’s README also links to the LaTeX sour
 | [1903-chinese-immigration-section-six](projects/1903-chinese-immigration-section-six/) | The Refund and the Missing Clause | North America (1887–1921) | [en](projects/1903-chinese-immigration-section-six/manuscripts/1903-chinese-immigration-section-six-en.pdf) · [fr](projects/1903-chinese-immigration-section-six/manuscripts/1903-chinese-immigration-section-six-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 | [1904-head-tax-working-time](projects/1904-head-tax-working-time/) | How Long Was Five Hundred Dollars? | North America (1885–1913) | [en](projects/1904-head-tax-working-time/manuscripts/1904-head-tax-working-time-en.pdf) · [fr](projects/1904-head-tax-working-time/manuscripts/1904-head-tax-working-time-fr.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2026-12-29 |
 | [1899-san-ciriaco-hurricane-damage](projects/1899-san-ciriaco-hurricane-damage/) | Pesos, Dollars, and Excess Deaths: Damage and Mortality Figures for the 1899 San Ciriaco Hurricane in Puerto Rico | Caribbean & North America (1899–1903) | [en](projects/1899-san-ciriaco-hurricane-damage/manuscripts/1899-san-ciriaco-hurricane-damage-en.pdf) · [es](projects/1899-san-ciriaco-hurricane-damage/manuscripts/1899-san-ciriaco-hurricane-damage-es.pdf) | Type C | `ai-independently-verified` | `CORROBORATED-SYNTHESIS` | 2027-01-02 |
+| [1793-philadelphia-yellow-fever-mortality](projects/1793-philadelphia-yellow-fever-mortality/) | 4,031 to 4,044 Burials, 305 Annual Black Burials: Auditing Mortality Figures for the 1793 Philadelphia Yellow Fever Epidemic | North America (1793–1794) | [en](projects/1793-philadelphia-yellow-fever-mortality/manuscripts/1793-philadelphia-yellow-fever-mortality-en.pdf) | Type C | `ai-independently-verified` | `DIRECT-PRIMARY` | 2027-01-02 |
 
 ---
 
 ## Project Summaries
+
+### [1793-philadelphia-yellow-fever-mortality](projects/1793-philadelphia-yellow-fever-mortality/) — 4,031 to 4,044 Burials, 305 Annual Black Burials: Auditing Mortality Figures for the 1793 Philadelphia Yellow Fever Epidemic
+*`Type C` · `DIRECT-PRIMARY` · `ai-independently-verified` (published 2027-01-02)*
+
+The printed burial registers for August 1 to November 9, 1793 record 4,031 to 4,044 burials, about a thousand fewer than the "more than 5,000" that English Wikipedia attributes to an official register. Estimates of 5,000 exist, but come from a 1794 resolution, an 1830 footnote and modern scholarship. Absalom Jones and Richard Allen do not state the often repeated figure of 240 Black deaths; they report 67 Black burials in one burial ground in the preceding year and 305 in 1793, a rise of 238 that is not a count of yellow fever deaths.
+
+[English manuscript](projects/1793-philadelphia-yellow-fever-mortality/manuscripts/en.md) · [Sources](projects/1793-philadelphia-yellow-fever-mortality/sources.md) · [Claims](projects/1793-philadelphia-yellow-fever-mortality/claims.yaml) · [Independent report](projects/1793-philadelphia-yellow-fever-mortality/VERIFICATION_REPORT.md)
 
 ### [1899-san-ciriaco-hurricane-damage](projects/1899-san-ciriaco-hurricane-damage/) — Pesos, Dollars, and Excess Deaths: Damage and Mortality Figures for the 1899 San Ciriaco Hurricane in Puerto Rico
 *`Type C` · `CORROBORATED-SYNTHESIS` · `ai-independently-verified` (published 2027-01-02)*

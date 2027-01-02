@@ -90,11 +90,32 @@ See [../sources.md](../sources.md) and [../sources.yaml](../sources.yaml).
 
 
 class BuildManuscriptsTests(unittest.TestCase):
+    def test_double_backtick_code_span_keeps_later_spans_paired(self) -> None:
+        from build_manuscripts import md_inline_to_latex
+
+        tex = md_inline_to_latex('``a (b [[c]])`` then `d` and "e"', "en", set())
+
+        self.assertEqual(tex.count(r"\codetag{"), 2)
+        self.assertIn(r"\codetag{d}", tex)
+        self.assertNotIn("`", tex.split("then")[1].split("and")[0])
+
+    def test_arabic_code_span_is_one_right_to_left_run_in_latin_papers(self) -> None:
+        from build_manuscripts import md_inline_to_latex
+
+        tex = md_inline_to_latex("`\u062a\u0645 5 % \u0639\u0644\u0649`", "en", set())
+
+        self.assertIn(r"\codetag{\RLArabic{", tex)
+        self.assertIn(r"\beginL 5\endL{}", tex)
+        self.assertEqual(tex.count(r"\RLArabic"), 1)
+
     def test_escape_latex_typesets_thirds_missing_from_text_fonts(self) -> None:
         from build_manuscripts import escape_latex
 
         self.assertEqual(escape_latex("1.66\u2154"), r"1.66\ensuremath{\frac{2}{3}}")
         self.assertEqual(escape_latex("\u2153"), r"\ensuremath{\frac{1}{3}}")
+        self.assertEqual(escape_latex("\u2248"), r"\ensuremath{\approx}")
+        self.assertEqual(escape_latex("\u25a0"), r"\rule{0.8ex}{0.8ex}")
+        self.assertEqual(escape_latex("\u2264\u2265"), r"\ensuremath{\leq}\ensuremath{\geq}")
 
     def test_proofs_cannot_inherit_release_declaration(self) -> None:
         for status in ("author-claimed", "contested", "retracted", None):

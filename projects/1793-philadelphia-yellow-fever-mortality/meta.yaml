@@ -1,0 +1,72 @@
+slug: "1793-philadelphia-yellow-fever-mortality"
+title: "4,031 to 4,044 Burials, 305 Annual Black Burials: Auditing Mortality Figures for the 1793 Philadelphia Yellow Fever Epidemic"
+subtitle: "Comparing contemporaneous 1793–1794 printed burial registers, the 1794 Committee Minutes, Carey's 1830 fifth edition, the 1793 bill of mortality, and Absalom Jones and Richard Allen's 1794 pamphlet against English Wikipedia and PBS summary figures"
+
+finding_type: "Type C"
+narrative_target: "popular_reference"
+verification_status: "ai-independently-verified"
+confidence_tier: "DIRECT-PRIMARY"
+
+regions:
+  - "North America"
+countries_modern:
+  - "United States"
+time_period:
+  start_year: 1793
+  end_year: 1794
+  label: "Late 18th Century (1793–1794)"
+
+languages:
+  manuscripts:
+    - "en"
+  primary_sources:
+    - "en"
+  secondary_sources:
+    - "en"
+
+tags:
+  - "yellow-fever"
+  - "philadelphia"
+  - "epidemic-mortality"
+  - "burial-registers"
+  - "african-american-history"
+  - "early-republic"
+  - "edition-forensics"
+
+version: "1.0.0"
+published_date: "2027-01-02"
+last_verified: "2027-01-02"
+verification_summary: "Independently verified by an AI verifier from a different company (PASS on 2027-01-02, after round 1 asked for bounded revisions; those fixes had no cross-company check). The repository author has not verified this AI-based research."
+ai_provenance:
+  drafting_models:
+    - "Google Gemini Neon (XHigh)"
+    - "Google Gemini Helium (High)"
+    - "Google Gemini Neon (High)"
+  minor_revision_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+  verifier_models:
+    - "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"
+
+summary: >
+  English Wikipedia's article on the 1793 Philadelphia yellow fever epidemic
+  attributes "more than 5,000" deaths directly to an "official register of deaths"
+  for August 1–November 9, 1793, and states twice (citing PBS) that about 240
+  Black residents died altogether. Visual inspection of four 1793–1794 editions
+  of Mathew Carey's Short Account, Carey's 1830 fifth edition, the official 1794
+  Committee Minutes, Benjamin Rush's 1794 Account, Absalom Jones and Richard
+  Allen's 1794 Narrative, and the Library Company scan of the Whitehead–Ormrod–Dolby
+  bill of mortality (Dec. 25, 1792–Dec. 25, 1793) shows that the printed
+  Aug. 1–Nov. 9 burial registers record 4,031 (Carey 1st–2nd eds.), 4,041 (Carey
+  3rd–4th eds., where daily cells plus congregation-table gross returns with
+  Jews = 2 equal 4,044 after a -5 Friends and +1/+1 German Lutherans/Calvinists
+  mismatch, or 4,045 using the monthly summary's Jews = 3), and 4,044 (Committee
+  Minutes and Rush prose; Rush's table prints 3,818* due to cumulative-total
+  errors). Estimates of 5,000 or more appear instead in the March 22, 1794
+  citizens' resolution of thanks, Carey's April 16, 1830 footnote, and modern
+  demographic scholarship (such as the estimate of roughly 5,000 deaths attributed
+  to Klepp in Hogarth 2019), not in the Aug. 1–Nov. 9 register table totals
+  (while the Whitehead–Ormrod–Dolby broadside's soft since-August box through
+  Dec. 25, 1793 cannot settle its 5019-looking total line against its own ~4,100
+  row sum or its annual 5304 line). On Black mortality, Jones and Allen cite the
+  Dec. 25, 1792–Dec. 25, 1793 bill's Stranger's Ground sub-table showing 305
+  Black burials versus 67 in the preceding year (238 excess burials, 4.55x).

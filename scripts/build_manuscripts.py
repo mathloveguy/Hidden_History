@@ -605,6 +605,11 @@ LATEX_SPECIAL = {
     # Thirds are missing from the text fonts, so typeset them as math fractions.
     "\u2153": r"\ensuremath{\frac{1}{3}}",
     "\u2154": r"\ensuremath{\frac{2}{3}}",
+    # Missing from the monospaced font used for code spans.
+    "\u2248": r"\ensuremath{\approx}",
+    "\u25a0": r"\rule{0.8ex}{0.8ex}",
+    "\u2264": r"\ensuremath{\leq}",
+    "\u2265": r"\ensuremath{\geq}",
 }
 
 
@@ -629,7 +634,7 @@ def smart_quotes_markdown(text: str, doc_lang: str) -> str:
     if '"' not in text:
         return text
     open_q, close_q = ("„", "“") if doc_lang == "de" else ("“", "”")
-    prot_re = re.compile(r"(`[^`]+`|\]\([^()\s]+\)|<https?://[^>\s]+>)")
+    prot_re = re.compile(r"(``(?:(?!``).)+``|`[^`]+`|\]\([^()\s]+\)|<https?://[^>\s]+>)")
     parts = prot_re.split(text)
     unprot_count = sum(p.count('"') for idx_p, p in enumerate(parts) if idx_p % 2 == 0)
     use_parity = unprot_count > 0 and unprot_count % 2 == 0
@@ -772,7 +777,7 @@ INLINE_TOKEN_RE = re.compile(
     r"""
       (?P<autolink><https?://[^>\s]+>)
     | (?P<link>\[(?P<ltext>(?:[^\[\]]|\[[^\[\]]*\])+)\]\((?P<lurl>[^()\s]+(?:\([^()\s]*\)[^()\s]*)*)\))
-    | (?P<code>`(?P<cbody>[^`]+)`)
+    | (?P<code>``(?P<cbody2>(?:(?!``).)+)``|`(?P<cbody>[^`]+)`)
     | (?P<bold>\*\*(?P<bbody>(?:(?!\*\*).)+)\*\*)
     | (?P<italic>(?<!\*)\*(?!\*)(?P<ibody>[^*\n]+?)(?<!\*)\*(?!\*))
     | (?P<cite>\[(?P<cinner>(?:P|S|M)\d{2,}(?:[^\[\]\n]*))\])
@@ -818,7 +823,7 @@ def md_inline_to_latex(text: str, doc_lang: str, valid_ids: set[str]) -> str:
             else:
                 out.append(md_inline_to_latex(ltext, doc_lang, valid_ids))
         elif kind == "code":
-            body = m.group("cbody").strip()
+            body = (m.group("cbody2") or m.group("cbody")).strip()
             cm = CITE_GROUP_RE.fullmatch(body)
             if cm:
                 out.append(format_citation_group(cm.group(1), doc_lang, valid_ids))
@@ -829,6 +834,14 @@ def md_inline_to_latex(text: str, doc_lang: str, valid_ids: set[str]) -> str:
                 elif doc_lang in {"te", "hi", "bn"}:
                     out.append(rf"{{\latinfont\codetag{{{esc}}}}}")
                 else:
+                    if ARABIC_RE.search(body):
+                        # Text fonts have no Arabic; keep a wholly Arabic quotation as one
+                        # right-to-left run so that figures do not break its reading order.
+                        if re.search(r"[A-Za-z]", body):
+                            esc = wrap_scripts_in_plain(body, doc_lang)
+                        else:
+                            rtl = re.sub(r"\d+", lambda d: rf"\beginL {d.group(0)}\endL{{}}", esc)
+                            esc = rf"\RLArabic{{{rtl}}}"
                     out.append(rf"\codetag{{{esc}}}")
         elif kind == "bold":
             inner = md_inline_to_latex(m.group("bbody"), doc_lang, valid_ids)
